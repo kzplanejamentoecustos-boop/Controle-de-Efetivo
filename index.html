@@ -2444,6 +2444,119 @@ button.csd-legenda__item:hover { background: var(--ctc-brand-50); }
 .csd-ranking__vazio { padding: var(--ctc-sp-4) 0; }
 /* v1.14 — importacao de horas extras: trecho do arquivo cortado (texto inteiro no title) */
 .csd-he-trecho { display: inline-block; max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+/* v1.18 — contatos do aviso de ASO */
+.csd-contatos { display: grid; gap: var(--ctc-sp-2); }
+.csd-contatos__linha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr) 36px; gap: var(--ctc-sp-2); align-items: center; }
+.csd-contatos__cabecalho { padding: 0 2px; }
+@media (max-width: 640px) { .csd-contatos__linha { grid-template-columns: 1fr; } .csd-contatos__cabecalho { display: none; } }
+/* ---------- CSD: linhas moveis das equipes (Efetivo por setor da obra) ---------- */
+.csd-linhas { display: flex; flex-direction: column; background: var(--ctc-white); font-size: var(--ctc-fs-sm); }
+.csd-linha { display: grid; grid-template-columns: 22px minmax(200px, 2.2fr) minmax(140px, 1.6fr) minmax(90px, 1fr) repeat(4, 76px); align-items: center; gap: 8px; padding: 6px 12px; border-top: 1px solid var(--ctc-color-border); }
+.csd-linha:nth-child(odd):not(.csd-linha--cabeca) { background: #f9fbfd; }
+.csd-linha--cabeca { border-top: 0; background: #f4f7fc; font-size: var(--ctc-fs-xs); font-weight: var(--ctc-fw-semibold); color: var(--ctc-neutral-600); text-transform: uppercase; letter-spacing: .02em; }
+.csd-linha.is-lider { box-shadow: inset 3px 0 0 var(--csd-amarelo); }
+.csd-linha__cel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.csd-linha__cel.is-num { text-align: right; font-variant-numeric: tabular-nums; }
+.csd-linha__cel.is-suave { color: var(--ctc-neutral-700); }
+.csd-linha__cel.is-he { font-weight: var(--ctc-fw-semibold); color: #8a6100; }
+.csd-linha__nome { display: flex; align-items: center; gap: 6px; font-weight: var(--ctc-fw-semibold); color: var(--csd-marinho); }
+.csd-linha__nome > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.csd-linha__alca { display: flex; align-items: center; color: var(--ctc-neutral-400); }
+.csd-linhas.is-movel .csd-linha:not(.csd-linha--cabeca) { cursor: grab; }
+.csd-linhas.is-movel .csd-linha:not(.csd-linha--cabeca):hover { background: var(--ctc-brand-50); }
+.csd-linhas.is-movel .csd-linha:not(.csd-linha--cabeca):hover .csd-linha__alca { color: var(--csd-azul); }
+.csd-linha.is-arrastando { opacity: .4; cursor: grabbing; }
+.csd-arvore.is-arrastando .csd-arvore__ramo--2 { border-style: dashed; border-color: var(--csd-azul); }
+.csd-arvore__ramo--2.is-alvo { border-style: solid; border-color: var(--csd-amarelo); box-shadow: 0 0 0 3px rgba(253, 185, 19, .35); }
+.csd-arvore__ramo--2.is-alvo > .csd-arvore__cabeca { background: rgba(253, 185, 19, .15); }
+@media (max-width: 760px) {
+  .csd-linha { grid-template-columns: 18px minmax(0, 1fr) 56px 56px; }
+  .csd-linha > .csd-linha__cel:nth-child(3), .csd-linha > .csd-linha__cel:nth-child(4),
+  .csd-linha > .csd-linha__cel:nth-child(5), .csd-linha > .csd-linha__cel:nth-child(6) { display: none; }
+}.csd-arvore.is-arrastando .csd-arvore__ramo--1 { border-style: dashed; border-color: var(--csd-azul); }
+.csd-arvore__ramo--1.is-alvo { border-style: solid; border-color: var(--csd-amarelo); box-shadow: 0 0 0 3px rgba(253, 185, 19, .35); }
+.csd-arvore__ramo--1.is-alvo > .csd-arvore__cabeca { background: rgba(253, 185, 19, .15); }
+/* ---------- CSD v1.24: barra clean (Painel Geral / Visao Gerencial) ---------- */
+.csd-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--ctc-color-border); border-radius: 14px; background: rgba(255, 255, 255, .85); box-shadow: 0 1px 2px rgba(16, 24, 40, .05); backdrop-filter: blur(6px); }
+.csd-barra .ctc-segmented { background: #f1f4f9; }
+.csd-navdata { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: var(--ctc-radius-pill); background: #f1f4f9; }
+.csd-navdata .ctc-btn { border-radius: var(--ctc-radius-pill); }
+.csd-navdata__data { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px; border: 0; border-radius: var(--ctc-radius-pill); background: var(--ctc-white); box-shadow: 0 1px 2px rgba(16, 24, 40, .08); color: var(--csd-marinho); font: inherit; font-size: var(--ctc-fs-sm); font-weight: var(--ctc-fw-bold); cursor: pointer; white-space: nowrap; }
+.csd-navdata__data > svg { color: var(--csd-azul); }
+.csd-navdata__data:hover { box-shadow: 0 0 0 2px rgba(0, 91, 171, .18); }
+.csd-navdata__input { position: absolute; left: 0; bottom: 0; width: 100%; height: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.csd-chip-filtro { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px 0 10px; border: 1px solid rgba(0, 91, 171, .25); border-radius: var(--ctc-radius-pill); background: var(--ctc-brand-50); color: var(--csd-azul); font: inherit; font-size: var(--ctc-fs-xs); font-weight: var(--ctc-fw-semibold); cursor: pointer; }
+.csd-chip-filtro:hover { background: rgba(0, 91, 171, .12); }
+.csd-conta { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 4px; padding: 0 5px; border-radius: var(--ctc-radius-pill); background: var(--csd-azul); color: var(--ctc-white); font-size: 11px; font-weight: var(--ctc-fw-bold); }
+.csd-menu--filtros { min-width: 260px; padding: 12px; gap: 10px; }
+.csd-menu__titulo { font-size: var(--ctc-fs-xs); font-weight: var(--ctc-fw-bold); color: var(--ctc-neutral-500); text-transform: uppercase; letter-spacing: .04em; }
+.csd-menu__grupo { display: flex; flex-direction: column; gap: 6px; }
+.csd-menu__rotulo { font-size: var(--ctc-fs-sm); font-weight: var(--ctc-fw-semibold); color: var(--csd-marinho); }
+
+/* ---------- CSD v1.24: Painel Geral do dia mais visual ---------- */
+.csd-destaque { display: grid; grid-template-columns: minmax(220px, 260px) minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; padding: 18px; border-radius: 16px; background: linear-gradient(135deg, #ffffff 0%, #f3f7fd 100%); border: 1px solid var(--ctc-color-border); box-shadow: 0 6px 18px rgba(0, 20, 77, .06); }
+.csd-destaque__geral { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.csd-destaque__pct > strong { display: block; font-size: 28px; line-height: 1; color: var(--csd-marinho); }
+.csd-destaque__pct > span { font-size: var(--ctc-fs-xs); color: var(--ctc-neutral-600); }
+.csd-destaque__meio { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.csd-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.csd-num { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 12px; background: var(--ctc-white); border: 1px solid var(--ctc-color-border); }
+.csd-num > strong { font-size: 22px; line-height: 1.1; color: var(--csd-marinho); font-variant-numeric: tabular-nums; }
+.csd-num > span { font-size: var(--ctc-fs-xs); color: var(--ctc-neutral-600); font-weight: var(--ctc-fw-semibold); }
+.csd-num.is-ok { box-shadow: inset 3px 0 0 var(--ctc-success-solid); }
+.csd-num.is-ok > strong { color: var(--ctc-success-strong); }
+.csd-num.is-baixa { box-shadow: inset 3px 0 0 var(--ctc-danger-solid); }
+.csd-num.is-baixa > strong { color: var(--ctc-danger-solid); }
+.csd-num.is-atencao { box-shadow: inset 3px 0 0 var(--ctc-warning-strong); }
+.csd-num.is-atencao > strong { color: var(--ctc-warning-strong); }
+.csd-dupla { display: flex; flex-direction: column; gap: 5px; }
+.csd-dupla__titulo { font-size: var(--ctc-fs-xs); font-weight: var(--ctc-fw-bold); color: var(--ctc-neutral-600); text-transform: uppercase; letter-spacing: .03em; }
+.csd-dupla__barra { width: 100%; height: 10px; border: 0; border-radius: var(--ctc-radius-pill); overflow: hidden; background: var(--csd-amarelo); appearance: none; }
+.csd-dupla__barra::-webkit-progress-bar { background: var(--csd-amarelo); border-radius: var(--ctc-radius-pill); }
+.csd-dupla__barra::-webkit-progress-value { background: var(--csd-azul); border-radius: var(--ctc-radius-pill) 0 0 var(--ctc-radius-pill); }
+.csd-dupla__barra::-moz-progress-bar { background: var(--csd-azul); }
+.csd-dupla__legenda { display: flex; justify-content: space-between; gap: 8px; font-size: var(--ctc-fs-xs); font-weight: var(--ctc-fw-semibold); }
+.csd-dupla__legenda > .is-a { color: var(--csd-azul); }
+.csd-dupla__legenda > .is-b { color: #8a6100; }
+.csd-destaque__setores { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.csd-setbars { display: flex; flex-direction: column; gap: 4px; max-height: 230px; overflow: auto; padding-right: 4px; }
+.csd-setbar { display: grid; grid-template-columns: minmax(0, 1fr) 90px 36px; align-items: center; gap: 8px; padding: 3px 6px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: var(--ctc-fs-xs); text-align: left; cursor: pointer; }
+.csd-setbar:hover { background: var(--ctc-brand-50); }
+.csd-setbar__nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--ctc-fw-semibold); color: var(--csd-marinho); }
+.csd-setbar__valor { text-align: right; font-weight: var(--ctc-fw-bold); color: var(--csd-marinho); font-variant-numeric: tabular-nums; }
+.csd-setbar__barra { width: 100%; height: 8px; border: 0; border-radius: var(--ctc-radius-pill); overflow: hidden; background: #e8edf5; appearance: none; }
+.csd-setbar__barra::-webkit-progress-bar { background: #e8edf5; border-radius: var(--ctc-radius-pill); }
+.csd-setbar__barra::-webkit-progress-value { border-radius: var(--ctc-radius-pill); background: var(--csd-azul); }
+.csd-setbar--ok .csd-setbar__barra::-webkit-progress-value { background: var(--ctc-success-solid); }
+.csd-setbar--atencao .csd-setbar__barra::-webkit-progress-value { background: var(--ctc-warning-strong); }
+.csd-setbar--baixa .csd-setbar__barra::-webkit-progress-value { background: var(--ctc-danger-solid); }
+.csd-setbar--ok .csd-setbar__barra::-moz-progress-bar { background: var(--ctc-success-solid); }
+.csd-setbar--atencao .csd-setbar__barra::-moz-progress-bar { background: var(--ctc-warning-strong); }
+.csd-setbar--baixa .csd-setbar__barra::-moz-progress-bar { background: var(--ctc-danger-solid); }
+.csd-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 2px 4px; font-size: var(--ctc-fs-xs); color: var(--ctc-neutral-600); }
+.csd-legenda > strong { color: var(--csd-marinho); font-size: var(--ctc-fs-sm); }
+.csd-legenda__item { display: inline-flex; align-items: center; gap: 6px; }
+.csd-legenda__item::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.csd-legenda__item.is-ok { color: var(--ctc-success-strong); }
+.csd-legenda__item.is-atencao { color: var(--ctc-warning-strong); }
+.csd-legenda__item.is-baixa { color: var(--ctc-danger-solid); }
+.csd-legenda__dica { font-style: italic; }
+.csd-funcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.csd-funcs > .ctc-form-grid__full { grid-column: 1 / -1; }
+.csd-func { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--ctc-color-border); border-left: 3px solid var(--ctc-neutral-300); border-radius: 12px; background: var(--ctc-white); transition: box-shadow var(--ctc-dur-base) var(--ctc-ease), transform var(--ctc-dur-base) var(--ctc-ease); }
+.csd-func:hover { box-shadow: 0 4px 12px rgba(0, 20, 77, .1); transform: translateY(-1px); }
+.csd-func--ok { border-left-color: var(--ctc-success-solid); }
+.csd-func--atencao { border-left-color: var(--ctc-warning-strong); }
+.csd-func--baixa { border-left-color: var(--ctc-danger-solid); }
+.csd-func.ctc-kpi--highlight { box-shadow: 0 0 0 2px var(--csd-azul); }
+.csd-func > svg { flex: none; }
+.csd-func__texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.csd-func__nome { font-size: var(--ctc-fs-sm); font-weight: var(--ctc-fw-bold); color: var(--csd-marinho); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.csd-func__meta { display: flex; align-items: center; gap: 6px; font-size: var(--ctc-fs-xs); color: var(--ctc-neutral-600); }
+.csd-func__classe { padding: 0 6px; border-radius: var(--ctc-radius-pill); background: #eef2f8; color: var(--ctc-neutral-600); font-weight: var(--ctc-fw-semibold); font-size: 10px; }
+.csd-func__origem { font-size: 11px; color: var(--ctc-neutral-500); }
+@media (max-width: 1100px) { .csd-destaque { grid-template-columns: 1fr 1fr; } .csd-destaque__setores { grid-column: 1 / -1; } }
+@media (max-width: 680px) { .csd-destaque { grid-template-columns: 1fr; } .csd-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -6447,7 +6560,7 @@ function abrirPainelControlador({
 /* ===== app.js ===== */
 /* =============================================================================
    CSD — Controle de Efetivo (RH) — app.js
-   Versao: 1.16.0 (menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
+   Versao: 1.24.0 (barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
    1.1.0: Visao gerencial
    1.0.0: Etapa 5 - perfis de acesso
    0.4.0: Etapa 4 - indicadores
@@ -6520,6 +6633,7 @@ const NOME_PERFIL = { controlador: 'Controlador (RH / Apontador)', visualizador:
 const sessao = criarSessao();
 let baseDemonstrativa = false;   // true quando nenhum JSON foi importado
 let appAtual = null;             // aplicativo montado (para navegar apos importar)
+const VERSAO_APP = '1.24.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
 
 /**
  * Versoes de "Salvar na nuvem": Firebase quando configurado pelo administrador,
@@ -7590,7 +7704,7 @@ function gravarLote(lote, analise, { criarFuncoes }) {
   // Situacao pelo ultimo dia do arquivo (apropriacao), se o arquivo for o mais recente.
   // So quem APARECE no ultimo dia tem o status ajustado (Ativo/Ferias/Afastado).
   // Quem nao aparece NAO e desligado: desligamento so por lancamento do RH
-  // (lista Cadastros e base > Sem apontamento). Desligado que voltou a aparecer e so avisado.
+  // (lista Cadastros e base > Desligamentos). Desligado que voltou a aparecer e so avisado.
   const ultimaDataArquivo = analise.datas[analise.datas.length - 1];
   const ultimaDataBase = datasApontadas().filter((d) => !lote.apontamentos[d]).pop() || '';
   if (lote.definirStatus && ultimaDataArquivo && ultimaDataArquivo >= ultimaDataBase) {
@@ -8053,7 +8167,8 @@ function colunaEmFracaoDia(valores) {
 /* --- 04B.3 Leitura do arquivo -> registros { ref, trecho, nome, matricula, data, he } --- */
 
 const CABECALHO_HE = {
-  matricula: (k) => /^(matr|chapa\b|registro\b|re\b|cod(igo)?\b|cracha)/.test(k),
+  // "Codigo da Filial", "Codigo da funcao" etc. NAO sao matricula; so "codigo do funcionario/colaborador"
+  matricula: (k) => /^(matr|chapa\b|registro\b|re\b|cracha)/.test(k) || /^cod(igo)?\.?\s*(do|de|da)?\s*(func(ionario)?\b|colab|empreg|trabalh)/.test(k),
   nome: (k) => /(nome|colaborador|funcionario|empregado|trabalhador)/.test(k) && !/(funcao|cargo|empresa|setor)/.test(k),
   data: (k) => /^(data|dia\b|date|competencia)/.test(k),
   he: (k) => /(hora|hr|hs)s?\.?\s*(extra|ext\b|ext\.)/.test(k) || /(^|\s)h\.?\s?e\.?(?=\s|$|\d|%)/.test(k) || /\bextras?\b/.test(k),
@@ -8150,8 +8265,13 @@ function indiceBuscaColaboradores() {
 /** Nome do arquivo -> colaborador: exato, apelido ou nome abreviado (todas as palavras, na ordem, unico). */
 function buscarColaboradorHe(indice, nome, matricula) {
   const km = semZeros(matricula);
-  if (km && indice.porMatricula.has(km)) return { c: indice.porMatricula.get(km), forma: 'matrícula' };
   const k = chaveDe(nome).replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (km && indice.porMatricula.has(km)) {
+    const c = indice.porMatricula.get(km);
+    // matricula so vale se o nome da planilha (quando houver) bate com o cadastro: primeiro nome igual
+    const primeiro = (t) => chaveDe(t).replace(/[^a-z ]/g, ' ').trim().split(/\s+/)[0];
+    if (!k || [c.nome, ...(c.apelidos || [])].some((n) => primeiro(n) === k.split(' ')[0])) return { c, forma: 'matrícula' };
+  }
   if (!k) return null;
   if (indice.porNome.has(k)) return indice.porNome.get(k);
   const partes = k.split(' ').filter((p) => p.length > 2 || !['de', 'da', 'do', 'e'].includes(p));
@@ -8515,30 +8635,25 @@ function paginaPainel(app) {
   const redesenhar = () => app.navegar('painel');
 
   // Barra de controle: data (com dia anterior/proximo apontado), filtros e tela cheia
-  const campoData = h('input', {
-    type: 'date', class: 'ctc-input ctc-input--sm', value: data, 'aria-label': 'Data do painel',
-    onChange: (e) => { if (e.target.value) { estadoPainel.data = e.target.value; redesenhar(); } },
-  });
   const anterior = [...datas].reverse().find((d) => d < data);
   const proximo = datas.find((d) => d > data);
   const irPara = (d) => { if (d) { estadoPainel.data = d; redesenhar(); } };
-  const controles = barraControles(
-    [
-      h('div', { class: 'ctc-input-group' }, h('span', { class: 'ctc-input-group__addon' }, 'Data'), campoData),
-      criarBotao({ icone: 'chevron-esquerda', variante: 'outline', tamanho: 'sm', titulo: 'Dia apontado anterior', desabilitado: !anterior, onClick: () => irPara(anterior) }),
-      criarBotao({ texto: 'Hoje', variante: 'outline', tamanho: 'sm', onClick: () => { estadoPainel.data = hojeIso(); redesenhar(); } }),
-      criarBotao({ icone: 'chevron-direita', variante: 'outline', tamanho: 'sm', titulo: 'Próximo dia apontado', desabilitado: !proximo, onClick: () => irPara(proximo) }),
-      h('span', { class: 'ctc-text-sm ctc-text-strong' }, formatarData(data, 'longa')),
+  const controles = barraPainelClean({
+    data, texto: formatarData(data, 'longa'), aoTrocar: irPara,
+    anterior: { data: anterior, titulo: 'Dia apontado anterior' },
+    proximo: { data: proximo, titulo: 'Próximo dia apontado' },
+    filtros: [
+      { rotulo: 'Origem', valor: estadoPainel.origem, opcoes: [{ valor: '', texto: 'Todos' }, { valor: 'Próprio', texto: 'Próprios' }, { valor: 'Terceirizado', texto: 'Terceiros' }], onMudar: (v) => { estadoPainel.origem = v; redesenhar(); } },
+      { rotulo: 'Mão de obra', valor: estadoPainel.classe, opcoes: [{ valor: '', texto: 'MOD+MOI' }, { valor: 'MOD', texto: 'MOD' }, { valor: 'MOI', texto: 'MOI' }], onMudar: (v) => { estadoPainel.classe = v; redesenhar(); } },
     ],
-    [
-      criarSegmentado({ rotulo: 'Origem', valor: estadoPainel.origem, opcoes: [{ valor: '', texto: 'Todos' }, { valor: 'Próprio', texto: 'Próprios' }, { valor: 'Terceirizado', texto: 'Terceiros' }], onMudar: (v) => { estadoPainel.origem = v; redesenhar(); } }).elemento,
-      criarSegmentado({ rotulo: 'MOD/MOI', valor: estadoPainel.classe, opcoes: [{ valor: '', texto: 'MOD+MOI' }, { valor: 'MOD', texto: 'MOD' }, { valor: 'MOI', texto: 'MOI' }], onMudar: (v) => { estadoPainel.classe = v; redesenhar(); } }).elemento,
-      criarBotao({ texto: 'Exportar efetivo do dia', icone: 'download', variante: 'outline', tamanho: 'sm', titulo: 'Baixa um Excel com o efetivo do dia (resumo e lista de colaboradores)', onClick: () => exportarEfetivoDia(data, { origem: estadoPainel.origem, classe: estadoPainel.classe }) }),
-      criarBotao({
-        icone: 'painel', variante: 'outline', tamanho: 'sm', titulo: 'Tela cheia (TV / monitor da obra)',
-        onClick: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()),
-      }),
-    ]);
+    acoes: [
+      { texto: 'Ir para hoje', icone: 'calendario', onClick: () => irPara(hojeIso()) },
+      { texto: `Exportar efetivo de ${formatarData(data)}`, icone: 'download', onClick: () => exportarEfetivoDia(data, { origem: estadoPainel.origem, classe: estadoPainel.classe }) },
+      { texto: 'Tela cheia (TV da obra)', icone: 'painel', onClick: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()) },
+      { texto: 'Expandir todos os setores', icone: 'chevron-baixo', separar: true, onClick: () => recolherTodos(false) },
+      { texto: 'Recolher todos os setores', icone: 'chevron-direita', onClick: () => recolherTodos(true) },
+    ],
+  });
 
   /* Quadro principal: um bloco por SETOR (na ordem em que aparece na planilha / lancamento),
      com um circulo por funcao. O circulo enche conforme presentes / meta:
@@ -8650,29 +8765,92 @@ function paginaPainel(app) {
     }).elemento;
   }
 
-  /** Card circular de uma funcao no setor. */
+  /** Faixa de cor pela presenca: ok (90%+), atencao (70-89%), baixa (<70%), neutra (sem meta). */
+  const nivel = (pct, meta) => (!meta ? 'neutro' : pct >= 90 ? 'ok' : pct >= 70 ? 'atencao' : 'baixa');
+
+  /** Bloco compacto de uma funcao no setor: anel pequeno + nome + presentes/meta. */
   const cardCirculo = (g) => {
-    const card = h('div', { class: 'ctc-card ctc-stack ctc-text-center' },
-      anelProgresso({ percentual: g.pct, valor: g.presentes, neutro: !g.meta, rotulo: `${g.nome}: ${g.presentes} de ${g.meta}` }),
-      h('div', { class: 'ctc-text-sm ctc-text-strong' }, g.nome),
-      h('div', { class: 'ctc-text-xs ctc-text-muted' },
-        g.meta ? `${g.presentes} de ${g.meta} ${g.usaPrevisto ? 'previsto' : 'no dia'} · ${formatarNumero(g.pct, 0)}%` : 'Folga no dia'),
-      h('div', { class: 'ctc-text-xs ctc-text-subtle' }, `Próprio ${g.proprios} · Terc. ${g.terceiros}${g.classe ? ` · ${g.classe}` : ''}`));
+    const card = h('div', { class: `csd-func csd-func--${nivel(g.pct, g.meta)}` },
+      anelProgresso({ percentual: g.pct, valor: g.presentes, neutro: !g.meta, tamanho: 46, rotulo: `${g.nome}: ${g.presentes} de ${g.meta}` }),
+      h('div', { class: 'csd-func__texto' },
+        h('span', { class: 'csd-func__nome', title: g.nome }, g.nome),
+        h('span', { class: 'csd-func__meta' },
+          g.meta ? `${g.presentes} de ${g.meta} · ${formatarNumero(g.pct, 0)}%` : 'Folga no dia',
+          g.classe ? h('span', { class: 'csd-func__classe' }, g.classe) : null),
+        g.terceiros && g.proprios ? h('span', { class: 'csd-func__origem' }, `${g.proprios} próprio(s) · ${g.terceiros} terceiro(s)`) : null));
     return tornarInterativo(card, `${g.setor}|${g.funcaoId}`, `${g.nome} (${g.setor})`, () => detalheGrupo(g));
   };
 
+  const resumoSetores = [];
   const blocosSetor = [...setores.entries()].map(([setor, grupos], i) => {
     const lista = [...grupos.values()].sort((a, b) => b.presentes - a.presentes || a.nome.localeCompare(b.nome));
     const presentes = lista.reduce((s, g) => s + g.presentes, 0);
     const meta = lista.reduce((s, g) => s + g.meta, 0);
-    const grade = h('div', { class: 'ctc-grid ctc-grid--auto' }, lista.map(cardCirculo));
+    const pct = meta ? (presentes / meta) * 100 : 0;
+    resumoSetores.push({ setor, presentes, meta, pct });
+    const grade = h('div', { class: 'csd-funcs' }, lista.map(cardCirculo));
     return painelRecolhivel({
       chave: setor, recolhidos: estadoPainel.recolhidos,
       titulo: setor, icone: 'usuario', tema: (i % 5) + 1,
-      tag: `${lista.length} função(ões) · ${meta ? `${presentes} de ${meta} · ${formatarNumero((presentes / meta) * 100, 0)}%` : 'folga no dia'}`,
+      tag: `${presentes} de ${meta} · ${meta ? `${formatarNumero(pct, 0)}%` : 'folga'} · ${lista.length} função(ões)`,
       conteudo: grade,
     });
   });
+
+  /* --- Destaque do dia: presenca geral, situacoes, origem / MOD-MOI e presenca por setor --- */
+  const regsFiltro = regsDia.filter((r) => passaFiltro(indiceColaborador.get(r.c), r.f));
+  const contaSt = (st) => regsFiltro.filter((r) => r.st === st).length;
+  const presentesDia = contaSt('presente');
+  const escaladosDia = regsFiltro.filter((r) => r.st !== 'folga').length;
+  const pctDia = escaladosDia ? (presentesDia / escaladosDia) * 100 : 0;
+  const presentesDe = (teste) => regsFiltro.filter((r) => r.st === 'presente' && teste(r)).length;
+  const barraDupla = (titulo, a, b) => {
+    const total = a.valor + b.valor;
+    const pa = total ? Math.round((a.valor / total) * 100) : 0;
+    return h('div', { class: 'csd-dupla' },
+      h('div', { class: 'csd-dupla__titulo' }, titulo),
+      h('progress', { class: 'csd-dupla__barra', max: 100, value: pa, 'aria-label': `${a.rotulo} ${pa}%` }),
+      h('div', { class: 'csd-dupla__legenda' },
+        h('span', { class: 'is-a' }, `${a.rotulo} ${formatarNumero(a.valor)} · ${pa}%`),
+        h('span', { class: 'is-b' }, `${b.rotulo} ${formatarNumero(b.valor)} · ${total ? 100 - pa : 0}%`)));
+  };
+  const numero = (rotulo, valor, classe = '') => h('div', { class: `csd-num ${classe}` }, h('strong', {}, formatarNumero(valor)), h('span', {}, rotulo));
+  const irParaSetor = (setor) => {
+    const painel = [...areaSetores.querySelectorAll('.ctc-panel--recolhivel')].find((p) => p.dataset.chave === setor);
+    if (!painel) return;
+    if (estadoPainel.recolhidos.has(setor)) { estadoPainel.recolhidos.delete(setor); definirRecolhido(painel, false); }
+    painel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const maxSetor = Math.max(1, ...resumoSetores.map((s) => s.presentes));
+  const destaque = h('div', { class: 'csd-destaque' },
+    h('div', { class: 'csd-destaque__geral' },
+      anelProgresso({ percentual: pctDia, valor: presentesDia, tamanho: 132, rotulo: `Presença do dia: ${formatarNumero(pctDia, 0)}%` }),
+      h('div', { class: 'csd-destaque__pct' },
+        h('strong', {}, `${formatarNumero(pctDia, 0)}%`),
+        h('span', {}, `de presença · ${formatarNumero(presentesDia)} de ${formatarNumero(escaladosDia)} escalados`))),
+    h('div', { class: 'csd-destaque__meio' },
+      h('div', { class: 'csd-nums' },
+        numero('Presentes', presentesDia, 'is-ok'),
+        numero('Faltas', contaSt('falta'), 'is-baixa'),
+        numero('Atestados', contaSt('atestado'), 'is-atencao'),
+        numero('Folgas', contaSt('folga')),
+        numero('Férias', contaSt('ferias')),
+        numero('Afastados', contaSt('afastado'))),
+      barraDupla('Presentes por origem',
+        { rotulo: 'Próprios', valor: presentesDe((r) => indiceColaborador.get(r.c)?.origem !== 'Terceirizado') },
+        { rotulo: 'Terceiros', valor: presentesDe((r) => indiceColaborador.get(r.c)?.origem === 'Terceirizado') }),
+      barraDupla('Presentes por tipo de mão de obra',
+        { rotulo: 'MOD', valor: presentesDe((r) => indiceFuncao.get(r.f)?.classe === 'MOD') },
+        { rotulo: 'MOI', valor: presentesDe((r) => indiceFuncao.get(r.f)?.classe !== 'MOD') })),
+    h('div', { class: 'csd-destaque__setores' },
+      h('div', { class: 'csd-dupla__titulo' }, 'Presentes por setor'),
+      h('div', { class: 'csd-setbars' }, ordenar(resumoSetores, [{ campo: 'presentes', direcao: 'desc' }]).map((s) => h('button', {
+        type: 'button', class: `csd-setbar csd-setbar--${nivel(s.pct, s.meta)}`, title: `${s.setor}: ${s.presentes} de ${s.meta} (${formatarNumero(s.pct, 0)}%) — clique para ir ao setor`,
+        onClick: () => irParaSetor(s.setor),
+      },
+      h('span', { class: 'csd-setbar__nome' }, s.setor),
+      h('progress', { class: 'csd-setbar__barra', max: maxSetor, value: s.presentes, 'aria-hidden': 'true' }),
+      h('span', { class: 'csd-setbar__valor' }, formatarNumero(s.presentes)))))));
   const todosSetores = [...setores.keys()];
   const recolherTodos = (recolher) => {
     todosSetores.forEach((s) => (recolher ? estadoPainel.recolhidos.add(s) : estadoPainel.recolhidos.delete(s)));
@@ -8702,13 +8880,14 @@ function paginaPainel(app) {
     controles,
     semDados,
     n.temApontamento ? h('div', { class: 'ctc-stack' },
-      h('div', { class: 'ctc-toolbar' },
-        h('span', { class: 'ctc-text-sm ctc-text-strong' }, `${todosSetores.length} área(s) no dia`),
+      destaque,
+      h('div', { class: 'csd-legenda' },
+        h('strong', {}, `${todosSetores.length} setor(es) no dia`),
+        h('span', { class: 'csd-legenda__item is-ok' }, '90% ou mais'),
+        h('span', { class: 'csd-legenda__item is-atencao' }, '70% a 89%'),
+        h('span', { class: 'csd-legenda__item is-baixa' }, 'abaixo de 70%'),
         h('span', { class: 'ctc-spacer' }),
-        criarBotao({ texto: 'Expandir todas', variante: 'outline', tamanho: 'sm', onClick: () => recolherTodos(false) }),
-        criarBotao({ texto: 'Recolher todas', variante: 'outline', tamanho: 'sm', onClick: () => recolherTodos(true) })),
-      h('div', { class: 'ctc-text-xs ctc-text-muted' },
-        'Um bloco por setor, na ordem da planilha. Cada círculo é uma função: enche conforme os presentes do dia sobre o previsto do mês (quando cadastrado em Planejado x Realizado e a função está num só setor) ou, sem previsto, sobre o efetivo lançado no dia naquela função e setor (sem contar folgas). Verde = 90% ou mais · amarelo = 70% a 89% · vermelho = abaixo de 70%. Clique num círculo para ver quem compõe o grupo; clique no título de uma área para recolher ou expandir.'),
+        h('span', { class: 'csd-legenda__dica', title: 'O anel enche com os presentes sobre o efetivo escalado no dia naquela função e setor (sem folgas).' }, 'Clique numa função para ver as pessoas')),
       areaSetores) : null,
   ];
 }
@@ -8720,6 +8899,51 @@ function paginaPainel(app) {
 function barraControles(esquerda = [], direita = []) {
   return h('div', { class: 'ctc-card ctc-toolbar' },
     ...esquerda, direita.length ? h('span', { class: 'ctc-spacer' }) : null, ...direita);
+}
+
+/**
+ * Barra "clean" do Painel Geral e da Visao Gerencial (v1.24):
+ * [‹  data por extenso (abre o calendario)  ›] [Dia|Semana|Mes]  ......  [chips ativos] [Filtros] [⋯]
+ * - filtros: [{ rotulo, valor, opcoes:[{valor,texto}], onMudar }] ficam num popover;
+ *   os que estao ativos aparecem como chips (clique no chip limpa o filtro).
+ * - acoes: [{ texto, icone, onClick, separar }] ficam no menu ⋯.
+ */
+function barraPainelClean({ data, texto, anterior, proximo, aoTrocar, periodo = null, filtros = [], acoes = [], editavel = false }) {
+  const entrada = h('input', {
+    type: 'date', class: `csd-navdata__input${editavel ? ' ctc-allow-readonly' : ''}`, value: data, tabindex: '-1', 'aria-hidden': 'true',
+    onChange: (e) => { if (e.target.value) aoTrocar(e.target.value); },
+  });
+  const abrirCalendario = () => { try { entrada.showPicker(); } catch (_) { entrada.focus(); } };
+  const nav = h('div', { class: 'csd-navdata' },
+    criarBotao({ icone: 'chevron-esquerda', variante: 'ghost', tamanho: 'sm', titulo: anterior?.titulo || 'Anterior', desabilitado: !anterior?.data, onClick: () => aoTrocar(anterior.data) }),
+    h('button', { type: 'button', class: 'csd-navdata__data', title: 'Escolher a data', onClick: abrirCalendario },
+      criarIcone('calendario', 15), h('span', {}, texto), entrada),
+    criarBotao({ icone: 'chevron-direita', variante: 'ghost', tamanho: 'sm', titulo: proximo?.titulo || 'Próximo', desabilitado: !proximo?.data, onClick: () => aoTrocar(proximo.data) }));
+
+  const ativos = filtros.filter((f) => f.valor);
+  const chips = ativos.map((f) => h('button', {
+    type: 'button', class: 'csd-chip-filtro', title: `Limpar filtro: ${f.rotulo}`, onClick: () => f.onMudar(''),
+  }, h('span', {}, f.opcoes.find((o) => o.valor === f.valor)?.texto || f.valor), criarIcone('fechar', 12)));
+
+  let blocoFiltros = null;
+  if (filtros.length) {
+    const pop = h('div', { class: 'csd-menu csd-menu--filtros', popover: 'auto' },
+      h('div', { class: 'csd-menu__titulo' }, 'Filtros'),
+      ...filtros.map((f) => h('div', { class: 'csd-menu__grupo' },
+        h('span', { class: 'csd-menu__rotulo' }, f.rotulo),
+        criarSegmentado({ rotulo: f.rotulo, valor: f.valor, opcoes: f.opcoes, onMudar: (v) => { pop.hidePopover(); f.onMudar(v); } }).elemento)));
+    const gatilho = criarBotao({ texto: 'Filtros', icone: 'filtro', variante: 'ghost', tamanho: 'sm', titulo: 'Filtrar por origem e tipo de mão de obra' });
+    if (ativos.length) gatilho.append(h('span', { class: 'csd-conta' }, String(ativos.length)));
+    pop.addEventListener('toggle', (e) => { gatilho.classList.toggle('csd-menu-ancora', e.newState === 'open'); });
+    gatilho.addEventListener('click', () => { gatilho.classList.add('csd-menu-ancora'); pop.togglePopover(); });
+    blocoFiltros = h('span', { class: 'csd-menu-caixa' }, gatilho, pop);
+  }
+  const mais = acoes.length ? menuOpcoes('', acoes, { apenasEdicao: false, variante: 'ghost', icone: 'menu', titulo: 'Mais ações' }) : null;
+
+  return h('div', { class: 'csd-barra' },
+    nav, periodo,
+    h('span', { class: 'ctc-spacer' }),
+    ...chips, blocoFiltros, mais);
 }
 
 /* ---------------------------------------------------------------------------
@@ -8957,6 +9181,7 @@ function painelRecolhivel({ chave, recolhidos, ...opcoes }) {
     acoes: [...(opcoes.acoes || []), { icone: 'chevron-direita', variante: 'ghost', titulo: 'Recolher área', onClick: (e) => { e?.stopPropagation?.(); alternar(); } }],
   }).elemento;
   painel.classList.add('ctc-panel--recolhivel');
+  painel.dataset.chave = chave;
   const cabecalho = painel.querySelector('.ctc-panel__header');
   cabecalho.setAttribute('role', 'button');
   cabecalho.setAttribute('tabindex', '0');
@@ -9039,7 +9264,7 @@ function paginaLancamento(app) {
   };
   const ids = new Set(regsDia.keys());
   // ativos sem apontamento ha X+ dias ficam fora da lista (nao viram 'presente' por padrao);
-  // o RH confere em Cadastros e base > Sem apontamento. Quem ja tem lancamento no dia sempre aparece.
+  // o RH confere em Cadastros e base > Desligamentos. Quem ja tem lancamento no dia sempre aparece.
   const sumidos = new Set(data >= (datasApontadas().pop() || '') ? semApontamento().map((x) => x.c.id) : []);
   colaboradores.forEach((c) => { if (ativoNaData(c, data) && !sumidos.has(c.id)) ids.add(c.id); });
   // Apontador: so os colaboradores dos setores liberados para ele
@@ -9503,10 +9728,11 @@ function itensDocumentacao() {
   colaboradores.filter((c) => c.status !== 'Desligado' && colaboradorPassa(c)).forEach((c) => {
     const base = { id: c.id, nome: c.nome, funcao: nomeFuncao(c.funcaoId), origem: c.origem, empresa: c.empresa, setor: c.setor };
     const aso = situacaoValidade(c.asoValidade);
-    itens.push({ ...base, item: 'ASO', validade: c.asoValidade || '', ...aso });
+    itens.push({ ...base, item: 'ASO', realizacao: c.asoData || '', validade: c.asoValidade || '', ...aso });
     (nrsPorColab.get(c.id) || new Map()).forEach((t) => itens.push({ ...base, item: t.nr, realizacao: t.realizacao || '', validade: t.validade || '', ref: t, ...situacaoValidade(t.validade) }));
-    const integrado = c.integracao === 'Sim';
-    itens.push({ ...base, item: 'Integração', validade: c.integracaoData || '', dias: null, situacao: integrado ? 'Realizada' : 'Pendente' });
+    // Integracao = data de inicio na obra (admissao / "Inicio" da apropriacao). Nao tem validade.
+    const dataIntegracao = c.integracaoData || c.admissao || '';
+    itens.push({ ...base, item: 'Integração', realizacao: dataIntegracao, validade: '', dias: null, situacao: dataIntegracao ? 'Realizada' : 'Pendente' });
   });
   itens.forEach((i) => { i.grupo = i.situacao === 'Em dia' || i.situacao === 'Realizada' ? 'Em dia' : 'Alerta'; });
   return itens;
@@ -9620,7 +9846,7 @@ function abrirDetalheDocumentacao(id, redesenhar) {
       dado('Matrícula', c.matricula), dado('Admissão', c.admissao ? formatarData(c.admissao) : ''),
       h('div', { class: 'csd-doc-dado' }, h('span', { class: 'ctc-text-xs ctc-text-muted' }, 'Situação geral'), criarBadge({ texto: linha?.geral || '—', variante: VARIANTE_GERAL[linha?.geral] }))),
     tabela.elemento,
-    h('p', { class: 'ctc-text-xs ctc-text-muted' }, 'ASO e integração são editados no cadastro do colaborador; os treinamentos NR, aqui.'));
+    h('p', { class: 'ctc-text-xs ctc-text-muted' }, 'Integração = data de início do colaborador (admissão) e não tem validade. ASO no cadastro do colaborador ou em "Carregar planilha de ASO"; os treinamentos NR, aqui.'));
   const modal = criarModal({
     titulo: c.nome, tamanho: 'lg', destruirAoFechar: true, conteudo,
     acoes: [
@@ -9639,11 +9865,11 @@ function paginaDocumentacao(app) {
     const itens = itensDocumentacao();
     const conta = (item, situacao) => itens.filter((i) => (item === 'NR' ? !['ASO', 'Integração'].includes(i.item) : i.item === item) && i.situacao === situacao).length;
     const kpis = h('div', { class: 'ctc-grid ctc-grid--6' },
-      criarKpi({ rotulo: 'ASO vencido', valor: conta('ASO', 'Vencido'), formato: 'numero', variante: 'danger' }).elemento,
+      criarKpi({ rotulo: 'ASO em dia', valor: conta('ASO', 'Em dia'), formato: 'numero', variante: 'success' }).elemento,
       criarKpi({ rotulo: 'ASO a vencer (30 dias)', valor: conta('ASO', 'A vencer'), formato: 'numero', variante: 'warning' }).elemento,
+      criarKpi({ rotulo: 'ASO vencido', valor: conta('ASO', 'Vencido'), formato: 'numero', variante: 'danger' }).elemento,
       criarKpi({ rotulo: 'ASO não informado', valor: conta('ASO', 'Não informado'), formato: 'numero', variante: 'danger' }).elemento,
-      criarKpi({ rotulo: 'NR vencida', valor: conta('NR', 'Vencido'), formato: 'numero', variante: 'danger' }).elemento,
-      criarKpi({ rotulo: 'NR a vencer (30 dias)', valor: conta('NR', 'A vencer'), formato: 'numero', variante: 'warning' }).elemento,
+      criarKpi({ rotulo: 'NR vencida ou a vencer', valor: conta('NR', 'Vencido') + conta('NR', 'A vencer'), formato: 'numero', variante: 'warning' }).elemento,
       criarKpi({ rotulo: 'Integração pendente', valor: conta('Integração', 'Pendente'), formato: 'numero', variante: 'danger' }).elemento);
 
     const redesenhar = () => app.navegar('documentacao');
@@ -9660,7 +9886,7 @@ function paginaDocumentacao(app) {
       { campo: 'geral', titulo: 'Situação geral', render: (v) => criarBadge({ texto: v, variante: VARIANTE_GERAL[v] }) },
     ];
     const tabela = tabelaFiltravel({
-      colunas, dados: ordenar(pessoas, [{ campo: 'gravidade', direcao: 'desc' }, { campo: 'nome' }]), porPagina: 25, compacta: true, listrada: true,
+      colunas, dados: ordenar(pessoas, 'nome'), porPagina: 25, compacta: true, listrada: true,
       camposBusca: ['nome', 'funcao', 'empresa'],
       linhaVariante: (l) => ({ Irregular: 'danger', 'A vencer': 'warning' }[l.geral] || null),
       onLinhaClick: (l) => abrirDetalheDocumentacao(l.id, redesenhar),
@@ -9678,9 +9904,11 @@ function paginaDocumentacao(app) {
     const filtrosDoc = criarBarraFiltros({
       busca: { placeholder: 'Pesquisar nome, função, empresa...' },
       selects: [{ campo: 'geral', rotulo: 'Situação geral', opcoes: ['Irregular', 'A vencer', 'Em dia'] }],
-      chips: { campo: 'grupo', opcoes: [{ valor: 'Alerta', texto: 'Só com pendência' }, { valor: 'Em dia', texto: 'Em dia' }, { valor: '', texto: 'Todos' }], valor: 'Alerta' },
+      chips: { campo: 'grupo', opcoes: [{ valor: '', texto: 'Todos' }, { valor: 'Alerta', texto: 'Só com pendência' }, { valor: 'Em dia', texto: 'Em dia' }], valor: '' },
       extras: [
         { texto: 'Novo treinamento', icone: 'mais', variante: 'primary', apenasEdicao: true, onClick: () => abrirModalTreinamento(null, redesenhar) },
+        { texto: 'Avisos de ASO', icone: 'alerta', variante: 'outline', titulo: 'E-mails e telefones que recebem o aviso de ASO a vencer', onClick: () => abrirContatosAso() },
+        { texto: 'Carregar planilha de ASO', icone: 'upload', variante: 'outline', apenasEdicao: true, titulo: 'Carregar planilha com Nome, Matrícula e Data do ASO', onClick: () => abrirImportacaoAso(redesenhar) },
         { texto: 'Excel', icone: 'download', variante: 'outline', onClick: exportar },
       ],
       onMudar: (estado) => tabela.atualizarConsulta(estado),
@@ -9697,6 +9925,558 @@ function paginaDocumentacao(app) {
     ];
   }, { semSetor: false });
 }
+
+/* --- 05G.2 Importacao de ASO por planilha (Nome, Matricula, Data do ASO) --- */
+
+function baixarModeloAso() {
+  const blob = gerarXlsx([
+    { nome: 'ASO', larguras: [14, 44, 16], linhas: [['Matrícula', 'Nome', 'Data do ASO']] },
+    {
+      nome: 'Como preencher', larguras: [100],
+      linhas: [
+        ['Como preencher a planilha de ASO'],
+        ['• Uma linha por colaborador. Informe a Matrícula ou o Nome (como está no cadastro) — basta um dos dois.'],
+        ['• Data do ASO no formato dd/mm/aaaa.'],
+        ['• Na importação você escolhe se a data é a do exame (validade = exame + 1 ano) ou já a validade.'],
+      ],
+    },
+  ]);
+  baixarArquivo(blob, 'modelo-aso.xlsx');
+  toast.sucesso('Modelo baixado', 'modelo-aso.xlsx');
+}
+
+const somarAno = (iso) => (iso ? `${Number(iso.slice(0, 4)) + 1}${iso.slice(4)}` : '');
+
+/** Le a planilha: { arquivo, linhas: [{ ref, trecho, nome, matricula, data }] }. */
+async function lerPlanilhaAso(arquivo) {
+  const planilha = await abrirPlanilha(arquivo);
+  const linhasAso = [];
+  for (const aba of planilha.abas) {
+    const linhas = await planilha.linhas(aba);
+    await cederVez();
+    let cab = -1;
+    let cNome = null;
+    let cMat = null;
+    let cData = null;
+    for (let r = 0; r < Math.min(linhas.length, 40) && cab < 0; r += 1) {
+      let n = null;
+      let m = null;
+      let d = null;
+      linhas[r].celulas.forEach((v, c) => {
+        const k = chaveDe(v);
+        if (!k) return;
+        if (/\baso\b/.test(k) && d == null) d = c;
+        else if (n == null && CABECALHO_HE.nome(k)) n = c;
+        else if (m == null && CABECALHO_HE.matricula(k)) m = c;
+      });
+      if ((n != null || m != null) && d != null) { cab = r; cNome = n; cMat = m; cData = d; }
+    }
+    if (cab < 0) continue;
+    linhas.slice(cab + 1).forEach((l) => {
+      const cel = l.celulas;
+      const nome = cNome != null ? textoLimpo(cel[cNome]) : '';
+      const matricula = cMat != null ? textoLimpo(cel[cMat]) : '';
+      if (!nome && !matricula) return;
+      linhasAso.push({
+        ref: `${planilha.abas.length > 1 ? `${aba.nome} · ` : ''}linha ${l.numero}`,
+        trecho: [matricula, nome].filter(Boolean).join(' · '), nome, matricula, data: dataDeCelula(cel[cData]),
+      });
+    });
+  }
+  if (!linhasAso.length) throw new Error('Não encontrei as colunas. A planilha precisa de um cabeçalho com "Nome" ou "Matrícula" e "Data do ASO". Baixe o modelo para ver o formato.');
+  return { arquivo: arquivo.name || 'planilha', linhas: linhasAso };
+}
+
+/** Liga cada linha ao colaborador e diz o que acontece. */
+function analisarAso(leitura, ehExame) {
+  const indice = indiceBuscaColaboradores();
+  const vistos = new Set();
+  return leitura.linhas.map((l) => {
+    const achado = buscarColaboradorHe(indice, l.nome, l.matricula);
+    const validade = ehExame ? somarAno(l.data) : l.data;
+    const linha = { ...l, validade, colaborador: achado?.c.nome || '', colabId: achado?.c.id || '', forma: achado?.forma || '', atual: achado?.c.asoValidade || '' };
+    if (!achado) return { ...linha, situacao: 'Não encontrado' };
+    if (!l.data) return { ...linha, situacao: 'Sem data' };
+    if (vistos.has(achado.c.id)) return { ...linha, situacao: 'Repetido na planilha' };
+    vistos.add(achado.c.id);
+    const c = achado.c;
+    if (c.asoValidade === validade) return { ...linha, situacao: 'Sem alteração' };
+    if (c.asoValidade && c.asoValidade > validade) return { ...linha, situacao: 'Mantém o atual (mais recente)' };
+    return { ...linha, situacao: c.asoValidade ? 'Atualizar' : 'Novo' };
+  });
+}
+
+function gravarAso(leitura, linhas, ehExame) {
+  const gravar = linhas.filter((l) => l.situacao === 'Novo' || l.situacao === 'Atualizar');
+  gravar.forEach((l) => {
+    const c = colaboradores.find((x) => x.id === l.colabId);
+    if (!c) return;
+    c.asoValidade = l.validade;
+    if (ehExame) c.asoData = l.data;
+  });
+  importacoes.unshift({ em: new Date().toISOString(), arquivo: leitura.arquivo, tipo: 'ASO', dias: 0, colaboradores: gravar.length, apontamentos: 0 });
+  reindexar();
+  sessao.marcarAlteracao();
+  return gravar.length;
+}
+
+const VARIANTE_SITUACAO_ASO = { Novo: 'success', Atualizar: 'info', 'Sem alteração': 'neutral', 'Não encontrado': 'danger', 'Sem data': 'warning', 'Repetido na planilha': 'warning', 'Mantém o atual (mais recente)': 'neutral' };
+
+function abrirImportacaoAso(aoConcluir) {
+  if (!sessao.podeEditar()) { toast.aviso('Sem permissão', 'Só o controlador ou o administrador importam ASO.'); return; }
+  const modal = criarModal({ titulo: 'Carregar planilha de ASO', tamanho: 'xl', destruirAoFechar: true, conteudo: h('div') });
+  let ehExame = true;
+  let leitura = null;
+
+  const zonaArquivo = () => {
+    const escolher = async () => processar(await escolherArquivo('.xlsx,.csv'));
+    const zona = h('div', {
+      class: 'ctc-dropzone', role: 'button', tabindex: '0',
+      onClick: escolher,
+      onKeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolher(); } },
+      onDragover: (e) => { e.preventDefault(); zona.classList.add('is-dragover'); },
+      onDragleave: () => zona.classList.remove('is-dragover'),
+      onDrop: (e) => { e.preventDefault(); zona.classList.remove('is-dragover'); processar(e.dataTransfer.files[0]); },
+    },
+    h('div', { class: 'ctc-text-strong' }, 'Clique para escolher ou arraste a planilha aqui'),
+    h('div', { class: 'ctc-text-sm' }, 'Excel (.xlsx) ou CSV com as colunas Nome, Matrícula e Data do ASO'));
+    return zona;
+  };
+  const inicio = (...antes) => h('div', { class: 'ctc-stack' }, ...antes, zonaArquivo(),
+    h('div', { class: 'ctc-cluster' }, criarBotao({ texto: 'Baixar modelo (.xlsx)', icone: 'download', variante: 'outline', onClick: baixarModeloAso })));
+
+  async function processar(arquivo) {
+    if (!arquivo) return;
+    modal.definirConteudo(criarAlerta({ tipo: 'info', titulo: 'Lendo planilha...', mensagem: arquivo.name }));
+    try {
+      leitura = await lerPlanilhaAso(arquivo);
+      mostrar();
+    } catch (erro) {
+      console.error(erro);
+      modal.definirConteudo(inicio(criarAlerta({ tipo: 'danger', titulo: 'Não foi possível ler a planilha', mensagem: erro.message || String(erro) })));
+    }
+  }
+
+  function mostrar() {
+    const linhas = analisarAso(leitura, ehExame);
+    const conta = (s) => linhas.filter((l) => l.situacao === s).length;
+    const gravar = conta('Novo') + conta('Atualizar');
+    const tipoData = criarSegmentado({
+      rotulo: 'A data da planilha é', valor: ehExame ? 'exame' : 'validade',
+      opcoes: [{ valor: 'exame', texto: 'Data do exame (validade = +1 ano)' }, { valor: 'validade', texto: 'Data de validade' }],
+      onMudar: (v) => { ehExame = v === 'exame'; mostrar(); },
+    }).elemento;
+    const tabela = tabelaFiltravel({
+      dados: linhas, porPagina: 12, compacta: true, listrada: true, ordenacao: { campo: 'colaborador', direcao: 'asc' },
+      colunas: [
+        { campo: 'situacao', titulo: 'Situação', render: (v) => criarBadge({ texto: v, variante: VARIANTE_SITUACAO_ASO[v] || 'neutral' }) },
+        { campo: 'trecho', titulo: 'Na planilha', render: (v, l) => h('span', { class: 'csd-he-trecho', title: `${l.ref}: ${v}` }, v) },
+        { campo: 'colaborador', titulo: 'Colaborador na base' },
+        { campo: 'forma', titulo: 'Encontrado por' },
+        { campo: 'data', titulo: 'Data do ASO', tipo: 'data' },
+        { campo: 'validade', titulo: 'Validade', tipo: 'data' },
+        { campo: 'atual', titulo: 'Validade hoje na base', tipo: 'data' },
+      ],
+    });
+    const botaoGravar = criarBotao({ texto: `Gravar ASO (${gravar})`, icone: 'salvar', variante: 'primary', desabilitado: !gravar });
+    botaoGravar.addEventListener('click', () => comCarregamento(botaoGravar, async () => {
+      const ok = await confirmar({ titulo: 'Gravar ASO?', mensagem: `${gravar} colaborador(es): ${conta('Novo')} sem ASO na base e ${conta('Atualizar')} com validade atualizada.`, textoConfirmar: 'Gravar' });
+      if (!ok) return;
+      const n = gravarAso(leitura, linhas, ehExame);
+      toast.sucesso('ASO gravado', `${n} colaborador(es) atualizado(s).`);
+      toast.info('Lembrete', 'Salve a base em Controlador > Ferramentas para não perder a importação.');
+      modal.fechar();
+      if (typeof aoConcluir === 'function') aoConcluir();
+    }));
+    modal.definirConteudo(h('div', { class: 'ctc-stack' },
+      h('div', { class: 'ctc-cluster' }, criarBadge({ texto: 'ASO', variante: 'solid' }), h('span', { class: 'ctc-text-sm ctc-text-muted' }, leitura.arquivo)),
+      h('div', { class: 'ctc-grid ctc-grid--4' },
+        criarKpi({ rotulo: 'Para gravar', valor: gravar, formato: 'numero', sub: `${conta('Novo')} novos · ${conta('Atualizar')} atualizações`, variante: gravar ? 'success' : null }).elemento,
+        criarKpi({ rotulo: 'Não encontrados', valor: conta('Não encontrado'), formato: 'numero', sub: 'nome / matrícula fora da base', variante: conta('Não encontrado') ? 'danger' : null }).elemento,
+        criarKpi({ rotulo: 'Sem data / repetidos', valor: conta('Sem data') + conta('Repetido na planilha'), formato: 'numero', sub: 'não serão gravados', variante: conta('Sem data') + conta('Repetido na planilha') ? 'warning' : null }).elemento,
+        criarKpi({ rotulo: 'Sem alteração', valor: conta('Sem alteração') + conta('Mantém o atual (mais recente)'), formato: 'numero', sub: 'iguais ou mais recentes na base' }).elemento),
+      h('div', { class: 'ctc-cluster' }, h('span', { class: 'ctc-text-sm ctc-text-strong' }, 'A data da planilha é:'), tipoData),
+      tabela.elemento,
+      h('div', { class: 'ctc-cluster' },
+        botaoGravar,
+        criarBotao({ texto: 'Escolher outra planilha', icone: 'upload', variante: 'outline', onClick: async () => processar(await escolherArquivo('.xlsx,.csv')) }),
+        criarBotao({ texto: 'Cancelar', variante: 'outline', onClick: () => modal.fechar() }))));
+  }
+
+  modal.definirConteudo(inicio(criarAlerta({ tipo: 'info', mensagem: 'Carregue uma planilha com Nome, Matrícula e Data do ASO. Cada linha é ligada ao colaborador pela matrícula ou pelo nome, e a validade do ASO vai para o cadastro. Você confere tudo antes de gravar.' })));
+  modal.abrir();
+}
+
+/* --- 05G.4 Equipes de producao (planilha "Divisao das Equipes") ---
+   Cada bloco da planilha comeca na linha LIDER; o nome da equipe e o servico do lider
+   (mais algum outro servico que se repita no bloco). Coluna "Equipe" na planilha tem prioridade.
+   Grava colaborador.equipe / colaborador.equipeLider; config.equipes guarda a ordem. */
+
+const limparNomeEquipe = (t) => textoLimpo(t).replace(/\s+/g, ' ').trim();
+
+/** Titulo da equipe na tela: so o nome do lider (cadastro; senao o lider da planilha; senao o nome da equipe). */
+function tituloEquipe(equipe) {
+  const lider = colaboradores.find((c) => c.equipe === equipe && c.equipeLider && c.status !== 'Desligado');
+  const nome = lider?.nome || config.equipes?.lideres?.[equipe] || '';
+  return nome ? `Equipe ${nome}` : `Equipe ${equipe}`;
+}
+
+async function lerPlanilhaEquipes(arquivo) {
+  const planilha = await abrirPlanilha(arquivo);
+  const registros = [];
+  let bloco = -1;
+  for (const aba of planilha.abas) {
+    const linhas = await planilha.linhas(aba);
+    await cederVez();
+    let cab = -1;
+    const col = {};
+    for (let r = 0; r < Math.min(linhas.length, 40) && cab < 0; r += 1) {
+      const achou = {};
+      linhas[r].celulas.forEach((v, c) => {
+        const k = chaveDe(v);
+        if (!k) return;
+        if (achou.equipe == null && /^(equipe|time)\b/.test(k)) achou.equipe = c;
+        else if (achou.servico == null && /^(servico|frente|atividade)/.test(k)) achou.servico = c;
+        else if (achou.lider == null && /^(mobiliz|lider|posicao)/.test(k)) achou.lider = c;
+        else if (achou.funcao == null && /^(funcao|cargo)/.test(k)) achou.funcao = c;
+        else if (achou.empresa == null && /^empresa/.test(k)) achou.empresa = c;
+        else if (achou.nome == null && CABECALHO_HE.nome(k)) achou.nome = c;
+        else if (achou.matricula == null && CABECALHO_HE.matricula(k)) achou.matricula = c;
+      });
+      if (achou.nome != null && (achou.equipe != null || achou.servico != null)) { cab = r; Object.assign(col, achou); }
+    }
+    if (cab < 0) continue;
+    const valor = (cel, c) => (c != null ? limparNomeEquipe(cel[c]) : '');
+    bloco += 1;
+    let emBloco = false;
+    linhas.slice(cab + 1).forEach((l) => {
+      const cel = l.celulas;
+      const nome = valor(cel, col.nome);
+      if (!nome) { if (emBloco) { bloco += 1; emBloco = false; } return; }
+      const lider = /^lider/.test(chaveDe(valor(cel, col.lider)));
+      if (lider && emBloco) bloco += 1;
+      emBloco = true;
+      registros.push({
+        ref: `${planilha.abas.length > 1 ? `${aba.nome} · ` : ''}linha ${l.numero}`,
+        nome, matricula: valor(cel, col.matricula), funcao: valor(cel, col.funcao), empresa: valor(cel, col.empresa),
+        servico: valor(cel, col.servico), equipeCol: valor(cel, col.equipe), lider, bloco,
+      });
+    });
+  }
+  if (!registros.length) throw new Error('Não encontrei as colunas. A planilha precisa de um cabeçalho com "Nome" e "Serviço" (ou "Equipe"). As equipes começam na linha marcada como LÍDER.');
+
+  // nome de cada bloco: coluna Equipe; senao o servico do lider + servicos que se repetem (3+) no bloco
+  const porBloco = new Map();
+  registros.forEach((r) => { if (!porBloco.has(r.bloco)) porBloco.set(r.bloco, []); porBloco.get(r.bloco).push(r); });
+  const usados = new Map();
+  porBloco.forEach((lista) => {
+    const base = lista.find((r) => r.lider) || lista[0];
+    let nomeEquipe = base.equipeCol;
+    if (!nomeEquipe) {
+      const contagem = new Map();
+      lista.forEach((r) => { if (r.servico) contagem.set(r.servico, (contagem.get(r.servico) || 0) + 1); });
+      const partes = [base.servico, ...[...contagem.entries()].filter(([s, n]) => s !== base.servico && n >= 3).map(([s]) => s)].filter(Boolean);
+      nomeEquipe = partes.join(' / ') || `Equipe de ${base.nome}`;
+    }
+    if (!base.equipeCol && usados.has(chaveDe(nomeEquipe))) nomeEquipe = `${nomeEquipe} (${base.nome.split(' ')[0]})`;
+    usados.set(chaveDe(nomeEquipe), true);
+    lista.forEach((r) => { r.equipe = r.equipeCol || nomeEquipe; r.liderNome = base.lider ? base.nome : ''; });
+  });
+  return { arquivo: arquivo.name || 'planilha', linhas: registros, ordem: [...new Set(registros.map((r) => r.equipe))] };
+}
+
+/** Liga cada linha ao colaborador; limpar = quem tem equipe na base e nao esta na planilha sai da equipe. */
+function analisarEquipes(leitura, limpar) {
+  const indice = indiceBuscaColaboradores();
+  const vistos = new Set();
+  const linhas = leitura.linhas.map((l) => {
+    const achado = buscarColaboradorHe(indice, l.nome, l.matricula);
+    const linha = { ...l, trecho: [l.matricula, l.nome].filter(Boolean).join(' · '), colaborador: achado?.c.nome || '', colabId: achado?.c.id || '', forma: achado?.forma || '', atual: achado?.c.equipe || '' };
+    if (!achado) return { ...linha, situacao: 'Não encontrado' };
+    if (vistos.has(achado.c.id)) return { ...linha, situacao: 'Repetido na planilha' };
+    vistos.add(achado.c.id);
+    const c = achado.c;
+    if ((c.equipe || '') === l.equipe && Boolean(c.equipeLider) === l.lider) return { ...linha, situacao: 'Sem alteração' };
+    return { ...linha, situacao: c.equipe ? 'Mudar de equipe' : 'Novo' };
+  });
+  if (limpar) {
+    colaboradores.filter((c) => c.equipe && !vistos.has(c.id)).forEach((c) => {
+      linhas.push({ ref: '—', trecho: '(fora da planilha)', nome: c.nome, equipe: '', lider: false, colaborador: c.nome, colabId: c.id, forma: '', atual: c.equipe, situacao: 'Sai da equipe' });
+    });
+  }
+  return linhas;
+}
+
+function gravarEquipes(leitura, linhas) {
+  const mudar = linhas.filter((l) => ['Novo', 'Mudar de equipe', 'Sai da equipe'].includes(l.situacao));
+  mudar.forEach((l) => {
+    const c = colaboradores.find((x) => x.id === l.colabId);
+    if (!c) return;
+    c.equipe = l.equipe;
+    c.equipeLider = Boolean(l.equipe && l.lider);
+  });
+  const lideres = {};
+  leitura.linhas.forEach((l) => { if (l.lider && !lideres[l.equipe]) lideres[l.equipe] = l.nome; });
+  config.equipes = { arquivo: leitura.arquivo, em: new Date().toISOString(), ordem: leitura.ordem, lideres };
+  importacoes.unshift({ em: new Date().toISOString(), arquivo: leitura.arquivo, tipo: 'Equipes', dias: 0, colaboradores: mudar.length, apontamentos: 0 });
+  reindexar();
+  sessao.marcarAlteracao();
+  return mudar.length;
+}
+
+const VARIANTE_SITUACAO_EQUIPE = { Novo: 'success', 'Mudar de equipe': 'info', 'Sai da equipe': 'warning', 'Sem alteração': 'neutral', 'Não encontrado': 'danger', 'Repetido na planilha': 'warning' };
+
+function abrirImportacaoEquipes(aoConcluir) {
+  if (!sessao.podeEditar()) { toast.aviso('Sem permissão', 'Só o controlador ou o administrador carregam as equipes.'); return; }
+  const modal = criarModal({ titulo: 'Carregar divisão das equipes', tamanho: 'xl', destruirAoFechar: true, conteudo: h('div') });
+  let leitura = null;
+  let limpar = true;
+
+  const zonaArquivo = () => {
+    const escolher = async () => processar(await escolherArquivo('.xlsx,.csv'));
+    const zona = h('div', {
+      class: 'ctc-dropzone', role: 'button', tabindex: '0',
+      onClick: escolher,
+      onKeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolher(); } },
+      onDragover: (e) => { e.preventDefault(); zona.classList.add('is-dragover'); },
+      onDragleave: () => zona.classList.remove('is-dragover'),
+      onDrop: (e) => { e.preventDefault(); zona.classList.remove('is-dragover'); processar(e.dataTransfer.files[0]); },
+    },
+    h('div', { class: 'ctc-text-strong' }, 'Clique para escolher ou arraste a planilha aqui'),
+    h('div', { class: 'ctc-text-sm' }, 'Excel (.xlsx) com Nome, Matrícula e Serviço (ou Equipe); cada equipe começa na linha LÍDER'));
+    return zona;
+  };
+  const inicio = (...antes) => h('div', { class: 'ctc-stack' }, ...antes, zonaArquivo());
+
+  async function processar(arquivo) {
+    if (!arquivo) return;
+    modal.definirConteudo(criarAlerta({ tipo: 'info', titulo: 'Lendo planilha...', mensagem: arquivo.name }));
+    try {
+      leitura = await lerPlanilhaEquipes(arquivo);
+      mostrar();
+    } catch (erro) {
+      console.error(erro);
+      modal.definirConteudo(inicio(criarAlerta({ tipo: 'danger', titulo: 'Não foi possível ler a planilha', mensagem: erro.message || String(erro) })));
+    }
+  }
+
+  function mostrar() {
+    const linhas = analisarEquipes(leitura, limpar);
+    const conta = (s) => linhas.filter((l) => l.situacao === s).length;
+    const gravar = conta('Novo') + conta('Mudar de equipe') + conta('Sai da equipe');
+    const opcaoLimpar = criarSegmentado({
+      rotulo: 'Quem não está na planilha', valor: limpar ? 'sai' : 'mantem',
+      opcoes: [{ valor: 'sai', texto: 'Sai da equipe' }, { valor: 'mantem', texto: 'Mantém a equipe atual' }],
+      onMudar: (v) => { limpar = v === 'sai'; mostrar(); },
+    }).elemento;
+    const resumoEquipes = leitura.ordem.map((e) => {
+      const ls = linhas.filter((l) => l.equipe === e && l.situacao !== 'Repetido na planilha');
+      return { equipe: e, lider: ls.find((l) => l.lider)?.nome || '—', pessoas: ls.length, naBase: ls.filter((l) => l.colabId).length };
+    });
+    const tabelaEquipes = tabelaFiltravel({
+      dados: resumoEquipes, compacta: true, listrada: true, porPagina: 0, altura: 'auto',
+      colunas: [
+        { campo: 'equipe', titulo: 'Equipe' }, { campo: 'lider', titulo: 'Líder' },
+        { campo: 'pessoas', titulo: 'Na planilha', tipo: 'numero', total: 'soma' }, { campo: 'naBase', titulo: 'Encontrados na base', tipo: 'numero', total: 'soma' },
+      ],
+    });
+    const tabela = tabelaFiltravel({
+      dados: linhas, porPagina: 12, compacta: true, listrada: true, camposBusca: ['nome', 'colaborador', 'equipe'],
+      colunas: [
+        { campo: 'situacao', titulo: 'Situação', render: (v) => criarBadge({ texto: v, variante: VARIANTE_SITUACAO_EQUIPE[v] || 'neutral' }) },
+        { campo: 'trecho', titulo: 'Na planilha', render: (v, l) => h('span', { class: 'csd-he-trecho', title: `${l.ref}: ${v}` }, v) },
+        { campo: 'colaborador', titulo: 'Colaborador na base' },
+        { campo: 'forma', titulo: 'Encontrado por' },
+        { campo: 'equipe', titulo: 'Equipe nova', render: (v, l) => (v ? `${v}${l.lider ? ' (líder)' : ''}` : '—') },
+        { campo: 'atual', titulo: 'Equipe hoje na base', render: (v) => v || '—' },
+      ],
+    });
+    const botaoGravar = criarBotao({ texto: `Gravar equipes (${gravar})`, icone: 'salvar', variante: 'primary', desabilitado: !gravar });
+    botaoGravar.addEventListener('click', () => comCarregamento(botaoGravar, async () => {
+      const ok = await confirmar({ titulo: 'Gravar equipes?', mensagem: `${conta('Novo')} entram numa equipe, ${conta('Mudar de equipe')} mudam de equipe e ${conta('Sai da equipe')} saem da equipe.`, textoConfirmar: 'Gravar' });
+      if (!ok) return;
+      const n = gravarEquipes(leitura, linhas);
+      toast.sucesso('Equipes gravadas', `${n} colaborador(es) atualizado(s).`);
+      toast.info('Lembrete', 'Salve a base em Controlador > Ferramentas para não perder a importação.');
+      modal.fechar();
+      if (typeof aoConcluir === 'function') aoConcluir();
+    }));
+    modal.definirConteudo(h('div', { class: 'ctc-stack' },
+      h('div', { class: 'ctc-cluster' }, criarBadge({ texto: 'Equipes', variante: 'solid' }), h('span', { class: 'ctc-text-sm ctc-text-muted' }, leitura.arquivo)),
+      h('div', { class: 'ctc-grid ctc-grid--4' },
+        criarKpi({ rotulo: 'Equipes', valor: leitura.ordem.length, formato: 'numero', sub: `${leitura.linhas.length} linha(s) na planilha` }).elemento,
+        criarKpi({ rotulo: 'Para gravar', valor: gravar, formato: 'numero', sub: `${conta('Novo')} novos · ${conta('Mudar de equipe')} mudam · ${conta('Sai da equipe')} saem`, variante: gravar ? 'success' : null }).elemento,
+        criarKpi({ rotulo: 'Não encontrados', valor: conta('Não encontrado'), formato: 'numero', sub: 'nome / matrícula fora da base', variante: conta('Não encontrado') ? 'danger' : null }).elemento,
+        criarKpi({ rotulo: 'Repetidos', valor: conta('Repetido na planilha'), formato: 'numero', sub: 'fica na 1ª equipe em que aparece', variante: conta('Repetido na planilha') ? 'warning' : null }).elemento),
+      h('div', { class: 'ctc-cluster' }, h('span', { class: 'ctc-text-sm ctc-text-strong' }, 'Quem tem equipe na base e não está na planilha:'), opcaoLimpar),
+      criarPainel({ titulo: 'Equipes encontradas', icone: 'usuario', semEspaco: true, conteudo: tabelaEquipes.elemento }).elemento,
+      tabela.elemento,
+      h('div', { class: 'ctc-cluster' },
+        botaoGravar,
+        criarBotao({ texto: 'Escolher outra planilha', icone: 'upload', variante: 'outline', onClick: async () => processar(await escolherArquivo('.xlsx,.csv')) }),
+        criarBotao({ texto: 'Cancelar', variante: 'outline', onClick: () => modal.fechar() }))));
+  }
+
+  modal.definirConteudo(inicio(criarAlerta({ tipo: 'info', mensagem: 'Carregue a planilha de divisão das equipes. Cada equipe começa na linha marcada como LÍDER e recebe o nome do serviço do líder. Cada pessoa é ligada ao colaborador pela matrícula ou pelo nome. Você confere tudo antes de gravar; depois, o Efetivo por setor da obra mostra os colaboradores divididos por equipe dentro de cada setor.' })));
+  modal.abrir();
+}
+
+
+/* --- 05G.3 Aviso de ASO a vencer: contatos (e-mail / telefone) e notificacao na abertura ---
+   O app nao tem servidor: o e-mail e o WhatsApp sao abertos ja preenchidos no programa
+   do usuario (mailto / wa.me) e o envio e confirmado por ele. */
+
+const avisosAso = () => {
+  if (!config.avisosAso || typeof config.avisosAso !== 'object') config.avisosAso = { contatos: [], ultimoEnvio: '' };
+  if (!Array.isArray(config.avisosAso.contatos)) config.avisosAso.contatos = [];
+  return config.avisosAso;
+};
+const emailValido = (t) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(t || '').trim());
+const telefoneWhats = (t) => {
+  const d = String(t || '').replace(/\D/g, '');
+  if (!d) return '';
+  return d.length <= 11 ? `55${d}` : d;
+};
+
+/** Colaboradores ativos com ASO vencido ou vencendo nos proximos 30 dias (mais urgente primeiro). */
+function asosParaAviso() {
+  return colaboradores
+    .filter((c) => c.status !== 'Desligado' && c.asoValidade)
+    .map((c) => ({ c, ...situacaoValidade(c.asoValidade) }))
+    .filter((x) => x.situacao === 'A vencer' || x.situacao === 'Vencido')
+    .sort((a, b) => a.dias - b.dias || a.c.nome.localeCompare(b.c.nome))
+    .map(({ c, situacao, dias }) => ({ id: c.id, nome: c.nome, matricula: c.matricula || '', empresa: c.empresa || '', funcao: nomeFuncao(c.funcaoId), validade: c.asoValidade, dias, situacao }));
+}
+
+function textoAvisoAso(lista) {
+  const avencer = lista.filter((l) => l.situacao === 'A vencer');
+  const vencidos = lista.filter((l) => l.situacao === 'Vencido');
+  const linha = (l) => `- ${l.nome}${l.matricula ? ` (mat. ${l.matricula})` : ''} · ${l.empresa} · ASO ${l.dias >= 0 ? `vence em ${formatarData(l.validade)} (${l.dias} dia${l.dias === 1 ? '' : 's'})` : `venceu em ${formatarData(l.validade)} (há ${-l.dias} dia${l.dias === -1 ? '' : 's'})`}`;
+  const LIMITE = 40;
+  const partes = [`Controle de Efetivo${config.obra ? ` — ${config.obra}` : ''}`, `Aviso de ASO em ${formatarData(hojeIso())}`, ''];
+  if (avencer.length) partes.push(`ASO a vencer nos próximos ${DIAS_ALERTA} dias (${avencer.length}):`, ...avencer.slice(0, LIMITE).map(linha), avencer.length > LIMITE ? `... e mais ${avencer.length - LIMITE}` : '', '');
+  if (vencidos.length) partes.push(`ASO vencido (${vencidos.length}):`, ...vencidos.slice(0, LIMITE).map(linha), vencidos.length > LIMITE ? `... e mais ${vencidos.length - LIMITE}` : '');
+  return partes.filter((p, i, a) => p !== '' || a[i - 1] !== '').join('\n');
+}
+
+function abrirLinkExterno(url, novaAba = false) {
+  const link = h('a', { href: url, class: 'ctc-hidden', target: novaAba ? '_blank' : null, rel: novaAba ? 'noopener noreferrer' : null });
+  document.body.append(link);
+  link.click();
+  link.remove();
+}
+
+function enviarEmailAso(lista) {
+  const emails = avisosAso().contatos.map((c) => String(c.email || '').trim()).filter(emailValido);
+  if (!emails.length) { toast.aviso('Nenhum e-mail cadastrado', 'Cadastre os contatos em Documentação e Segurança > Avisos de ASO.'); return; }
+  const assunto = `ASO a vencer — ${lista.filter((l) => l.situacao === 'A vencer').length} colaborador(es)${config.obra ? ` · ${config.obra}` : ''}`;
+  abrirLinkExterno(`mailto:${emails.join(',')}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(textoAvisoAso(lista))}`);
+  avisosAso().ultimoEnvio = hojeIso();
+  sessao.marcarAlteracao();
+  toast.info('E-mail preparado', 'Confira e clique em Enviar no seu programa de e-mail.');
+}
+
+function enviarWhatsAso(contato, lista) {
+  const numero = telefoneWhats(contato.telefone);
+  if (!numero) return;
+  abrirLinkExterno(`https://wa.me/${numero}?text=${encodeURIComponent(textoAvisoAso(lista))}`, true);
+  avisosAso().ultimoEnvio = hojeIso();
+  sessao.marcarAlteracao();
+}
+
+/** Cadastro dos contatos que recebem o aviso de ASO. */
+function abrirContatosAso(aoSalvar) {
+  const podeEditar = sessao.podeEditar();
+  let rascunho = avisosAso().contatos.map((c) => ({ ...c }));
+  const lista = h('div', { class: 'csd-contatos' });
+
+  const desenhar = () => {
+    lista.replaceChildren(...(rascunho.length ? rascunho.map((c, i) => h('div', { class: 'csd-contatos__linha' },
+      h('input', { class: 'ctc-input ctc-input--sm', placeholder: 'Nome', value: c.nome || '', disabled: !podeEditar, 'aria-label': 'Nome do contato', onInput: (e) => { c.nome = e.target.value; } }),
+      h('input', { class: 'ctc-input ctc-input--sm', type: 'email', placeholder: 'e-mail@empresa.com.br', value: c.email || '', disabled: !podeEditar, 'aria-label': 'E-mail', onInput: (e) => { c.email = e.target.value; } }),
+      h('input', { class: 'ctc-input ctc-input--sm', type: 'tel', placeholder: '(21) 99999-9999', value: c.telefone || '', disabled: !podeEditar, 'aria-label': 'Telefone (WhatsApp)', onInput: (e) => { c.telefone = e.target.value; } }),
+      criarBotao({ icone: 'lixeira', variante: 'ghost', tamanho: 'sm', titulo: 'Remover contato', apenasEdicao: true, onClick: () => { rascunho.splice(i, 1); desenhar(); } })))
+      : [h('p', { class: 'ctc-text-sm ctc-text-muted' }, 'Nenhum contato cadastrado.')]));
+  };
+  desenhar();
+
+  const modal = criarModal({
+    titulo: 'Avisos de ASO — contatos', tamanho: 'lg', destruirAoFechar: true,
+    conteudo: h('div', { class: 'ctc-stack' },
+      criarAlerta({ tipo: 'info', mensagem: `Quem recebe o aviso quando um ASO estiver a ${DIAS_ALERTA} dias (ou menos) de vencer. Ao abrir o aplicativo aparece a notificação com a lista, e dela você envia o e-mail (abre no seu programa de e-mail, já preenchido) ou o WhatsApp para cada telefone.` }),
+      h('div', { class: 'csd-contatos__linha csd-contatos__cabecalho ctc-text-xs ctc-text-muted' }, h('span', {}, 'Nome'), h('span', {}, 'E-mail'), h('span', {}, 'Telefone (WhatsApp)'), h('span', {})),
+      lista,
+      podeEditar ? h('div', {}, criarBotao({ texto: 'Adicionar contato', icone: 'mais', variante: 'outline', tamanho: 'sm', onClick: () => { rascunho.push({ nome: '', email: '', telefone: '' }); desenhar(); lista.lastElementChild?.querySelector('input')?.focus(); } })) : null,
+      avisosAso().ultimoEnvio ? h('p', { class: 'ctc-text-xs ctc-text-muted' }, `Último aviso enviado em ${formatarData(avisosAso().ultimoEnvio)}.`) : null),
+    acoes: [
+      { texto: 'Cancelar', variante: 'outline' },
+      ...(podeEditar ? [{
+        texto: 'Salvar contatos', variante: 'primary', fechar: false,
+        onClick: () => {
+          const limpos = rascunho.map((c) => ({ nome: textoLimpo(c.nome), email: textoLimpo(c.email).toLowerCase(), telefone: textoLimpo(c.telefone) }))
+            .filter((c) => c.nome || c.email || c.telefone);
+          const invalido = limpos.find((c) => c.email && !emailValido(c.email));
+          if (invalido) { toast.aviso('E-mail inválido', invalido.email); return false; }
+          const semContato = limpos.find((c) => !c.email && !telefoneWhats(c.telefone));
+          if (semContato) { toast.aviso('Contato incompleto', `${semContato.nome || 'Contato'}: informe e-mail ou telefone.`); return false; }
+          avisosAso().contatos = limpos;
+          rascunho = limpos;
+          sessao.marcarAlteracao();
+          toast.sucesso('Contatos salvos', `${limpos.length} contato(s). Salve a base em Controlador > Ferramentas.`);
+          modal.fechar();
+          if (typeof aoSalvar === 'function') aoSalvar();
+          return true;
+        },
+      }] : []),
+    ],
+  });
+  modal.abrir();
+}
+
+/** Notificacao na abertura: ASO vencendo em ate 30 dias (e os ja vencidos). */
+function mostrarAvisoAso(app) {
+  const lista = asosParaAviso();
+  if (!lista.length) return;
+  const avencer = lista.filter((l) => l.situacao === 'A vencer').length;
+  const vencidos = lista.length - avencer;
+  const contatos = avisosAso().contatos;
+  const comEmail = contatos.filter((c) => emailValido(c.email));
+  const comFone = contatos.filter((c) => telefoneWhats(c.telefone));
+  const tabela = tabelaFiltravel({
+    dados: lista, porPagina: 8, compacta: true, listrada: true, filtro: false,
+    linhaVariante: (l) => (l.situacao === 'Vencido' ? 'danger' : 'warning'),
+    colunas: [
+      { campo: 'nome', titulo: 'Colaborador', filtro: false },
+      { campo: 'empresa', titulo: 'Empresa', filtro: false },
+      { campo: 'validade', titulo: 'Validade do ASO', tipo: 'data', filtro: false },
+      { campo: 'dias', titulo: 'Dias', tipo: 'numero', filtro: false, formatar: (v) => (v < 0 ? `${-v} vencido` : `${v}`) },
+      { campo: 'situacao', titulo: 'Situação', filtro: false, render: (v) => criarBadge({ texto: v, variante: v === 'Vencido' ? 'danger' : 'warning' }) },
+    ],
+  });
+  const modal = criarModal({
+    titulo: 'Aviso de ASO', tamanho: 'lg', destruirAoFechar: true,
+    conteudo: h('div', { class: 'ctc-stack' },
+      criarAlerta({
+        tipo: avencer ? 'warning' : 'danger',
+        titulo: `${avencer} ASO a vencer nos próximos ${DIAS_ALERTA} dias${vencidos ? ` · ${vencidos} vencido(s)` : ''}`,
+        mensagem: contatos.length
+          ? `Envie o aviso para ${comEmail.length} e-mail(s)${comFone.length ? ` e ${comFone.length} telefone(s)` : ''}. O e-mail abre no seu programa de e-mail já preenchido; confira e clique em Enviar.${avisosAso().ultimoEnvio ? ` Último envio: ${formatarData(avisosAso().ultimoEnvio)}.` : ''}`
+          : 'Nenhum contato cadastrado para receber o aviso. Cadastre e-mails e telefones em Documentação e Segurança > Avisos de ASO.',
+      }),
+      tabela.elemento,
+      comFone.length ? h('div', { class: 'ctc-cluster' },
+        h('span', { class: 'ctc-text-sm ctc-text-muted' }, 'WhatsApp:'),
+        ...comFone.map((c) => criarBotao({ texto: c.nome || c.telefone, variante: 'outline', tamanho: 'sm', titulo: `Abrir WhatsApp para ${c.telefone}`, onClick: () => enviarWhatsAso(c, lista) }))) : null),
+    acoes: [
+      { texto: 'Fechar', variante: 'outline' },
+      { texto: 'Ver Documentação', variante: 'outline', onClick: () => app.navegar('documentacao') },
+      ...(comEmail.length ? [{ texto: 'Enviar e-mail', icone: 'documento', variante: 'primary', fechar: false, onClick: () => { enviarEmailAso(lista); return false; } }]
+        : [{ texto: 'Cadastrar contatos', variante: 'primary', onClick: () => abrirContatosAso() }]),
+    ],
+  });
+  modal.abrir();
+}
+
 
 /* =============================================================================
    05H. PERFIS DE ACESSO (RH, Apontador, Gestor)
@@ -10414,7 +11194,7 @@ function agregarPorColaborador(datasLista, origem) {
     let p = mapa.get(c.id);
     if (!p) {
       const { area, subarea } = areaObra(c);
-      p = { c, nome: c.nome, empresa: c.empresa || '', area, subarea, funcao: '', presencas: 0, faltas: 0, atestados: 0, hn: 0, he: 0, hh: 0, ultimo: '' };
+      p = { c, nome: c.nome, empresa: c.empresa || '', area, subarea, equipe: c.equipe || '', lider: Boolean(c.equipe && c.equipeLider), funcao: '', presencas: 0, faltas: 0, atestados: 0, hn: 0, he: 0, hh: 0, ultimo: '' };
       mapa.set(c.id, p);
     }
     if (d >= p.ultimo) { p.ultimo = d; p.funcao = nomeFuncao(r.f || c.funcaoId); }
@@ -10448,7 +11228,7 @@ function rankingHorasExtras(datasLista, origem) {
       : h('p', { class: 'ctc-text-sm ctc-text-muted csd-ranking__vazio' }, 'Nenhuma hora extra lançada no período.'));
 }
 
-function painelSetoresObra({ datasLista, origem, rotulo, abertos }) {
+function painelSetoresObra({ datasLista, origem, rotulo, abertos, aoMudar }) {
   const pessoas = agregarPorColaborador(datasLista, origem);
   const somar = (lista) => lista.reduce((s, p) => ({ n: s.n + 1, presencas: s.presencas + p.presencas, hh: s.hh + p.hh, he: s.he + p.he }), { n: 0, presencas: 0, hh: 0, he: 0 });
   const resumo = (t) => h('span', { class: 'csd-arvore__resumo' },
@@ -10467,8 +11247,52 @@ function painelSetoresObra({ datasLista, origem, rotulo, abertos }) {
     { campo: 'he', titulo: 'HE', tipo: 'numero', casas: 1, total: 'soma' },
   ];
 
-  const ramo = (chave, titulo, lista, nivel, filhos) => {
+  // arrastar colaborador entre equipes (cartoes moveis); so quem edita
+  const podeArrastar = Boolean(aoMudar && sessao.podeEditar());
+  let arrastando = null;
+  // destino: { area, equipe } (ramo de equipe) | { area, subarea } (grupo sem equipe) | { area } (setor)
+  const moverPara = (p, destino) => {
+    const c = p.c;
+    const outroSetor = destino.area !== p.area;
+    let texto = '';
+    if (destino.equipe != null) {
+      if ((c.equipe || '') === destino.equipe && !outroSetor) return;
+      c.equipe = destino.equipe;
+      if (outroSetor) { c.area = destino.area; c.subarea = ''; }
+      texto = `${destino.area} › ${tituloEquipe(destino.equipe)}`;
+    } else if (destino.subarea != null) {
+      if (!c.equipe && !outroSetor && p.subarea === destino.subarea) return;
+      c.equipe = '';
+      c.area = destino.area;
+      c.subarea = destino.subarea === destino.area ? '' : destino.subarea;
+      texto = `${destino.area} › ${destino.subarea}`;
+    } else {
+      if (!outroSetor) return;
+      c.equipe = '';
+      c.area = destino.area;
+      c.subarea = '';
+      texto = destino.area;
+    }
+    c.equipeLider = false;
+    reindexar();
+    sessao.marcarAlteracao();
+    toast.sucesso('Colaborador movido', `${c.nome} → ${texto}`);
+    aoMudar();
+  };
+  const tornarAlvo = (det, destino) => {
+    if (!podeArrastar || destino == null) return;
+    det.addEventListener('dragover', (e) => { if (!arrastando) return; e.preventDefault(); e.stopPropagation(); det.classList.add('is-alvo'); });
+    det.addEventListener('dragleave', (e) => { if (!det.contains(e.relatedTarget)) det.classList.remove('is-alvo'); });
+    det.addEventListener('drop', (e) => {
+      e.preventDefault(); e.stopPropagation(); det.classList.remove('is-alvo');
+      const p = arrastando; arrastando = null;
+      if (p) moverPara(p, destino);
+    });
+  };
+
+  const ramo = (chave, titulo, lista, nivel, filhos, destino) => {
     const det = h('details', { class: `csd-arvore__ramo csd-arvore__ramo--${nivel}`, open: abertos.has(chave) });
+    tornarAlvo(det, destino);
     const corpo = h('div', { class: 'csd-arvore__corpo' });
     let pronto = false;
     const preencher = () => {
@@ -10485,21 +11309,73 @@ function painelSetoresObra({ datasLista, origem, rotulo, abertos }) {
     return det;
   };
 
+  // dentro de cada setor: primeiro as equipes (planilha de divisao das equipes), na ordem da planilha;
+  // quem nao tem equipe continua agrupado pela subarea, como antes
+  const ordemEquipes = config.equipes?.ordem || [];
+  const posEquipe = (e) => { const i = ordemEquipes.indexOf(e); return i < 0 ? 9999 : i; };
+  // linhas moveis: lider primeiro; arrastar a linha para outra equipe (ou para um grupo "sem equipe")
+  const celula = (classe, conteudo) => h('span', { class: `csd-linha__cel ${classe}` }, conteudo);
+  const linhasDe = (ls) => h('div', { class: `csd-linhas${podeArrastar ? ' is-movel' : ''}`, role: 'table' },
+    h('div', { class: 'csd-linha csd-linha--cabeca', role: 'row' },
+      celula('csd-linha__alca', ''), celula('csd-linha__nome', 'Nome'), celula('', 'Função'), celula('', 'Empresa'),
+      celula('is-num', 'Presenças'), celula('is-num', 'Faltas'), celula('is-num', 'HH'), celula('is-num', 'HE')),
+    ordenar(ls, [{ campo: 'lider', direcao: 'desc' }, { campo: 'nome' }]).map((p) => {
+      const linha = h('div', {
+        class: `csd-linha${p.lider ? ' is-lider' : ''}`, role: 'row', draggable: podeArrastar ? 'true' : 'false',
+        title: podeArrastar ? 'Arraste a linha para outra equipe' : p.nome,
+      },
+      celula('csd-linha__alca', podeArrastar ? criarIcone('menu', 14) : ''),
+      celula('csd-linha__nome', [h('span', {}, p.nome), p.lider ? criarBadge({ texto: 'Líder', variante: 'warning' }) : null]),
+      celula('is-suave', p.funcao),
+      celula('is-suave', p.empresa),
+      celula('is-num', formatarNumero(p.presencas)),
+      celula('is-num', formatarNumero(p.faltas + p.atestados)),
+      celula('is-num', formatarNumero(p.hh, 1)),
+      celula(`is-num${p.he ? ' is-he' : ''}`, formatarNumero(p.he, 1)));
+      if (podeArrastar) {
+        linha.addEventListener('dragstart', (e) => {
+          arrastando = p;
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', p.c.id);
+          linha.classList.add('is-arrastando');
+          arvore.classList.add('is-arrastando');
+        });
+        linha.addEventListener('dragend', () => {
+          arrastando = null;
+          linha.classList.remove('is-arrastando');
+          arvore.classList.remove('is-arrastando');
+          arvore.querySelectorAll('.is-alvo').forEach((d) => d.classList.remove('is-alvo'));
+        });
+      }
+      return linha;
+    }));
+  const tabelaDe = (ls) => tabelaFiltravel({ dados: ls, colunas, compacta: true, listrada: true, altura: 'auto', porPagina: ls.length > 20 ? 20 : 0, ordenacao: { campo: 'nome', direcao: 'asc' } }).elemento;
   const areas = AREAS_OBRA.map((a) => [a, pessoas.filter((p) => p.area === a)]).filter(([, l]) => l.length);
   const arvore = h('div', { class: 'csd-arvore' }, areas.map(([area, lista]) => ramo(`a|${area}`, area, lista, 1, () => {
+    const equipes = new Map();
     const subs = new Map();
-    lista.forEach((p) => { if (!subs.has(p.subarea)) subs.set(p.subarea, []); subs.get(p.subarea).push(p); });
-    return [...subs.entries()]
+    lista.forEach((p) => {
+      const destino = p.equipe ? equipes : subs;
+      const chave = p.equipe || p.subarea;
+      if (!destino.has(chave)) destino.set(chave, []);
+      destino.get(chave).push(p);
+    });
+    const lista2 = (ls) => (podeArrastar || equipes.size ? linhasDe(ls) : tabelaDe(ls));
+    const ramosEquipe = [...equipes.entries()]
+      .sort((x, y) => posEquipe(x[0]) - posEquipe(y[0]) || tituloEquipe(x[0]).localeCompare(tituloEquipe(y[0])))
+      .map(([eq, ls]) => ramo(`e|${area}|${eq}`, tituloEquipe(eq), ls, 2, () => [linhasDe(ls)], { area, equipe: eq }));
+    const ramosSub = [...subs.entries()]
       .sort((x, y) => y[1].length - x[1].length || x[0].localeCompare(y[0]))
-      .map(([sub, ls]) => ramo(`s|${area}|${sub}`, sub, ls, 2, () => [
-        tabelaFiltravel({ dados: ls, colunas, compacta: true, listrada: true, altura: 'auto', porPagina: ls.length > 20 ? 20 : 0, ordenacao: { campo: 'nome', direcao: 'asc' } }).elemento,
-      ]));
-  })));
+      .map(([sub, ls]) => ramo(`s|${area}|${sub}`, equipes.size ? `${sub} (sem equipe)` : sub, ls, 2, () => [lista2(ls)], { area, subarea: sub }));
+    return [...ramosEquipe, ...ramosSub];
+  }, { area })));
 
   const alternarTudo = (abrir) => arvore.querySelectorAll(abrir ? 'details.csd-arvore__ramo--1' : 'details').forEach((d) => { d.open = abrir; });
   const exportar = () => exportarExcel(`efetivo-por-setor-${datasLista[0] || ''}`, 'Setores', [
     { titulo: 'Área', largura: 16, valor: (p) => p.area },
     { titulo: 'Subárea', largura: 24, valor: (p) => p.subarea },
+    { titulo: 'Equipe', largura: 40, valor: (p) => p.equipe },
+    { titulo: 'Líder da equipe', largura: 8, valor: (p) => (p.lider ? 'Sim' : '') },
     { titulo: 'Nome', largura: 40, valor: (p) => p.nome },
     { titulo: 'Função', largura: 32, valor: (p) => p.funcao },
     { titulo: 'Empresa', largura: 18, valor: (p) => p.empresa },
@@ -10508,11 +11384,12 @@ function painelSetoresObra({ datasLista, origem, rotulo, abertos }) {
     { titulo: 'Atestados', largura: 8, valor: (p) => p.atestados },
     { titulo: 'HH', largura: 10, valor: (p) => Math.round(p.hh * 10) / 10 },
     { titulo: 'Horas extras', largura: 10, valor: (p) => Math.round(p.he * 10) / 10 },
-  ], ordenar(pessoas, [{ campo: 'area' }, { campo: 'subarea' }, { campo: 'nome' }]));
+  ], ordenar(pessoas, [{ campo: 'area' }, { campo: 'equipe' }, { campo: 'subarea' }, { campo: 'nome' }]));
 
   return criarPainel({
     titulo: `Efetivo por setor da obra — ${rotulo}`, icone: 'usuario', tema: 3,
     acoes: [
+      ...(sessao.podeEditar() && aoMudar ? [{ texto: 'Carregar equipes', icone: 'upload', onClick: () => abrirImportacaoEquipes(aoMudar) }] : []),
       { texto: 'Expandir', icone: 'chevron-baixo', onClick: () => alternarTudo(true) },
       { texto: 'Recolher', icone: 'chevron-direita', onClick: () => alternarTudo(false) },
       { texto: 'Excel', icone: 'download', onClick: exportar },
@@ -10574,27 +11451,24 @@ function paginaGerencial(app) {
   const tituloLinhas = `— ${rotulo}`;
 
   /* --- controles: data de referencia + Dia / Semana / Mes + origem --- */
-  const controles = barraControles(
-    [
-      h('div', { class: 'ctc-input-group' }, h('span', { class: 'ctc-input-group__addon' }, 'Data de referência'),
-        h('input', { type: 'date', class: 'ctc-input ctc-input--sm ctc-allow-readonly', value: data, 'aria-label': 'Data de referência', onChange: (e) => trocar(e.target.value) })),
-      criarSegmentado({ rotulo: 'Período', valor: modo, opcoes: MODOS_PERIODO, onMudar: (v) => { estadoGerencial.modo = v; redesenhar(); } }).elemento,
-      criarBotao({ icone: 'chevron-esquerda', variante: 'outline', tamanho: 'sm', titulo: `${NOME_MODO[modo][0].toUpperCase()}${NOME_MODO[modo].slice(1)} anterior`, desabilitado: !dataAnterior, onClick: () => trocar(dataAnterior) }),
-      criarBotao({ texto: 'Último dia', variante: 'outline', tamanho: 'sm', onClick: () => trocar(dataGerencialPadrao()) }),
-      criarBotao({ icone: 'chevron-direita', variante: 'outline', tamanho: 'sm', titulo: `Próximo(a) ${NOME_MODO[modo]}`, desabilitado: !destinoProximo, onClick: () => trocar(destinoProximo) }),
-      h('span', { class: 'ctc-text-sm ctc-text-strong' }, rotulo),
+  const controles = barraPainelClean({
+    data, texto: rotulo, editavel: true, aoTrocar: trocar,
+    anterior: { data: dataAnterior, titulo: `${NOME_MODO[modo][0].toUpperCase()}${NOME_MODO[modo].slice(1)} anterior` },
+    proximo: { data: destinoProximo, titulo: `Próximo(a) ${NOME_MODO[modo]}` },
+    periodo: criarSegmentado({ rotulo: 'Período', valor: modo, opcoes: MODOS_PERIODO, onMudar: (v) => { estadoGerencial.modo = v; redesenhar(); } }).elemento,
+    filtros: [{ rotulo: 'Origem', valor: origem, opcoes: [{ valor: '', texto: 'Todos' }, { valor: 'Próprio', texto: 'Próprios' }, { valor: 'Terceirizado', texto: 'Terceiros' }], onMudar: (v) => { estadoGerencial.origem = v; redesenhar(); } }],
+    acoes: [
+      { texto: 'Ir para o último dia lançado', icone: 'calendario', onClick: () => trocar(dataGerencialPadrao()) },
+      { texto: `Exportar efetivo de ${formatarData(data)}`, icone: 'download', onClick: () => exportarEfetivoDia(data, { origem }) },
+      ...(sessao.podeEditar() ? [{ texto: 'Importar horas extras', icone: 'upload', separar: true, onClick: () => abrirImportacaoHorasExtras(redesenhar) }] : []),
     ],
-    [
-      criarSegmentado({ rotulo: 'Origem', valor: origem, opcoes: [{ valor: '', texto: 'Todos' }, { valor: 'Próprio', texto: 'Próprios' }, { valor: 'Terceirizado', texto: 'Terceiros' }], onMudar: (v) => { estadoGerencial.origem = v; redesenhar(); } }).elemento,
-      criarBotao({ texto: 'Exportar efetivo do dia', icone: 'download', variante: 'outline', tamanho: 'sm', titulo: `Baixa um Excel com o efetivo de ${formatarData(data)} (data de referência)`, onClick: () => exportarEfetivoDia(data, { origem }) }),
-    ]);
+  });
 
   return [
     alertaFicticio(),
     controles,
     criarPainel({
       titulo: `Distribuição da mão de obra — ${rotulo}`, icone: 'grafico', tema: 1,
-      acoes: sessao.podeEditar() ? [{ texto: 'Importar horas extras', icone: 'upload', onClick: () => abrirImportacaoHorasExtras(redesenhar) }] : [],
       conteudo: h('div', { class: 'csd-dist' },
         h('div', { class: 'csd-dist__pizza' }, totalPizza ? pizza : h('p', { class: 'ctc-text-sm ctc-text-muted' }, 'Sem presentes no período.')),
         rankingHorasExtras(datasPeriodo, origem)),
@@ -10603,7 +11477,7 @@ function paginaGerencial(app) {
       titulo: `Presentes e faltantes ${tituloLinhas}`, icone: 'grafico', tema: 2,
       conteudo: baldes.length ? linhas : h('p', { class: 'ctc-text-sm ctc-text-muted' }, 'Sem lançamentos.'),
     }).elemento,
-    painelSetoresObra({ datasLista: datasPeriodo, origem, rotulo, abertos: estadoGerencial.abertos }),
+    painelSetoresObra({ datasLista: datasPeriodo, origem, rotulo, abertos: estadoGerencial.abertos, aoMudar: () => app.navegar('gerencial') }),
   ];
 }
 
@@ -10671,7 +11545,7 @@ function unificarColaboradores(fica, sai, { matricula } = {}) {
   }
   fica.matricula = matricula;
   fica.admissao = [fica.admissao, sai.admissao].filter(Boolean).sort()[0] || '';
-  ['cpf', 'setor', 'vinculo', 'empresa', 'asoValidade', 'integracao', 'integracaoData'].forEach((k) => { if (!fica[k] && sai[k]) fica[k] = sai[k]; });
+  ['cpf', 'setor', 'vinculo', 'empresa', 'asoValidade', 'asoData', 'integracao', 'integracaoData'].forEach((k) => { if (!fica[k] && sai[k]) fica[k] = sai[k]; });
   if (fica.status === 'Desligado' && sai.status !== 'Desligado') {
     Object.assign(fica, { status: sai.status, desligamento: '', tipoDesligamento: '', desligamentoEm: '', desligamentoPor: '' });
   }
@@ -10929,7 +11803,7 @@ function abrirModalDesligamento(lista, aoConcluir) {
     titulo: um ? `Lançar desligamento — ${um.nome}` : `Lançar desligamento — ${lista.length} colaboradores`,
     tamanho: 'lg', destruirAoFechar: true,
     conteudo: [
-      criarAlerta({ tipo: 'info', mensagem: 'O desligamento é sempre lançado pelo RH (nunca automático). Pode ser desfeito depois em Cadastros e base > Sem apontamento > Desligados. Os lançamentos já feitos continuam no histórico.' }),
+      criarAlerta({ tipo: 'info', mensagem: 'O desligamento é sempre lançado pelo RH (nunca automático). Pode ser desfeito depois em Cadastros e base > Desligamentos. Os lançamentos já feitos continuam no histórico.' }),
       formulario.elemento,
     ],
     acoes: [{ texto: 'Cancelar', variante: 'outline' }, { texto: 'Lançar desligamento', variante: 'primary', fechar: false, onClick: () => formulario.enviar() }],
@@ -10975,73 +11849,83 @@ function paginaDesligamentos(app) {
       redesenhar();
     },
   });
-  const linhas = semApontamento(x).map(({ c, u, dias }) => ({
-    nome: c.nome, funcao: nomeFuncao(c.funcaoId), empresa: c.empresa || '', origem: c.origem, setor: u.s || c.setor || '',
-    ultimo: u.data, dias, situacao: TEXTO_SITUACAO[u.st] || u.st, status: c.status, ref: c,
-  }));
+  // Lista completa: todos os colaboradores do cadastro, com o ultimo dia apontado e o grupo
+  // (Desligado / Sem apontamento ha X+ dias / Apontando / Nunca apontado) para filtrar.
+  const datas = datasApontadas();
+  const posicao = new Map(datas.map((d, i) => [d, i]));
+  const ultimos = ultimosApontamentos();
+  const linhas = colaboradores.map((c) => {
+    const u = ultimos.get(c.id);
+    const dias = u ? datas.length - 1 - posicao.get(u.data) : null;
+    const desligado = c.status === 'Desligado';
+    const grupo = desligado ? 'Desligado' : !u ? 'Nunca apontado' : dias >= x ? 'Sem apontamento' : 'Apontando';
+    return {
+      nome: c.nome, funcao: nomeFuncao(c.funcaoId), empresa: c.empresa || '', origem: c.origem, status: c.status || 'Ativo',
+      ultimo: u ? u.data : '', dias, situacao: u ? (TEXTO_SITUACAO[u.st] || u.st) : '—', grupo,
+      desligamento: desligado ? (c.desligamento || '') : '', tipo: desligado ? (c.tipoDesligamento || '—') : '',
+      por: desligado ? (c.desligamentoPor || '—') : '', ref: c,
+    };
+  });
+  const conta = (g) => linhas.filter((l) => l.grupo === g).length;
   let tabela = null;
   const colunas = [
     { campo: 'nome', titulo: 'Nome', fixa: true },
     { campo: 'funcao', titulo: 'Função' },
     { campo: 'empresa', titulo: 'Empresa' },
     { campo: 'origem', titulo: 'Origem' },
+    { campo: 'status', titulo: 'Status', render: (v) => criarBadge({ texto: v, variante: v === 'Desligado' ? 'danger' : v === 'Ativo' ? 'success' : 'warning' }) },
     { campo: 'ultimo', titulo: 'Último dia apontado', tipo: 'data' },
-    { campo: 'dias', titulo: 'Dias de lançamento sem aparecer', tipo: 'numero' },
+    { campo: 'dias', titulo: 'Dias sem aparecer', tipo: 'numero' },
     { campo: 'situacao', titulo: 'Última situação' },
+    { campo: 'desligamento', titulo: 'Desligamento', tipo: 'data' },
+    { campo: 'tipo', titulo: 'Tipo' },
+    { campo: 'por', titulo: 'Lançado por' },
     {
       campo: 'acoes', titulo: '', ordenavel: false, classe: 'ctc-col--actions',
-      render: (_, l) => criarBotao({ texto: 'Lançar desligamento', variante: 'outline', tamanho: 'sm', apenasEdicao: true, onClick: () => abrirModalDesligamento([l.ref], redesenhar) }),
+      render: (_, l) => (l.grupo === 'Desligado'
+        ? criarBotao({ texto: 'Desfazer', variante: 'ghost', tamanho: 'sm', apenasEdicao: true, onClick: () => desfazerDesligamento(l.ref, redesenhar) })
+        : criarBotao({ texto: 'Lançar desligamento', variante: 'outline', tamanho: 'sm', apenasEdicao: true, onClick: () => abrirModalDesligamento([l.ref], redesenhar) })),
     },
   ];
   tabela = tabelaFiltravel({
-    dados: linhas, colunas, compacta: true, listrada: true, porPagina: 25,
-    ordenacao: { campo: 'dias', direcao: 'desc' }, camposBusca: ['nome', 'funcao', 'empresa'],
-    vazio: { titulo: `Ninguém sem apontamento há ${x}+ dias` },
+    dados: ordenar(linhas, 'nome'), colunas, compacta: true, listrada: true, porPagina: 25,
+    camposBusca: ['nome', 'funcao', 'empresa'],
+    vazio: { titulo: 'Nenhum colaborador neste filtro' },
   });
   const filtros = criarBarraFiltros({
     busca: { placeholder: 'Pesquisar nome, função, empresa...' },
-    selects: [{ campo: 'origem', rotulo: 'Origem', opcoes: ORIGENS }],
+    selects: [{ campo: 'origem', rotulo: 'Origem', opcoes: ORIGENS }, { campo: 'status', rotulo: 'Status', opcoes: valoresUnicos(linhas, 'status').sort() }],
     multiplos: [{ campo: 'empresa', rotulo: 'Empresa', opcoes: valoresUnicos(linhas, 'empresa').sort() }],
+    chips: {
+      campo: 'grupo', valor: '',
+      opcoes: [{ valor: '', texto: 'Todos' }, { valor: 'Sem apontamento', texto: `Sem apontamento (${x}+ dias)` }, { valor: 'Desligado', texto: 'Desligados' }, { valor: 'Apontando', texto: 'Apontando' }, { valor: 'Nunca apontado', texto: 'Nunca apontado' }],
+    },
     extras: [
-      { texto: 'Excel', icone: 'download', variante: 'outline', onClick: () => exportarDaTabela('sem-apontamento', 'Sem apontamento', colunas, tabela.obterFiltrados()) },
+      { texto: 'Excel', icone: 'download', variante: 'outline', onClick: () => exportarDaTabela('desligamentos', 'Desligamentos', colunas, tabela.obterFiltrados()) },
       criarBotao({
         texto: 'Desligar a lista filtrada', variante: 'outline', tamanho: 'sm', apenasEdicao: true,
         onClick: () => {
-          const lista = tabela.obterFiltrados().map((l) => l.ref);
-          if (!lista.length) { toast.aviso('Lista vazia'); return; }
+          const lista = tabela.obterFiltrados().filter((l) => l.grupo !== 'Desligado').map((l) => l.ref);
+          if (!lista.length) { toast.aviso('Nenhum colaborador ativo na lista filtrada'); return; }
           abrirModalDesligamento(lista, redesenhar);
         },
       }),
     ],
     onMudar: (estado) => tabela.atualizarConsulta(estado),
   });
-
-  const desligados = colaboradores.filter((c) => c.status === 'Desligado').map((c) => ({
-    nome: c.nome, funcao: nomeFuncao(c.funcaoId), empresa: c.empresa || '', origem: c.origem,
-    desligamento: c.desligamento, tipo: c.tipoDesligamento || '—', por: c.desligamentoPor || '—', ref: c,
-  }));
-  const tDesligados = painelComTabela({
-    titulo: 'Desligados (lançados pelo RH)', icone: 'usuario', arquivo: 'desligados', dados: desligados, porPagina: 15,
-    ordenacao: { campo: 'desligamento', direcao: 'desc' },
-    vazio: { titulo: 'Nenhum desligamento lançado' },
-    colunas: [
-      { campo: 'nome', titulo: 'Nome' }, { campo: 'funcao', titulo: 'Função' }, { campo: 'empresa', titulo: 'Empresa' },
-      { campo: 'desligamento', titulo: 'Data', tipo: 'data' }, { campo: 'tipo', titulo: 'Tipo' }, { campo: 'por', titulo: 'Lançado por' },
-      { campo: 'acoes', titulo: '', ordenavel: false, classe: 'ctc-col--actions', render: (_, l) => criarBotao({ texto: 'Desfazer', variante: 'ghost', tamanho: 'sm', apenasEdicao: true, onClick: () => desfazerDesligamento(l.ref, redesenhar) }) },
-    ],
-  });
+  tabela.atualizarConsulta(filtros.obterEstado());
 
   return [
     alertaFicticio(),
-    criarAlerta({ tipo: 'info', mensagem: 'Ninguém é desligado automaticamente. Esta lista mostra quem está ativo no cadastro mas não aparece nos lançamentos há X dias de lançamento da obra (domingos e dias sem lançamento não contam). O RH confere e lança o desligamento com data e tipo.' }),
+    criarAlerta({ tipo: 'info', mensagem: 'Lista completa de colaboradores. Ninguém é desligado automaticamente: use o filtro "Sem apontamento" para ver quem está ativo no cadastro mas não aparece nos lançamentos há X dias de lançamento da obra (domingos e dias sem lançamento não contam). O RH confere e lança o desligamento com data e tipo.' }),
     barraControles([h('div', { class: 'ctc-input-group' }, h('span', { class: 'ctc-input-group__addon' }, 'Sem apontamento há'), campoDias, h('span', { class: 'ctc-input-group__addon' }, 'dias'))]),
-    h('div', { class: 'ctc-grid ctc-grid--3' },
-      criarKpi({ rotulo: `Ativos sem apontamento (${x}+ dias)`, valor: linhas.length, formato: 'numero', variante: linhas.length ? 'warning' : 'success' }).elemento,
+    h('div', { class: 'ctc-grid ctc-grid--4' },
+      criarKpi({ rotulo: 'Colaboradores no cadastro', valor: linhas.length, formato: 'numero' }).elemento,
       criarKpi({ rotulo: 'Ativos no cadastro', valor: colaboradores.filter((c) => c.status === 'Ativo').length, formato: 'numero' }).elemento,
-      criarKpi({ rotulo: 'Desligados', valor: desligados.length, formato: 'numero' }).elemento),
+      criarKpi({ rotulo: `Sem apontamento (${x}+ dias)`, valor: conta('Sem apontamento'), formato: 'numero', variante: conta('Sem apontamento') ? 'warning' : 'success' }).elemento,
+      criarKpi({ rotulo: 'Desligados', valor: conta('Desligado'), formato: 'numero' }).elemento),
     filtros.elemento,
-    criarPainel({ titulo: `Sem apontamento há ${x}+ dias`, icone: 'alerta', semEspaco: true, conteudo: tabela.elemento }).elemento,
-    tDesligados.painel,
+    criarPainel({ titulo: 'Todos os colaboradores', icone: 'usuario', semEspaco: true, conteudo: tabela.elemento }).elemento,
   ];
 }
 
@@ -11172,6 +12056,17 @@ const CARGOS_AUTOMATICOS = ['Rafael Henrique'];
 function aplicarCargosFixos() {
   const linhas = previaCargos().filter((l) => CARGOS_AUTOMATICOS.includes(l.nome) && l.situacao === 'Corrigir');
   if (linhas.length) aplicarCargos(linhas, { registrar: false });
+  desfazerAsoFilial();
+}
+
+/** v1.18.1: a 1a carga de ASO (10/12/2026) leu "Codigo da Filial" como matricula e gravou
+    no cadastro de matricula 000001 a data de outra pessoa (04/11/2026). Limpa esse valor
+    para a planilha ser carregada de novo com a data certa. */
+function desfazerAsoFilial() {
+  const c = colaboradores.find((x) => semZeros(x.matricula) === '1' && x.asoData === '2026-11-04' && x.asoValidade === '2027-11-04');
+  if (!c || !importacoes.some((i) => i.tipo === 'ASO' && i.colaboradores === 1 && String(i.em).startsWith('2026-12-10'))) return;
+  c.asoData = '';
+  c.asoValidade = '';
 }
 
 /** Troca a funcao do cadastro (e dos lancamentos com a funcao antiga) e fixa o cargo contra reimportacoes. */
@@ -11337,6 +12232,7 @@ function camposColaborador() {
     { nome: 'setor', rotulo: 'Setor' },
     { nome: 'area', rotulo: 'Área da obra', tipo: 'select', opcoes: AREAS_OBRA, placeholder: 'Automático (organograma / função)', dica: 'Deixe em Automático para seguir o organograma R00.' },
     { nome: 'subarea', rotulo: 'Subárea da obra', dica: 'Ex.: Custos, Planejamento, Compras. Só vale com a área preenchida.' },
+    { nome: 'equipe', rotulo: 'Equipe', dica: 'Equipe de produção (planilha de divisão das equipes). Vazio = sem equipe.' },
     { nome: 'vinculo', rotulo: 'Vínculo', tipo: 'select', opcoes: VINCULOS, placeholder: '—' },
     { nome: 'cpf', rotulo: 'CPF', regras: { tipo: 'cpf' } },
     { nome: 'admissao', rotulo: 'Admissão / mobilização', tipo: 'data' },
@@ -11344,8 +12240,7 @@ function camposColaborador() {
     { nome: 'tipoDesligamento', rotulo: 'Tipo de desligamento', tipo: 'select', opcoes: TIPOS_DESLIGAMENTO, placeholder: '—' },
     { nome: 'motivoAfastamento', rotulo: 'Motivo do afastamento', dica: 'INSS, acidente, licença etc.' },
     { nome: 'asoValidade', rotulo: 'Validade do ASO', tipo: 'data' },
-    { nome: 'integracao', rotulo: 'Integração realizada', tipo: 'select', opcoes: ['Sim', 'Não'], placeholder: '—' },
-    { nome: 'integracaoData', rotulo: 'Data da integração', tipo: 'data' },
+    { nome: 'integracaoData', rotulo: 'Data da integração', tipo: 'data', dica: 'Vazio = data de início (admissão). A integração não tem validade.' },
   ];
 }
 
@@ -11793,7 +12688,7 @@ function paginaImportacao(app) {
         tipo: 'info', titulo: `${analise.nomeDiferente.length} nome(s) do arquivo caem em cadastro com outra grafia`,
         mensagem: `${analise.nomeDiferente.slice(0, 8).map((x) => `${x.arquivo} → ${x.cadastro} (por ${x.forma})`).join('; ')}${analise.nomeDiferente.length > 8 ? '…' : ''}. O cadastro mantém o nome correto e guarda a grafia do arquivo como apelido.`,
       }) : null,
-      lote.definirStatus ? criarAlerta({ tipo: 'info', mensagem: 'Quem aparece no último dia do arquivo fica Ativo / Férias / Afastado conforme a situação. Quem não aparece continua como está: ninguém é desligado pela importação. Desligamentos são lançados pelo RH em Cadastros e base > Sem apontamento.' }) : null,
+      lote.definirStatus ? criarAlerta({ tipo: 'info', mensagem: 'Quem aparece no último dia do arquivo fica Ativo / Férias / Afastado conforme a situação. Quem não aparece continua como está: ninguém é desligado pela importação. Desligamentos são lançados pelo RH em Cadastros e base > Desligamentos.' }) : null,
       criarAbas({ abas }).elemento,
       h('div', { class: 'ctc-cluster' },
         botaoGravar,
@@ -11852,7 +12747,7 @@ function abrirAjuda() {
     conteudo: [
       h('p', {}, 'Controle do efetivo da obra (próprios e terceirizados): cadastro individual com nome e função, apontamento diário, planejado x realizado, presença/horas e documentação.'),
       criarAlerta({ tipo: 'info', titulo: 'Perfis de acesso (versão inicial)', mensagem: 'Administrador = RH. Controlador = RH ou Apontador (papel e setores definidos pelo RH em Cadastros e base > Perfis de acesso; enquanto nenhum RH for definido, todo Controlador entra como RH; depois disso, login sem definição entra como Apontador sem setor). Visualizador = Gestor (somente consulta). O Apontador vê o Painel Geral e lança só os seus setores.' }),
-      criarAlerta({ tipo: 'info', titulo: 'Desligamentos e cadastro', mensagem: 'Ninguém é desligado automaticamente: o RH lança data e tipo em Cadastros e base > Sem apontamento / desligamentos (lista de ativos que não aparecem há X dias) ou no próprio colaborador, e pode desfazer. Nomes escritos de formas diferentes são unificados em Cadastros e base > Possíveis duplicados; funções em Cadastros e base > Funções > Mesclar. As grafias antigas viram apelidos e a importação procura por matrícula, depois nome, depois apelido.' }),
+      criarAlerta({ tipo: 'info', titulo: 'Desligamentos e cadastro', mensagem: 'Ninguém é desligado automaticamente: o RH lança data e tipo em Cadastros e base > Desligamentos / desligamentos (lista de ativos que não aparecem há X dias) ou no próprio colaborador, e pode desfazer. Nomes escritos de formas diferentes são unificados em Cadastros e base > Possíveis duplicados; funções em Cadastros e base > Funções > Mesclar. As grafias antigas viram apelidos e a importação procura por matrícula, depois nome, depois apelido.' }),
       criarAlerta({ tipo: 'warning', titulo: 'Como salvar', mensagem: 'As alterações ficam no navegador até o Controlador usar Controlador > Ferramentas (Exportar JSON ou Salvar na nuvem). Sem o Firebase configurado, as versões ficam só neste navegador.' }),
       baseDemonstrativa ? criarAlerta({ tipo: 'info', mensagem: AVISO_FICTICIO }) : null,
     ],
@@ -11929,7 +12824,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
   const menuCadastros = apontador ? null : menuOpcoes('Cadastros e base', [
     { texto: 'Colaboradores', icone: 'usuario', onClick: irPara('colaboradores') },
     { texto: 'Funções', icone: 'tabela', onClick: irPara('funcoes') },
-    { texto: 'Sem apontamento / desligamentos', icone: 'calendario', onClick: irPara('desligamentos') },
+    { texto: 'Desligamentos', icone: 'calendario', onClick: irPara('desligamentos') },
     { texto: 'Possíveis duplicados', icone: 'busca', onClick: irPara('duplicados') },
     rh ? { texto: 'Perfis de acesso', icone: 'configuracao', onClick: irPara('perfis') } : null,
     rh ? { texto: 'Importação de planilha', icone: 'upload', separar: true, onClick: irPara('importacao') } : null,
@@ -11984,7 +12879,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
         acoes: [{ texto: 'Nova função', icone: 'mais', variante: 'primary', apenasEdicao: true, onClick: () => abrirModalFuncao() }],
         render: paginaFuncoes,
       }),
-      desligamentos: paginaPara(LEITURA, { titulo: 'Sem apontamento e desligamentos', caminho: ['Cadastros'], render: paginaDesligamentos }),
+      desligamentos: paginaPara(LEITURA, { titulo: 'Desligamentos', caminho: ['Cadastros'], render: paginaDesligamentos }),
       duplicados: paginaPara(LEITURA, { titulo: 'Possíveis duplicados', caminho: ['Cadastros'], render: paginaDuplicados }),
       correcoes: paginaPara(['rh'], { titulo: 'Correções da base', caminho: ['Base de dados'], render: paginaCorrecoes }),
       perfis: paginaPara(['rh'], { titulo: 'Perfis de acesso', caminho: ['Cadastros'], render: paginaPerfis }),
@@ -12000,6 +12895,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
   let detalheAcesso = 'Lembre-se de salvar a base em Controlador > Ferramentas.';
   if (perfil === 'visualizador') detalheAcesso = 'Acesso somente para consulta.';
   else if (apontador) detalheAcesso = acessoSessao.setores.length ? `Setores liberados: ${acessoSessao.setores.join(', ')}. Salve a base em Controlador > Ferramentas.` : 'Nenhum setor liberado: peça ao RH (Perfis de acesso).';
+  if (!apontador) setTimeout(() => { if (appAtual === app) mostrarAvisoAso(app); }, 1800);
   toast.info(`Bem-vindo, ${usuario ? usuario.nome : NOME_PERFIL[perfil]} · ${PAPEIS[acessoSessao.papel]}`, detalheAcesso);
 
   /* Exposto apenas para inspecao no console do navegador durante testes */
@@ -12019,7 +12915,7 @@ const telaEntrada = criarTelaEntrada({
   /* base em branco do botao "Iniciar controle": mesma estrutura, sem nenhum registro */
   criarBaseNova: () => ({ ...criarBaseVazia(FORMATO_BASE), dados: dadosVazios() }),
   textoBaseInicial: 'Nenhuma base importada: será usada a base de demonstração com dados fictícios. Para começar a base real, use "Iniciar controle" e depois Cadastros e base > Importação.',
-  rodape: 'CTC App Standard v1.6 — sem servidor: os perfis controlam o uso, não substituem segurança de rede.',
+  rodape: `Controle de Efetivo v${VERSAO_APP} · CTC App Standard v1.6 — sem servidor: os perfis controlam o uso, não substituem segurança de rede.`,
   onEntrar: abrirAplicativo,
 });
 telaEntrada.mostrar();
