@@ -1941,56 +1941,26 @@ img { max-width: 100%; display: block; }
    Variante aprovada pelo usuario em 09/12/2026 SO para o app Controle de Efetivo.
    Tudo acima desta secao e o padrao CTC 1.4.1 intacto; esta secao so sobrescreve
    tokens e acrescenta transicoes, alinhamento e paineis recolhiveis.
-   Paleta oficial (PALETA_DE_COR.pdf):
-     #00144D azul-marinho · #005BAB azul · #FDB913 amarelo · #7CBF6A verde
+   v1.27 do app: cores padronizadas pela Skill CTC (visual sobrio) — marinho
+   #1e3a5f, azul #2d4f7c, neutros slate e semanticas do padrao. A paleta viva da
+   marca CSD (marinho/azul/amarelo/verde) deixou de ser usada nas telas.
    ========================================================================== */
 :root {
-  --csd-marinho: #00144D;
-  --csd-azul:    #005BAB;
-  --csd-amarelo: #FDB913;
-  --csd-verde:   #7CBF6A;
+  /* v1.27 do app — cores padronizadas pela Skill (visual sobrio).
+     Os nomes --csd-* continuam existindo, mas apontam para os tokens do padrao CTC:
+     azul-marinho #1e3a5f, azul #2d4f7c e neutros slate. Semanticas (sucesso, atencao,
+     perigo, informacao) e temas dos paineis ficam exatamente os do padrao. */
+  --csd-marinho: var(--ctc-brand-900);
+  --csd-azul:    var(--ctc-brand-800);
+  --csd-amarelo: var(--ctc-warning-border);
+  --csd-verde:   var(--ctc-success-solid);
+  --csd-acento:  #b8913a;                    /* dourado discreto, so em filetes finos */
+  --csd-he:      var(--ctc-warning-dark);    /* texto das horas extras */
+  --csd-he-bg:   var(--ctc-warning-bg);
 
-  /* Marca */
-  --ctc-brand-950: #000a29;
-  --ctc-brand-900: var(--csd-marinho);
-  --ctc-brand-800: var(--csd-azul);
-  --ctc-brand-600: #2f7cc4;
-  --ctc-brand-300: var(--csd-amarelo);
-  --ctc-brand-200: #cfe0f3;
-  --ctc-brand-50:  #eef5fc;
-
-  /* Semanticas alinhadas a paleta */
-  --ctc-info-solid:  var(--csd-azul);
-  --ctc-info-strong: #004a8c;
-  --ctc-info-dark:   var(--csd-marinho);
-  --ctc-info-bg:     #eef5fc;
-  --ctc-info-soft:   #d6e7f7;
-  --ctc-info-border: #a9cbeb;
-
-  --ctc-success-solid:  #4fa03c;
-  --ctc-success-strong: #2f7d22;
-  --ctc-success-dark:   #1f5517;
-  --ctc-success-bg:     #f2f9ef;
-  --ctc-success-soft:   #e0f1da;
-  --ctc-success-border: var(--csd-verde);
-
-  --ctc-warning-solid:  #e0a300;
-  --ctc-warning-strong: #a36b00;
-  --ctc-warning-dark:   #7a5000;
-  --ctc-warning-bg:     #fff9e8;
-  --ctc-warning-soft:   #fff0c7;
-  --ctc-warning-border: var(--csd-amarelo);
-
-  /* Temas dos paineis (1 marinho · 2 azul · 3 amarelo · 4 verde · 5 marinho suave) */
-  --ctc-cat-1: var(--csd-marinho); --ctc-cat-1-light: var(--csd-azul);  --ctc-cat-1-bg: #eef3fb;
-  --ctc-cat-2: #004a8c;            --ctc-cat-2-light: #2f8ad8;          --ctc-cat-2-bg: #eef6fd;
-  --ctc-cat-3: #a36b00;            --ctc-cat-3-light: #e0a300;          --ctc-cat-3-bg: #fff9e8;
-  --ctc-cat-4: #2f7d22;            --ctc-cat-4-light: #5fae4b;          --ctc-cat-4-bg: #f2f9ef;
-  --ctc-cat-5: #1c2b5e;            --ctc-cat-5-light: #44558c;          --ctc-cat-5-bg: #f4f6fb;
-
-  --ctc-color-focus:      var(--csd-azul);
-  --ctc-color-sidebar-bg: var(--csd-marinho);
-  --ctc-color-table-head: var(--csd-marinho);
+  /* Painel tema 1 no azul-marinho da Skill (em vez do azul vivo) e fundo neutro */
+  --ctc-cat-1: var(--ctc-brand-900); --ctc-cat-1-light: var(--ctc-brand-800); --ctc-cat-1-bg: var(--ctc-neutral-50);
+  --ctc-cat-5-bg: var(--ctc-neutral-50);
 
   /* Movimento um pouco mais suave */
   --ctc-dur-fast: .18s;
@@ -1999,7 +1969,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* --- Cabecalho: filete amarelo da marca --- */
-.ctc-header { box-shadow: inset 0 -3px 0 var(--csd-amarelo); }
+.ctc-header { box-shadow: 0 1px 0 rgba(15, 23, 42, .18); }
 
 /* --- Botoes: mesma altura, mesmo raio, transicao em tudo --- */
 .ctc-btn {
@@ -2011,15 +1981,13 @@ img { max-width: 100%; display: block; }
 .ctc-btn--primary:hover,
 .ctc-btn--success:hover,
 .ctc-btn--danger:hover,
-.ctc-btn--warning:hover { box-shadow: 0 4px 12px rgba(0, 20, 77, .22); transform: translateY(-1px); }
+.ctc-btn--warning:hover { box-shadow: 0 4px 12px rgba(15, 23, 42, .22); transform: translateY(-1px); }
 .ctc-btn--outline { --_fg: var(--csd-marinho); }
 .ctc-btn--outline:hover { --_bd: var(--csd-azul); color: var(--csd-azul); }
 .ctc-btn:active { transform: translateY(0); box-shadow: none; }
-.ctc-btn:focus-visible { outline: 2px solid var(--csd-amarelo); outline-offset: 2px; }
+.ctc-btn:focus-visible { outline: 2px solid var(--ctc-color-focus); outline-offset: 2px; }
 
-/* Botao Menu sob a logo: amarelo da marca */
-.ctc-header__brand-stack .ctc-btn { background: var(--csd-amarelo); border-color: var(--csd-amarelo); color: var(--csd-marinho); }
-.ctc-header__brand-stack .ctc-btn:hover { background: #ffc93f; border-color: #ffc93f; }
+/* Botao Menu sob a logo: o do padrao (sem cor propria) */
 
 /* Segmentado: mesma altura dos controles pequenos, selecionado em azul */
 .ctc-segmented { align-items: center; padding: 2px; }
@@ -2035,7 +2003,7 @@ img { max-width: 100%; display: block; }
 .ctc-input, .ctc-select, .ctc-textarea {
   transition: border-color var(--ctc-dur-fast) var(--ctc-ease), box-shadow var(--ctc-dur-fast) var(--ctc-ease), background var(--ctc-dur-fast) var(--ctc-ease);
 }
-.ctc-input:focus, .ctc-select:focus, .ctc-textarea:focus { border-color: var(--csd-azul); box-shadow: 0 0 0 3px rgba(0, 91, 171, .15); }
+.ctc-input:focus, .ctc-select:focus, .ctc-textarea:focus { border-color: var(--csd-azul); box-shadow: 0 0 0 3px rgba(45, 79, 124, .15); }
 
 /* Linha de controles (toolbar): tudo centralizado na mesma linha */
 .ctc-toolbar, .ctc-cluster { align-items: center; }
@@ -2046,9 +2014,9 @@ img { max-width: 100%; display: block; }
 .ctc-modal.is-open .ctc-modal__dialog { animation: ctc-pop var(--ctc-dur-base) var(--ctc-ease) both; }
 .ctc-panel { transition: box-shadow var(--ctc-dur-base) var(--ctc-ease); }
 .ctc-card--interactive { transition: box-shadow var(--ctc-dur-base) var(--ctc-ease), border-color var(--ctc-dur-base) var(--ctc-ease), transform var(--ctc-dur-base) var(--ctc-ease); }
-.ctc-card--interactive:hover { border-color: var(--csd-azul); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 20, 77, .12); }
-.ctc-sidebar__item:hover { background: rgba(253, 185, 19, .10); }
-.ctc-kpi--highlight { background: linear-gradient(135deg, var(--csd-marinho), var(--csd-azul)); }
+.ctc-card--interactive:hover { border-color: var(--csd-azul); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, .12); }
+.ctc-sidebar__item:hover { background: rgba(255, 255, 255, .08); }
+.ctc-kpi--highlight { background: linear-gradient(135deg, var(--ctc-brand-900), var(--ctc-brand-800)); }
 .ctc-pagination__btn { transition: background var(--ctc-dur-fast), border-color var(--ctc-dur-fast), color var(--ctc-dur-fast); }
 
 /* --- Paineis recolhiveis (Painel Geral: um por setor) ---
@@ -2077,7 +2045,7 @@ img { max-width: 100%; display: block; }
    Celular/tablet (ate 1024 px): botao "Menu" do padrao + barra de atalhos fixa no rodape.
    Tela de abertura com a logo ao entrar. */
 :root {
-  --ctc-color-bg: #f2f5fa;
+  /* fundo: o do padrao (neutral-100) */
   --ctc-radius-lg: 14px;
 }
 body { background: var(--ctc-color-bg); }
@@ -2089,12 +2057,12 @@ body { background: var(--ctc-color-bg); }
 /* Itens do menu com cara de app: cantos arredondados, ativo com destaque amarelo */
 .ctc-sidebar__item { border-radius: 10px; }
 .ctc-sidebar__item.is-active,
-.ctc-sidebar__item[aria-current="page"] { background: rgba(253, 185, 19, .16); color: var(--ctc-white); }
+.ctc-sidebar__item[aria-current="page"] { background: rgba(255, 255, 255, .12); color: var(--ctc-white); box-shadow: inset 3px 0 0 var(--csd-acento); }
 .ctc-sidebar__label { text-transform: uppercase; letter-spacing: .6px; font-size: 10px; color: rgba(255, 255, 255, .45); }
 
 /* Tela inicial (escolha de base e perfil) sobre fundo da marca */
-.ctc-landing { background: radial-gradient(circle at 20% 0%, var(--csd-azul) 0%, var(--csd-marinho) 60%); }
-.ctc-landing__card { border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 10, 41, .45); }
+.ctc-landing { background: linear-gradient(160deg, var(--ctc-brand-900) 0%, var(--ctc-brand-950) 100%); }
+.ctc-landing__card { border-radius: 20px; box-shadow: 0 24px 60px rgba(15, 23, 42, .40); }
 .ctc-landing__logo { background: transparent; }
 .ctc-landing__logo img { max-height: 64px; max-width: 240px; }
 
@@ -2144,7 +2112,7 @@ body { background: var(--ctc-color-bg); }
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
     background: var(--ctc-white);
     border-top: 1px solid var(--ctc-color-border);
-    box-shadow: 0 -6px 18px rgba(0, 20, 77, .08);
+    box-shadow: 0 -6px 18px rgba(15, 23, 42, .08);
   }
   .csd-tabbar__item {
     flex: 1 1 0;
@@ -2180,7 +2148,7 @@ body { background: var(--ctc-color-bg); }
   align-items: center;
   justify-content: center;
   gap: 18px;
-  background: radial-gradient(circle at 50% 38%, var(--ctc-white) 0%, #e9f0fa 75%);
+  background: radial-gradient(circle at 50% 38%, var(--ctc-white) 0%, var(--ctc-neutral-100) 75%);
   pointer-events: none;
   animation: csd-splash-sair .45s ease 1.05s forwards;
 }
@@ -2191,7 +2159,7 @@ body { background: var(--ctc-color-bg); }
   width: 160px;
   height: 4px;
   border-radius: var(--ctc-radius-pill);
-  background: linear-gradient(90deg, var(--csd-azul), var(--csd-verde), var(--csd-amarelo));
+  background: linear-gradient(90deg, var(--ctc-brand-900), var(--ctc-brand-600));
   transform-origin: left center;
   animation: csd-splash-barra .9s .1s var(--ctc-ease) both;
 }
@@ -2212,14 +2180,14 @@ body { background: var(--ctc-color-bg); }
   .ctc-app--menu-botao .ctc-sidebar { top: auto; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); max-height: calc(100vh - var(--ctc-header-h) - 96px); }
 }
 /* Submenus do menu lateral no azul-marinho da marca */
-.ctc-sidebar--cascata .ctc-sidebar__group > .ctc-sidebar__sub { background: #0a1f5c; }
+.ctc-sidebar--cascata .ctc-sidebar__group > .ctc-sidebar__sub { background: var(--ctc-neutral-950); }
 /* --- v1.8 do app: filtro estilo Excel, graficos de pizza e linhas, setores em cascata --- */
 
 /* Filtro no cabecalho da coluna (painel em camada superior, ancorado no botao do funil) */
 .ctc-th-filter { gap: 2px; }
 .csd-filtro__btn { opacity: .55; }
 .csd-filtro__btn:hover, .csd-filtro__btn.is-active, .csd-filtro-ancora { opacity: 1; }
-.csd-filtro__btn.is-active { color: var(--csd-amarelo); }
+.csd-filtro__btn.is-active { color: var(--ctc-brand-200); }
 .csd-filtro-ancora { anchor-name: --csd-filtro; }
 .csd-filtro {
   position-anchor: --csd-filtro;
@@ -2234,7 +2202,7 @@ body { background: var(--ctc-color-bg); }
   border-radius: 12px;
   background: var(--ctc-white);
   color: var(--ctc-color-text);
-  box-shadow: 0 18px 40px rgba(0, 20, 77, .22);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, .22);
   font-size: var(--ctc-fs-sm);
   flex-direction: column;
   gap: 4px;
@@ -2265,9 +2233,9 @@ body { background: var(--ctc-color-bg); }
 @keyframes csd-pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 /* Cores das series: MOD azul, MOI verde, Terceiros amarelo (escurecido p/ contraste em linha) */
-.csd-serie--mod { color: var(--csd-azul); }
-.csd-serie--moi { color: #4f9a3d; }
-.csd-serie--ter { color: #e0a100; }
+.csd-serie--mod { color: var(--ctc-brand-900); }
+.csd-serie--moi { color: var(--ctc-brand-600); }
+.csd-serie--ter { color: var(--ctc-neutral-400); }
 
 /* Legenda */
 .csd-legenda { display: flex; flex-wrap: wrap; gap: 6px 14px; }
@@ -2325,13 +2293,13 @@ button.csd-legenda__item:hover { background: var(--ctc-brand-50); }
 .csd-arvore__cabeca:hover { background: var(--ctc-brand-50); }
 .csd-arvore__cabeca > svg { flex: none; color: var(--csd-azul); transition: transform var(--ctc-dur-base) var(--ctc-ease); }
 .csd-arvore__ramo[open] > .csd-arvore__cabeca > svg { transform: rotate(90deg); }
-.csd-arvore__ramo--1 > .csd-arvore__cabeca { font-weight: var(--ctc-fw-bold); color: var(--csd-marinho); border-left: 4px solid var(--csd-amarelo); }
-.csd-arvore__ramo--1[open] > .csd-arvore__cabeca { background: #f4f7fc; }
+.csd-arvore__ramo--1 > .csd-arvore__cabeca { font-weight: var(--ctc-fw-bold); color: var(--csd-marinho); border-left: 4px solid var(--ctc-brand-900); }
+.csd-arvore__ramo--1[open] > .csd-arvore__cabeca { background: var(--ctc-neutral-50); }
 .csd-arvore__ramo--2 > .csd-arvore__cabeca { padding: 8px 12px; font-weight: var(--ctc-fw-semibold); }
 .csd-arvore__nome { flex: 1 1 auto; min-width: 0; }
 .csd-arvore__resumo { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; font-size: var(--ctc-fs-xs); font-weight: var(--ctc-fw-semibold); }
-.csd-arvore__resumo > span { padding: 2px 8px; border-radius: var(--ctc-radius-pill); background: var(--ctc-brand-50); color: var(--csd-azul); white-space: nowrap; }
-.csd-arvore__resumo > .csd-arvore__he { background: rgba(253, 185, 19, .2); color: #8a6100; }
+.csd-arvore__resumo > span { padding: 2px 8px; border-radius: var(--ctc-radius-pill); background: var(--ctc-neutral-100); color: var(--ctc-neutral-700); white-space: nowrap; }
+.csd-arvore__resumo > .csd-arvore__he { background: var(--csd-he-bg); color: var(--csd-he); }
 .csd-arvore__corpo { display: flex; flex-direction: column; gap: 6px; padding: 6px 10px 10px 26px; }
 .csd-arvore__ramo--2 > .csd-arvore__corpo { padding: 0; }
 .csd-arvore__ramo[open] > .csd-arvore__corpo { animation: csd-entrar .25s var(--ctc-ease); }
@@ -2406,7 +2374,7 @@ button.csd-legenda__item:hover { background: var(--ctc-brand-50); }
   border-radius: 10px;
   background: var(--ctc-white);
   color: var(--ctc-color-text);
-  box-shadow: 0 18px 40px rgba(0, 20, 77, .22);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, .22);
   flex-direction: column;
   gap: 2px;
 }
@@ -2432,7 +2400,7 @@ button.csd-legenda__item:hover { background: var(--ctc-brand-50); }
 .csd-ranking__item { display: grid; grid-template-columns: 26px minmax(0, 1fr) 120px 64px; align-items: center; gap: 10px; padding: 5px 6px; border-radius: 8px; }
 .csd-ranking__item:nth-child(odd) { background: var(--ctc-neutral-50); }
 .csd-ranking__pos { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: var(--ctc-fs-xs); font-weight: var(--ctc-fw-bold); background: var(--ctc-neutral-200); color: var(--ctc-neutral-700); }
-.csd-ranking__item.is-podio .csd-ranking__pos { background: var(--csd-amarelo); color: var(--csd-marinho); }
+.csd-ranking__item.is-podio .csd-ranking__pos { background: var(--ctc-brand-900); color: var(--ctc-white); }
 .csd-ranking__quem { display: flex; flex-direction: column; min-width: 0; }
 .csd-ranking__nome { font-size: var(--ctc-fs-sm); font-weight: var(--ctc-fw-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .csd-ranking__info { font-size: var(--ctc-fs-xs); color: var(--ctc-color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2452,13 +2420,13 @@ button.csd-legenda__item:hover { background: var(--ctc-brand-50); }
 /* ---------- CSD: linhas moveis das equipes (Efetivo por setor da obra) ---------- */
 .csd-linhas { display: flex; flex-direction: column; background: var(--ctc-white); font-size: var(--ctc-fs-sm); }
 .csd-linha { display: grid; grid-template-columns: 22px minmax(200px, 2.2fr) minmax(140px, 1.6fr) minmax(90px, 1fr) repeat(4, 76px); align-items: center; gap: 8px; padding: 6px 12px; border-top: 1px solid var(--ctc-color-border); }
-.csd-linha:nth-child(odd):not(.csd-linha--cabeca) { background: #f9fbfd; }
-.csd-linha--cabeca { border-top: 0; background: #f4f7fc; font-size: var(--ctc-fs-xs); font-weight: var(--ctc-fw-semibold); color: var(--ctc-neutral-600); text-transform: uppercase; letter-spacing: .02em; }
-.csd-linha.is-lider { box-shadow: inset 3px 0 0 var(--csd-amarelo); }
+.csd-linha:nth-child(odd):not(.csd-linha--cabeca) { background: var(--ctc-neutral-50); }
+.csd-linha--cabeca { border-top: 0; background: var(--ctc-neutral-100); font-size: var(--ctc-fs-xs); font-weight: var(--ctc-fw-semibold); color: var(--ctc-neutral-600); text-transform: uppercase; letter-spacing: .02em; }
+.csd-linha.is-lider { box-shadow: inset 3px 0 0 var(--csd-acento); }
 .csd-linha__cel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .csd-linha__cel.is-num { text-align: right; font-variant-numeric: tabular-nums; }
 .csd-linha__cel.is-suave { color: var(--ctc-neutral-700); }
-.csd-linha__cel.is-he { font-weight: var(--ctc-fw-semibold); color: #8a6100; }
+.csd-linha__cel.is-he { font-weight: var(--ctc-fw-semibold); color: var(--csd-he); }
 .csd-linha__nome { display: flex; align-items: center; gap: 6px; font-weight: var(--ctc-fw-semibold); color: var(--csd-marinho); }
 .csd-linha__nome > span:first-child { overflow: hidden; text-overflow: ellipsis; }
 .csd-linha__alca { display: flex; align-items: center; color: var(--ctc-neutral-400); }
@@ -2467,26 +2435,26 @@ button.csd-legenda__item:hover { background: var(--ctc-brand-50); }
 .csd-linhas.is-movel .csd-linha:not(.csd-linha--cabeca):hover .csd-linha__alca { color: var(--csd-azul); }
 .csd-linha.is-arrastando { opacity: .4; cursor: grabbing; }
 .csd-arvore.is-arrastando .csd-arvore__ramo--2 { border-style: dashed; border-color: var(--csd-azul); }
-.csd-arvore__ramo--2.is-alvo { border-style: solid; border-color: var(--csd-amarelo); box-shadow: 0 0 0 3px rgba(253, 185, 19, .35); }
-.csd-arvore__ramo--2.is-alvo > .csd-arvore__cabeca { background: rgba(253, 185, 19, .15); }
+.csd-arvore__ramo--2.is-alvo { border-style: solid; border-color: var(--ctc-brand-800); box-shadow: 0 0 0 3px rgba(45, 79, 124, .25); }
+.csd-arvore__ramo--2.is-alvo > .csd-arvore__cabeca { background: var(--ctc-brand-50); }
 @media (max-width: 760px) {
   .csd-linha { grid-template-columns: 18px minmax(0, 1fr) 56px 56px; }
   .csd-linha > .csd-linha__cel:nth-child(3), .csd-linha > .csd-linha__cel:nth-child(4),
   .csd-linha > .csd-linha__cel:nth-child(5), .csd-linha > .csd-linha__cel:nth-child(6) { display: none; }
 }.csd-arvore.is-arrastando .csd-arvore__ramo--1 { border-style: dashed; border-color: var(--csd-azul); }
-.csd-arvore__ramo--1.is-alvo { border-style: solid; border-color: var(--csd-amarelo); box-shadow: 0 0 0 3px rgba(253, 185, 19, .35); }
-.csd-arvore__ramo--1.is-alvo > .csd-arvore__cabeca { background: rgba(253, 185, 19, .15); }
+.csd-arvore__ramo--1.is-alvo { border-style: solid; border-color: var(--ctc-brand-800); box-shadow: 0 0 0 3px rgba(45, 79, 124, .25); }
+.csd-arvore__ramo--1.is-alvo > .csd-arvore__cabeca { background: var(--ctc-brand-50); }
 /* ---------- CSD v1.24: barra clean (Painel Geral / Visao Gerencial) ---------- */
 .csd-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--ctc-color-border); border-radius: 14px; background: rgba(255, 255, 255, .85); box-shadow: 0 1px 2px rgba(16, 24, 40, .05); backdrop-filter: blur(6px); }
-.csd-barra .ctc-segmented { background: #f1f4f9; }
-.csd-navdata { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: var(--ctc-radius-pill); background: #f1f4f9; }
+.csd-barra .ctc-segmented { background: var(--ctc-neutral-100); }
+.csd-navdata { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: var(--ctc-radius-pill); background: var(--ctc-neutral-100); }
 .csd-navdata .ctc-btn { border-radius: var(--ctc-radius-pill); }
 .csd-navdata__data { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px; border: 0; border-radius: var(--ctc-radius-pill); background: var(--ctc-white); box-shadow: 0 1px 2px rgba(16, 24, 40, .08); color: var(--csd-marinho); font: inherit; font-size: var(--ctc-fs-sm); font-weight: var(--ctc-fw-bold); cursor: pointer; white-space: nowrap; }
 .csd-navdata__data > svg { color: var(--csd-azul); }
-.csd-navdata__data:hover { box-shadow: 0 0 0 2px rgba(0, 91, 171, .18); }
+.csd-navdata__data:hover { box-shadow: 0 0 0 2px rgba(45, 79, 124, .18); }
 .csd-navdata__input { position: absolute; left: 0; bottom: 0; width: 100%; height: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
-.csd-chip-filtro { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px 0 10px; border: 1px solid rgba(0, 91, 171, .25); border-radius: var(--ctc-radius-pill); background: var(--ctc-brand-50); color: var(--csd-azul); font: inherit; font-size: var(--ctc-fs-xs); font-weight: var(--ctc-fw-semibold); cursor: pointer; }
-.csd-chip-filtro:hover { background: rgba(0, 91, 171, .12); }
+.csd-chip-filtro { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px 0 10px; border: 1px solid var(--ctc-neutral-300); border-radius: var(--ctc-radius-pill); background: var(--ctc-neutral-50); color: var(--csd-azul); font: inherit; font-size: var(--ctc-fs-xs); font-weight: var(--ctc-fw-semibold); cursor: pointer; }
+.csd-chip-filtro:hover { background: var(--ctc-neutral-100); }
 .csd-conta { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 4px; padding: 0 5px; border-radius: var(--ctc-radius-pill); background: var(--csd-azul); color: var(--ctc-white); font-size: 11px; font-weight: var(--ctc-fw-bold); }
 .csd-menu--filtros { min-width: 260px; padding: 12px; gap: 10px; }
 .csd-menu__titulo { font-size: var(--ctc-fs-xs); font-weight: var(--ctc-fw-bold); color: var(--ctc-neutral-500); text-transform: uppercase; letter-spacing: .04em; }
@@ -2494,7 +2462,7 @@ button.csd-legenda__item:hover { background: var(--ctc-brand-50); }
 .csd-menu__rotulo { font-size: var(--ctc-fs-sm); font-weight: var(--ctc-fw-semibold); color: var(--csd-marinho); }
 
 /* ---------- CSD v1.24: Painel Geral do dia mais visual ---------- */
-.csd-destaque { display: grid; grid-template-columns: minmax(220px, 260px) minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; padding: 18px; border-radius: 16px; background: linear-gradient(135deg, #ffffff 0%, #f3f7fd 100%); border: 1px solid var(--ctc-color-border); box-shadow: 0 6px 18px rgba(0, 20, 77, .06); }
+.csd-destaque { display: grid; grid-template-columns: minmax(220px, 260px) minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; padding: 18px; border-radius: 16px; background: var(--ctc-white); border: 1px solid var(--ctc-color-border); box-shadow: 0 1px 3px rgba(15, 23, 42, .06); }
 .csd-destaque__geral { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
 .csd-destaque__pct > strong { display: block; font-size: 28px; line-height: 1; color: var(--csd-marinho); }
 .csd-destaque__pct > span { font-size: var(--ctc-fs-xs); color: var(--ctc-neutral-600); }
@@ -2511,21 +2479,21 @@ button.csd-legenda__item:hover { background: var(--ctc-brand-50); }
 .csd-num.is-atencao > strong { color: var(--ctc-warning-strong); }
 .csd-dupla { display: flex; flex-direction: column; gap: 5px; }
 .csd-dupla__titulo { font-size: var(--ctc-fs-xs); font-weight: var(--ctc-fw-bold); color: var(--ctc-neutral-600); text-transform: uppercase; letter-spacing: .03em; }
-.csd-dupla__barra { width: 100%; height: 10px; border: 0; border-radius: var(--ctc-radius-pill); overflow: hidden; background: var(--csd-amarelo); appearance: none; }
-.csd-dupla__barra::-webkit-progress-bar { background: var(--csd-amarelo); border-radius: var(--ctc-radius-pill); }
+.csd-dupla__barra { width: 100%; height: 10px; border: 0; border-radius: var(--ctc-radius-pill); overflow: hidden; background: var(--ctc-neutral-300); appearance: none; }
+.csd-dupla__barra::-webkit-progress-bar { background: var(--ctc-neutral-300); border-radius: var(--ctc-radius-pill); }
 .csd-dupla__barra::-webkit-progress-value { background: var(--csd-azul); border-radius: var(--ctc-radius-pill) 0 0 var(--ctc-radius-pill); }
 .csd-dupla__barra::-moz-progress-bar { background: var(--csd-azul); }
 .csd-dupla__legenda { display: flex; justify-content: space-between; gap: 8px; font-size: var(--ctc-fs-xs); font-weight: var(--ctc-fw-semibold); }
 .csd-dupla__legenda > .is-a { color: var(--csd-azul); }
-.csd-dupla__legenda > .is-b { color: #8a6100; }
+.csd-dupla__legenda > .is-b { color: var(--ctc-neutral-600); }
 .csd-destaque__setores { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .csd-setbars { display: flex; flex-direction: column; gap: 4px; max-height: 230px; overflow: auto; padding-right: 4px; }
 .csd-setbar { display: grid; grid-template-columns: minmax(0, 1fr) 90px 36px; align-items: center; gap: 8px; padding: 3px 6px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: var(--ctc-fs-xs); text-align: left; cursor: pointer; }
 .csd-setbar:hover { background: var(--ctc-brand-50); }
 .csd-setbar__nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--ctc-fw-semibold); color: var(--csd-marinho); }
 .csd-setbar__valor { text-align: right; font-weight: var(--ctc-fw-bold); color: var(--csd-marinho); font-variant-numeric: tabular-nums; }
-.csd-setbar__barra { width: 100%; height: 8px; border: 0; border-radius: var(--ctc-radius-pill); overflow: hidden; background: #e8edf5; appearance: none; }
-.csd-setbar__barra::-webkit-progress-bar { background: #e8edf5; border-radius: var(--ctc-radius-pill); }
+.csd-setbar__barra { width: 100%; height: 8px; border: 0; border-radius: var(--ctc-radius-pill); overflow: hidden; background: var(--ctc-neutral-200); appearance: none; }
+.csd-setbar__barra::-webkit-progress-bar { background: var(--ctc-neutral-200); border-radius: var(--ctc-radius-pill); }
 .csd-setbar__barra::-webkit-progress-value { border-radius: var(--ctc-radius-pill); background: var(--csd-azul); }
 .csd-setbar--ok .csd-setbar__barra::-webkit-progress-value { background: var(--ctc-success-solid); }
 .csd-setbar--atencao .csd-setbar__barra::-webkit-progress-value { background: var(--ctc-warning-strong); }
@@ -2544,7 +2512,7 @@ button.csd-legenda__item:hover { background: var(--ctc-brand-50); }
 .csd-funcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
 .csd-funcs > .ctc-form-grid__full { grid-column: 1 / -1; }
 .csd-func { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--ctc-color-border); border-left: 3px solid var(--ctc-neutral-300); border-radius: 12px; background: var(--ctc-white); transition: box-shadow var(--ctc-dur-base) var(--ctc-ease), transform var(--ctc-dur-base) var(--ctc-ease); }
-.csd-func:hover { box-shadow: 0 4px 12px rgba(0, 20, 77, .1); transform: translateY(-1px); }
+.csd-func:hover { box-shadow: 0 4px 12px rgba(15, 23, 42, .1); transform: translateY(-1px); }
 .csd-func--ok { border-left-color: var(--ctc-success-solid); }
 .csd-func--atencao { border-left-color: var(--ctc-warning-strong); }
 .csd-func--baixa { border-left-color: var(--ctc-danger-solid); }
@@ -2553,10 +2521,44 @@ button.csd-legenda__item:hover { background: var(--ctc-brand-50); }
 .csd-func__texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .csd-func__nome { font-size: var(--ctc-fs-sm); font-weight: var(--ctc-fw-bold); color: var(--csd-marinho); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .csd-func__meta { display: flex; align-items: center; gap: 6px; font-size: var(--ctc-fs-xs); color: var(--ctc-neutral-600); }
-.csd-func__classe { padding: 0 6px; border-radius: var(--ctc-radius-pill); background: #eef2f8; color: var(--ctc-neutral-600); font-weight: var(--ctc-fw-semibold); font-size: 10px; }
+.csd-func__classe { padding: 0 6px; border-radius: var(--ctc-radius-pill); background: var(--ctc-neutral-100); color: var(--ctc-neutral-600); font-weight: var(--ctc-fw-semibold); font-size: 10px; }
 .csd-func__origem { font-size: 11px; color: var(--ctc-neutral-500); }
 @media (max-width: 1100px) { .csd-destaque { grid-template-columns: 1fr 1fr; } .csd-destaque__setores { grid-column: 1 / -1; } }
 @media (max-width: 680px) { .csd-destaque { grid-template-columns: 1fr; } .csd-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* v1.25 — horas extras 50% / 100% / total e fechamento do mes de apontamento (20 a 19) */
+.csd-linha { grid-template-columns: 22px minmax(200px, 2.2fr) minmax(140px, 1.6fr) minmax(90px, 1fr) repeat(6, 70px); }
+.csd-nums--he { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.csd-num--he100 > strong { color: var(--csd-he); }
+.csd-num--total { background: var(--ctc-neutral-50); border-color: var(--ctc-brand-800); }
+.csd-fechamento__cabeca { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.csd-he-total { display: inline-block; min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; color: var(--ctc-neutral-600); }
+.csd-he-total.is-he { font-weight: var(--ctc-fw-semibold); color: var(--csd-he); }
+@media (max-width: 900px) {
+  .csd-linha { grid-template-columns: 18px minmax(0, 1fr) 56px 56px; }
+  .csd-linha > .csd-linha__cel:nth-child(3), .csd-linha > .csd-linha__cel:nth-child(4),
+  .csd-linha > .csd-linha__cel:nth-child(5), .csd-linha > .csd-linha__cel:nth-child(6),
+  .csd-linha > .csd-linha__cel:nth-child(8), .csd-linha > .csd-linha__cel:nth-child(9) { display: none; }
+}
+@media (max-width: 680px) { .csd-nums--he { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* v1.27 — legenda em lista (pizza) usa o quadradinho de cor; sem a bolinha extra */
+.csd-legenda--lista .csd-legenda__item::before { content: none; }
+/* v1.28 — Distribuicao da mao de obra: duas pizzas lado a lado (presentes | quantitativo total) */
+.csd-dist { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+.csd-dist__pizzas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ctc-sp-4); }
+.csd-dist__pizzas > .csd-dist__pizza + .csd-dist__pizza { padding-left: var(--ctc-sp-4); border-left: 1px solid var(--ctc-color-border); }
+.csd-dist__titulo { margin-bottom: var(--ctc-sp-2); font-size: var(--ctc-fs-sm); font-weight: var(--ctc-fw-bold); color: var(--csd-marinho); text-align: center; }
+.csd-dist__pizzas .csd-pizza { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: var(--ctc-sp-3); }
+.csd-dist__pizzas .csd-pizza__svg { width: 200px; height: 200px; }
+.csd-dist__pizzas .csd-legenda--lista { width: 100%; max-width: 360px; flex: none; }
+.csd-dist__pizzas .csd-legenda--lista .csd-legenda__item { grid-template-columns: 12px minmax(0, 1fr) auto 48px; padding: 5px 8px; }
+@media (max-width: 1100px) { .csd-dist { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .csd-dist__pizzas { grid-template-columns: 1fr; }
+  .csd-dist__pizzas > .csd-dist__pizza + .csd-dist__pizza { padding-left: 0; border-left: 0; padding-top: var(--ctc-sp-4); border-top: 1px solid var(--ctc-color-border); }
+}
+/* v1.29 — previa da mensagem do aviso de ASO */
+.csd-aviso-previa { margin: var(--ctc-sp-2) 0 0; max-height: 240px; overflow: auto; padding: var(--ctc-sp-3); border: 1px solid var(--ctc-color-border); border-radius: var(--ctc-radius-md); background: var(--ctc-neutral-50); color: var(--ctc-color-text); font: inherit; font-size: var(--ctc-fs-sm); white-space: pre-wrap; }
+
 </style>
 </head>
 <body>
@@ -6560,7 +6562,7 @@ function abrirPainelControlador({
 /* ===== app.js ===== */
 /* =============================================================================
    CSD — Controle de Efetivo (RH) — app.js
-   Versao: 1.24.0 (barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
+   Versao: 1.29.0 (aviso de ASO com mensagem padrao por colaborador, registro de quem ja foi avisado e botao Enviar aviso de ASO. Anterior 1.28.0: Distribuicao da mao de obra com 2 pizzas: presentes e quantitativo total (efetivo). Anterior 1.27.0: cores padronizadas pela Skill CTC, visual sobrio: paineis so em azul e slate. Anterior 1.26.3: HE do mes vigente tambem na arvore de setores; mes vigente = mes do calendario da data (dia 1 ao ultimo dia). Anterior 1.26.2: ranking e fechamento de horas extras sempre do mes de apontamento vigente, em Dia/Semana/Mes. Anterior 1.26.1: horas extras em horas.minutos (5,49 = 5h49) detectadas e convertidas; apos importar total do periodo o Painel abre no Mes. Anterior 1.26.0: importacao de horas extras por mes de apontamento (20 a 19): linhas fora do periodo nao entram, linhas sem data viram total do periodo (horasExtrasMes). Anterior 1.25.1: planilha de horas extras: matricula, nome, HE 50%, HE 100%, total e linha TOTAL. Anterior 1.25.0: HE 50% / HE 100% / total; mes de apontamento de 20 a 19; fechamento de horas extras. Anterior: barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
    1.1.0: Visao gerencial
    1.0.0: Etapa 5 - perfis de acesso
    0.4.0: Etapa 4 - indicadores
@@ -6633,7 +6635,7 @@ const NOME_PERFIL = { controlador: 'Controlador (RH / Apontador)', visualizador:
 const sessao = criarSessao();
 let baseDemonstrativa = false;   // true quando nenhum JSON foi importado
 let appAtual = null;             // aplicativo montado (para navegar apos importar)
-const VERSAO_APP = '1.24.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
+const VERSAO_APP = '1.29.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
 
 /**
  * Versoes de "Salvar na nuvem": Firebase quando configurado pelo administrador,
@@ -6668,6 +6670,8 @@ let identidade = { ...IDENTIDADE_PADRAO };
                        st: situacao, hn: horas normais, he: horas extras,
                        ap: apontador, ob: observacao }] }
      importacoes:   [{ em, arquivo, tipo, dias, colaboradores, apontamentos }]
+     horasExtrasMes: { 'aaaa-mm' (mes de apontamento, dia 20 a 19): { colaboradorId: { he50, he100, he, arquivo, em } } }
+                     horas extras importadas por periodo (arquivo sem data por dia)
      acessos:       [{ login, papel, setores[] }]
      naoDuplicados: ['idA|idB']   pares confirmados como pessoas diferentes
      migracoes:     [{ id, em, por, resumo }]   correcoes de base ja aplicadas
@@ -6704,6 +6708,7 @@ let treinamentos = [];
 let previsto = [];
 let apontamentos = {};
 let importacoes = [];
+let horasExtrasMes = {};   // 'aaaa-mm' -> { colaboradorId: { he50, he100, he, arquivo, em } }
 let naoDuplicados = [];
 let migracoes = [];
 
@@ -6721,7 +6726,7 @@ function reindexar() {
 }
 
 function dadosVazios() {
-  return { config: { ...CONFIG_PADRAO }, funcoes: [], colaboradores: [], treinamentos: [], previsto: [], apontamentos: {}, importacoes: [], acessos: [], naoDuplicados: [], migracoes: [] };
+  return { config: { ...CONFIG_PADRAO }, funcoes: [], colaboradores: [], treinamentos: [], previsto: [], apontamentos: {}, importacoes: [], horasExtrasMes: {}, acessos: [], naoDuplicados: [], migracoes: [] };
 }
 
 /** Base usada quando nenhum JSON e importado: dados FICTICIOS, sem controladores. */
@@ -6778,6 +6783,7 @@ function carregarDados(base) {
   previsto = Array.isArray(dados.previsto) ? dados.previsto : [];
   apontamentos = dados.apontamentos && typeof dados.apontamentos === 'object' ? dados.apontamentos : {};
   importacoes = Array.isArray(dados.importacoes) ? dados.importacoes : [];
+  horasExtrasMes = dados.horasExtrasMes && typeof dados.horasExtrasMes === 'object' ? dados.horasExtrasMes : {};
   acessos = Array.isArray(dados.acessos) ? dados.acessos : [];
   naoDuplicados = Array.isArray(dados.naoDuplicados) ? dados.naoDuplicados : [];
   migracoes = Array.isArray(dados.migracoes) ? dados.migracoes : [];
@@ -6791,7 +6797,7 @@ function obterBaseParaSalvar() {
   return {
     ...base,
     identidade,
-    dados: { ...base.dados, config, funcoes, colaboradores, treinamentos, previsto, apontamentos, importacoes, acessos, naoDuplicados, migracoes },
+    dados: { ...base.dados, config, funcoes, colaboradores, treinamentos, previsto, apontamentos, importacoes, horasExtrasMes, acessos, naoDuplicados, migracoes },
   };
 }
 
@@ -7181,9 +7187,9 @@ const MODELO = {
     descricao: 'Apontamento diário individual (histórico). Uma linha por colaborador por dia.',
     colunas: [
       ['Data *', 'data', 12], ['Setor', 'setor', 20], ['Matrícula/ID', 'matricula', 14], ['Nome *', 'nome', 36], ['Função *', 'funcao', 30],
-      ['Situação do dia *', 'situacao', 16], ['Horas normais', 'horasNormais', 12], ['Horas extras', 'horasExtras', 12], ['Apontador', 'apontador', 20],
+      ['Situação do dia *', 'situacao', 16], ['Horas normais', 'horasNormais', 12], ['Hora extra 50%', 'horasExtras50', 12], ['Hora extra 100%', 'horasExtras100', 12], ['Apontador', 'apontador', 20],
     ],
-    exemplo: [['08/12/2026', 'Frente A', 'DEMO-001', 'PESSOA FICTÍCIA 1', 'PEDREIRO', 'Presente', 9, 0, 'Apontador fictício']],
+    exemplo: [['08/12/2026', 'Frente A', 'DEMO-001', 'PESSOA FICTÍCIA 1', 'PEDREIRO', 'Presente', 9, 0, 0, 'Apontador fictício']],
   },
 };
 
@@ -7199,7 +7205,9 @@ const ALIASES = {
   integracaoData: ['data da integracao', 'data integracao'], nr: ['nr', 'treinamento'],
   realizacao: ['data de realizacao', 'realizacao'], validade: ['data de validade', 'validade'],
   mes: ['mes/ano', 'mes'], quantidade: ['quantidade prevista', 'quantidade'], data: ['data'],
-  situacao: ['situacao do dia', 'situacao'], horasNormais: ['horas normais'], horasExtras: ['horas extras'],
+  situacao: ['situacao do dia', 'situacao'], horasNormais: ['horas normais'], horasExtras: ['horas extras', 'hora extra', 'he total', 'total he', 'he'],
+  horasExtras50: ['hora extra 50%', 'horas extras 50%', 'hora extra 50', 'horas extras 50', 'he 50%', 'he 50', 'he50%', 'he50'],
+  horasExtras100: ['hora extra 100%', 'horas extras 100%', 'hora extra 100', 'horas extras 100', 'he 100%', 'he 100', 'he100%', 'he100'],
   apontador: ['apontador', 'apontador responsavel'],
 };
 const CAMPO_POR_ALIAS = new Map(Object.entries(ALIASES).flatMap(([campo, lista]) => lista.map((a) => [a, campo])));
@@ -7536,9 +7544,14 @@ function lerAbaApontamentos(lote, aba, regs) {
     if (!lote.colaboradores.has(chave)) {
       registrarColaborador(lote, { nome, funcaoNome: funcao, matricula: textoLimpo(v.matricula), setor: textoLimpo(v.setor) });
     }
+    // HE 50% / 100% pelas colunas proprias; coluna so "Horas extras" (sem tipo): domingo = 100%, demais = 50%
+    const temTipo = v.horasExtras50 != null || v.horasExtras100 != null;
+    const sem = temTipo ? { he50: 0, he100: 0 } : dividirHoraExtra(paraNumero(v.horasExtras) || 0, data);
+    const he50 = (paraNumero(v.horasExtras50) || 0) + sem.he50;
+    const he100 = (paraNumero(v.horasExtras100) || 0) + sem.he100;
     (lote.apontamentos[data] = lote.apontamentos[data] || []).push({
       chave, funcaoNome: funcao, setor: textoLimpo(v.setor), st,
-      hn: hn ?? (st === 'presente' ? config.jornadaHoras : 0), he: paraNumero(v.horasExtras) || 0,
+      hn: hn ?? (st === 'presente' ? config.jornadaHoras : 0), he50, he100, he: arredondarHoras(he50 + he100),
       ap: textoLimpo(v.apontador) || 'Importação (planilha)', ob,
     });
   });
@@ -7731,7 +7744,8 @@ function gravarLote(lote, analise, { criarFuncoes }) {
       if (!c || !f) return;
       // campos opcionais so entram quando tem valor (base JSON menor)
       const registro = { c, f, s: r.setor || setorPorId.get(c) || '', st: r.st, hn: r.hn };
-      if (r.he) registro.he = r.he;
+      if (r.he50 != null || r.he100 != null) gravarHorasExtrasNoRegistro(registro, r.he50, r.he100);
+      else if (r.he) registro.he = r.he;
       if (r.ap && !r.ap.startsWith('Importação')) registro.ap = r.ap;
       if (r.ob) registro.ob = r.ob;
       const nomeCerto = nomePorId.get(c) === r.chave;
@@ -8158,6 +8172,39 @@ function horasDeValor(valor, fracaoDia = false) {
   return n && n > 0 ? n : 0;
 }
 
+/** Mesmo valor lido como horas.minutos (relogio de ponto / folha): 5,49 = 5h49 = 5,82 h; 26,1 = 26h10. */
+function horasDeValorHmm(valor, fracaoDia = false) {
+  if (typeof valor === 'number' && !fracaoDia && valor > 0) {
+    const inteiro = Math.trunc(valor);
+    return inteiro + Math.round((valor - inteiro) * 100) / 60;
+  }
+  if (typeof valor === 'string') {
+    const t = textoLimpo(valor);
+    if (/^\d{1,4}[.,]\d{1,2}$/.test(t)) {
+      const [i, f] = t.split(/[.,]/);
+      return Number(i) + Number(f.padEnd(2, '0')) / 60;
+    }
+  }
+  return horasDeValor(valor, fracaoDia);
+}
+
+/** Minutos (2 casas) de um valor numerico: 5.49 -> 49; null quando nao e numero com ate 2 casas. */
+function minutosDoValor(valor) {
+  const n = typeof valor === 'number' ? valor : (/^\d{1,4}[.,]\d{1,2}$/.test(textoLimpo(valor)) ? Number(textoLimpo(valor).replace(',', '.')) : NaN);
+  if (!Number.isFinite(n) || n <= 0 || Math.abs(n * 100 - Math.round(n * 100)) > 1e-6) return null;
+  return Math.round((n - Math.trunc(n)) * 100);
+}
+
+/** Formato provavel das horas: 'hmm' quando as casas decimais parecem minutos (quase nunca >= 60 e variadas). */
+function detectarFormatoHoras(valores) {
+  const minutos = valores.map(minutosDoValor).filter((m) => m != null && m > 0);
+  if (minutos.length < 5) return { formato: 'decimal', invalidos: 0 };
+  const invalidos = minutos.filter((m) => m >= 60).length;
+  const variados = minutos.filter((m) => ![25, 50, 75].includes(m)).length;
+  const hmm = variados >= 3 && invalidos <= Math.max(1, Math.floor(minutos.length * 0.02));
+  return { formato: hmm ? 'hmm' : 'decimal', invalidos: hmm ? invalidos : 0 };
+}
+
 /** Coluna com horas em fracao de dia (celula de hora do Excel): todos os valores < 1 e nao "redondos". */
 function colunaEmFracaoDia(valores) {
   const nums = valores.filter((v) => typeof v === 'number' && v > 0);
@@ -8185,6 +8232,7 @@ async function lerArquivoHorasExtras(arquivo) {
   }
   const planilha = await abrirPlanilha(arquivo);
   const registros = [];
+  const valoresHoras = [];   // para descobrir se as horas vem em decimal (5,5) ou horas.minutos (5,30)
   for (const aba of planilha.abas) {
     const linhas = await planilha.linhas(aba);
     await cederVez();
@@ -8210,9 +8258,21 @@ async function lerArquivoHorasExtras(arquivo) {
       if ((m.nome >= 0 || m.matricula >= 0) && (m.he.length || m.dias.length)) { cab = r; mapa = m; }
     }
     if (!mapa) continue;
+    // tipo de cada coluna de HE: 100% / 50% / total / sem tipo. Com colunas 50% e 100%, a coluna de total e ignorada (nao soma duas vezes)
+    const tipoColuna = (c) => {
+      const k = chaveDe(linhas[cab].celulas[c]);
+      if (/100/.test(k)) return 'he100';
+      if (/(^|\D)50(\D|$)/.test(k)) return 'he50';
+      if (/total/.test(k)) return 'total';
+      return 'hx';
+    };
+    const tipos = new Map(mapa.he.map((c) => [c, tipoColuna(c)]));
+    const temTipadas = [...tipos.values()].some((t) => t === 'he50' || t === 'he100');
+    mapa.he = mapa.he.filter((c) => !(temTipadas && tipos.get(c) === 'total'));
     const corpo = linhas.slice(cab + 1);
     const colunasHoras = mapa.he.length ? mapa.he : mapa.dias.map((x) => x.c);
     const fracao = new Map(colunasHoras.map((c) => [c, colunaEmFracaoDia(corpo.map((l) => l.celulas[c]))]));
+    colunasHoras.forEach((c) => { if (!fracao.get(c)) corpo.forEach((l) => valoresHoras.push(l.celulas[c])); });
     corpo.forEach((l) => {
       const cel = l.celulas;
       const nome = mapa.nome >= 0 ? textoLimpo(cel[mapa.nome]) : '';
@@ -8221,14 +8281,22 @@ async function lerArquivoHorasExtras(arquivo) {
       if (/^(total|subtotal|soma)/.test(chaveDe(nome || matricula))) return;
       const ref = `${planilha.abas.length > 1 ? `${aba.nome} · ` : ''}linha ${l.numero}`;
       if (mapa.he.length) {
-        const he = mapa.he.reduce((s, c) => s + horasDeValor(cel[c], fracao.get(c)), 0);
+        const soma = { he50: 0, he100: 0, hx: 0 };
+        const somaHmm = { he50: 0, he100: 0, hx: 0 };
+        mapa.he.forEach((c) => {
+          const t = tipos.get(c) === 'total' ? 'hx' : tipos.get(c);
+          soma[t] += horasDeValor(cel[c], fracao.get(c));
+          somaHmm[t] += horasDeValorHmm(cel[c], fracao.get(c));
+        });
+        const he = soma.he50 + soma.he100 + soma.hx;
         if (!he) return;
         const data = mapa.data >= 0 ? dataDeCelula(cel[mapa.data]) : dataAba;
-        registros.push({ ref, trecho: [matricula, nome].filter(Boolean).join(' · '), nome, matricula, data, he });
+        registros.push({ ref, trecho: [matricula, nome].filter(Boolean).join(' · '), nome, matricula, data, he, h50: soma.he50, h100: soma.he100, hx: soma.hx, hmm: { he: somaHmm.he50 + somaHmm.he100 + somaHmm.hx, h50: somaHmm.he50, h100: somaHmm.he100, hx: somaHmm.hx } });
       } else {
         mapa.dias.forEach(({ c, d }) => {
           const he = horasDeValor(cel[c], fracao.get(c));
-          if (he) registros.push({ ref: `${ref} · ${formatarData(d)}`, trecho: [matricula, nome].filter(Boolean).join(' · '), nome, matricula, data: d, he });
+          const heHmm = horasDeValorHmm(cel[c], fracao.get(c));
+          if (he) registros.push({ ref: `${ref} · ${formatarData(d)}`, trecho: [matricula, nome].filter(Boolean).join(' · '), nome, matricula, data: d, he, h50: 0, h100: 0, hx: he, hmm: { he: heHmm, h50: 0, h100: 0, hx: heHmm } });
         });
       }
     });
@@ -8236,7 +8304,9 @@ async function lerArquivoHorasExtras(arquivo) {
   if (!registros.length) {
     throw new Error('Não encontrei colunas de horas extras. A planilha precisa de uma linha de cabeçalho com "Nome" ou "Matrícula" e uma coluna "Horas extras" (ou "HE"), ou uma coluna por dia com as datas no cabeçalho.');
   }
-  return { arquivo: nomeArq, tipo: /\.csv$/i.test(nomeArq) ? 'CSV' : 'Excel', registros };
+  const { formato, invalidos } = detectarFormatoHoras(valoresHoras);
+  const comCasas = valoresHoras.some((v) => (minutosDoValor(v) || 0) > 0);
+  return { arquivo: nomeArq, tipo: /\.csv$/i.test(nomeArq) ? 'CSV' : 'Excel', registros, formatoHoras: formato, minutosInvalidos: invalidos, comCasas };
 }
 
 /* --- 04B.4 Ligacao com os colaboradores da base --- */
@@ -8339,30 +8409,57 @@ function registrosDoPdf(linhasPdf, indice) {
 }
 
 /** Liga os registros, agrupa colaborador + dia e define o que acontece com cada um. */
-function analisarHorasExtras(leitura, { dataPadrao, criarPresenca, modo }) {
+function analisarHorasExtras(leitura, { competencia, criarPresenca, modo, formato }) {
+  const { inicio, fim } = limitesCompetencia(competencia);
   const indice = indiceBuscaColaboradores();
+  // formato 'hmm': os valores do arquivo sao horas.minutos (5,49 = 5h49 = 5,82 h)
   const base = leitura.tipo === 'PDF'
     ? registrosDoPdf(leitura.linhasPdf, indice)
-    : leitura.registros.map((r) => ({ ...r, colab: buscarColaboradorHe(indice, r.nome, r.matricula) }));
+    : leitura.registros.map((r) => ({ ...r, ...(formato === 'hmm' && r.hmm ? r.hmm : {}), colab: buscarColaboradorHe(indice, r.nome, r.matricula) }));
   const grupos = new Map();
   const linhas = [];
+  // HE sem tipo (coluna "Horas extras" / PDF) vira 50% ou 100% pela data (domingo = 100%)
+  const classificar = (r, data) => {
+    const sem = dividirHoraExtra(r.hx ?? (r.h50 == null && r.h100 == null ? r.he : 0), data);
+    const he50 = (r.h50 || 0) + sem.he50;
+    const he100 = (r.h100 || 0) + sem.he100;
+    return { he50, he100, he: arredondarHoras(he50 + he100) };
+  };
   base.forEach((r) => {
-    const data = r.data || dataPadrao || '';
-    if (!r.colab) { linhas.push({ ...r, data, situacao: 'Não encontrado', colaborador: '', forma: '', heAtual: null }); return; }
+    const data = r.data || '';
+    const horas = classificar(r, data);
+    if (!r.colab) { linhas.push({ ...r, ...horas, data, situacao: 'Não encontrado', colaborador: '', forma: '', heAtual: null }); return; }
+    // so entram as horas do mes de apontamento escolhido (dia 20 a 19); sem data = total do periodo
+    if (data && (data < inicio || data > fim)) {
+      linhas.push({ ...r, ...horas, data, situacao: 'Fora do período', colaborador: r.colab.c.nome, colabId: r.colab.c.id, forma: r.colab.forma, heAtual: null });
+      return;
+    }
     const chave = `${r.colab.c.id}|${data}`;
     const g = grupos.get(chave);
-    if (g) { g.he += r.he; g.refs.push(r.ref); return; }
-    grupos.set(chave, { ...r, data, refs: [r.ref] });
+    if (g) { g.he50 += horas.he50; g.he100 += horas.he100; g.he = arredondarHoras(g.he50 + g.he100); g.refs.push(r.ref); return; }
+    grupos.set(chave, { ...r, ...horas, data, refs: [r.ref] });
   });
   grupos.forEach((g) => {
     const c = g.colab.c;
     const item = { ...g, ref: g.refs.join('; '), colaborador: c.nome, colabId: c.id, forma: g.colab.forma, heAtual: null };
-    if (!g.data) { linhas.push({ ...item, situacao: 'Sem data' }); return; }
+    if (!g.data) {
+      // sem data por dia: total do periodo, guardado no mes de apontamento (nao mexe na presenca de nenhum dia)
+      const atual = horasExtrasMes[competencia]?.[c.id] || { he50: 0, he100: 0, he: 0 };
+      item.heAtual = atual.he || null;
+      item.he50Final = modo === 'somar' ? (atual.he50 || 0) + g.he50 : g.he50;
+      item.he100Final = modo === 'somar' ? (atual.he100 || 0) + g.he100 : g.he100;
+      item.heFinal = arredondarHoras(item.he50Final + item.he100Final);
+      linhas.push({ ...item, situacao: 'Apropriar no período' });
+      return;
+    }
     const dia = apontamentos[g.data];
     if (!dia) { linhas.push({ ...item, situacao: 'Dia sem lançamento' }); return; }
     const reg = dia.find((x) => x.c === c.id);
-    item.heAtual = reg ? reg.he || 0 : null;
-    item.heFinal = modo === 'somar' ? (item.heAtual || 0) + g.he : g.he;
+    const atual = reg ? horasExtrasDe(reg, g.data) : { he50: 0, he100: 0, he: 0 };
+    item.heAtual = reg ? atual.he : null;
+    item.he50Final = modo === 'somar' ? atual.he50 + g.he50 : g.he50;
+    item.he100Final = modo === 'somar' ? atual.he100 + g.he100 : g.he100;
+    item.heFinal = arredondarHoras(item.he50Final + item.he100Final);
     if (reg && reg.st === 'presente') linhas.push({ ...item, situacao: 'Apropriar' });
     else if (criarPresenca) linhas.push({ ...item, situacao: reg ? `Apropriar (era ${TEXTO_SITUACAO[reg.st] || reg.st})` : 'Apropriar (novo lançamento)' });
     else linhas.push({ ...item, situacao: reg ? `${TEXTO_SITUACAO[reg.st] || reg.st} no dia` : 'Sem lançamento do colaborador' });
@@ -8370,9 +8467,22 @@ function analisarHorasExtras(leitura, { dataPadrao, criarPresenca, modo }) {
   return linhas;
 }
 
-function gravarHorasExtras(leitura, linhas) {
-  const resumo = { registros: 0, horas: 0, dias: new Set(), colaboradores: new Set(), novos: 0 };
+function gravarHorasExtras(leitura, linhas, competencia) {
+  const resumo = { registros: 0, horas: 0, dias: new Set(), colaboradores: new Set(), novos: 0, noPeriodo: 0 };
   linhas.filter((l) => l.situacao.startsWith('Apropriar')).forEach((l) => {
+    if (l.situacao === 'Apropriar no período') {
+      const mes = horasExtrasMes[competencia] || (horasExtrasMes[competencia] = {});
+      const he50 = arredondarHoras(l.he50Final);
+      const he100 = arredondarHoras(l.he100Final);
+      if (he50 + he100) mes[l.colabId] = { he50, he100, he: arredondarHoras(he50 + he100), arquivo: leitura.arquivo, em: new Date().toISOString() };
+      else delete mes[l.colabId];
+      if (!Object.keys(mes).length) delete horasExtrasMes[competencia];
+      resumo.registros += 1;
+      resumo.noPeriodo += 1;
+      resumo.horas += l.he;
+      resumo.colaboradores.add(l.colabId);
+      return;
+    }
     const dia = apontamentos[l.data];
     const colab = colaboradores.find((c) => c.id === l.colabId);
     if (!dia || !colab) return;
@@ -8382,15 +8492,14 @@ function gravarHorasExtras(leitura, linhas) {
       dia.push(reg);
       resumo.novos += 1;
     } else if (reg.st !== 'presente') { reg.st = 'presente'; reg.hn = 0; }
-    const he = Math.round(l.heFinal * 100) / 100;
-    if (he) reg.he = he; else delete reg.he;
+    gravarHorasExtrasNoRegistro(reg, l.he50Final, l.he100Final);
     resumo.registros += 1;
     resumo.horas += l.he;
     resumo.dias.add(l.data);
     resumo.colaboradores.add(colab.id);
   });
   importacoes.unshift({
-    em: new Date().toISOString(), arquivo: leitura.arquivo, tipo: `Horas extras (${leitura.tipo})`,
+    em: new Date().toISOString(), arquivo: leitura.arquivo, tipo: `Horas extras (${leitura.tipo}) — ${nomeCompetencia(competencia)}`,
     dias: resumo.dias.size, colaboradores: resumo.colaboradores.size, apontamentos: resumo.registros,
   });
   sessao.marcarAlteracao();
@@ -8403,9 +8512,31 @@ const VARIANTE_SITUACAO_HE = (s) => (s.startsWith('Apropriar') ? 'success' : s =
 
 function abrirImportacaoHorasExtras(aoConcluir) {
   if (!sessao.podeEditar()) { toast.aviso('Sem permissão', 'Só o controlador ou o administrador importam horas extras.'); return; }
-  const opcoes = { dataPadrao: '', criarPresenca: false, modo: 'substituir' };
+  const todasDatas = datasApontadas();
+  const ultimaLancada = todasDatas[todasDatas.length - 1] || hojeIso();
+  // mes de apontamento (dia 20 a 19): comeca no mes do ultimo dia lancado
+  const opcoes = { competencia: competenciaDe(ultimaLancada), criarPresenca: false, modo: 'substituir', formato: 'decimal' };
   let leitura = null;
   let linhas = [];
+  let mesEscolhido = false;   // escolhido pelo usuario: o arquivo nao troca o mes
+
+  /** Meses oferecidos: do primeiro lancamento ao mes seguinte ao ultimo, mais os meses que aparecem no arquivo. */
+  const listaCompetencias = () => {
+    const set = new Set(Object.keys(horasExtrasMes));
+    let comp = deslocarCompetencia(competenciaDe(todasDatas[0] || ultimaLancada), -1);
+    const ultima = deslocarCompetencia(competenciaDe(ultimaLancada), 1);
+    for (let i = 0; comp <= ultima && i < 120; i += 1) { set.add(comp); comp = deslocarCompetencia(comp, 1); }
+    (leitura?.registros || []).forEach((r) => { if (r.data) set.add(competenciaDe(r.data)); });
+    set.add(opcoes.competencia);
+    return [...set].sort().reverse();
+  };
+
+  const seletorCompetencia = () => h('div', { class: 'ctc-input-group' },
+    h('span', { class: 'ctc-input-group__addon' }, 'Mês de apontamento'),
+    h('select', {
+      class: 'ctc-select ctc-select--sm', 'aria-label': 'Mês de apontamento das horas extras',
+      onChange: (e) => { opcoes.competencia = e.target.value; mesEscolhido = true; if (leitura) mostrar(); else telaInicial(); },
+    }, listaCompetencias().map((comp) => h('option', { value: comp, selected: comp === opcoes.competencia }, textoCompetencia(comp)))));
 
   const modal = criarModal({ titulo: 'Importar horas extras', tamanho: 'xl', destruirAoFechar: true, conteudo: h('div') });
 
@@ -8414,6 +8545,11 @@ function abrirImportacaoHorasExtras(aoConcluir) {
     modal.definirConteudo(criarAlerta({ tipo: 'info', titulo: 'Lendo arquivo...', mensagem: arquivo.name }));
     try {
       leitura = await lerArquivoHorasExtras(arquivo);
+      // arquivo com datas: sugere o mes de apontamento em que cai a maior parte das linhas
+      const conta = new Map();
+      (leitura.registros || []).forEach((r) => { if (r.data) { const k = competenciaDe(r.data); conta.set(k, (conta.get(k) || 0) + 1); } });
+      if (conta.size && !mesEscolhido) opcoes.competencia = [...conta.entries()].sort((a, b) => b[1] - a[1])[0][0];
+      opcoes.formato = leitura.formatoHoras || 'decimal';
       mostrar();
     } catch (erro) {
       console.error(erro);
@@ -8443,22 +8579,20 @@ function abrirImportacaoHorasExtras(aoConcluir) {
     const aplicar = linhas.filter((l) => l.situacao.startsWith('Apropriar'));
     const horas = aplicar.reduce((s, l) => s + l.he, 0);
     const naoAchados = linhas.filter((l) => l.situacao === 'Não encontrado').length;
-    const semData = linhas.filter((l) => l.situacao === 'Sem data').length;
-    const fora = linhas.length - aplicar.length - naoAchados - semData;
-    const temSemData = semData || (opcoes.dataPadrao && linhas.some((l) => l.data === opcoes.dataPadrao));
-    const ultimaData = datasApontadas().pop() || '';
-
-    const campoData = h('div', { class: 'ctc-input-group' },
-      h('span', { class: 'ctc-input-group__addon' }, 'Data para linhas sem data'),
-      h('input', {
-        type: 'date', class: 'ctc-input ctc-input--sm', value: opcoes.dataPadrao, max: ultimaData || undefined, 'aria-label': 'Data para linhas sem data',
-        onChange: (e) => { opcoes.dataPadrao = e.target.value; mostrar(); },
-      }));
+    const foraPeriodo = linhas.filter((l) => l.situacao === 'Fora do período').length;
+    const noPeriodo = aplicar.filter((l) => l.situacao === 'Apropriar no período').length;
+    const fora = linhas.length - aplicar.length - naoAchados - foraPeriodo;
+    const { inicio: iniComp, fim: fimComp } = limitesCompetencia(opcoes.competencia);
     const marcarPresenca = h('label', { class: 'ctc-check' },
       h('input', { type: 'checkbox', checked: opcoes.criarPresenca, onChange: (e) => { opcoes.criarPresenca = e.target.checked; mostrar(); } }),
       h('span', {}, 'Lançar como presente quem tem hora extra num dia em que não estava presente'));
+    const formatoHoras = leitura.comCasas ? criarSegmentado({
+      rotulo: 'Horas no arquivo', valor: opcoes.formato,
+      opcoes: [{ valor: 'hmm', texto: 'Horas.minutos (5,49 = 5h49)' }, { valor: 'decimal', texto: 'Decimal (5,5 = 5h30)' }],
+      onMudar: (v) => { opcoes.formato = v; mostrar(); },
+    }).elemento : null;
     const modo = criarSegmentado({
-      rotulo: 'Se já houver hora extra no dia', valor: opcoes.modo,
+      rotulo: 'Se já houver hora extra lançada', valor: opcoes.modo,
       opcoes: [{ valor: 'substituir', texto: 'Substituir' }, { valor: 'somar', texto: 'Somar' }],
       onMudar: (v) => { opcoes.modo = v; mostrar(); },
     }).elemento;
@@ -8472,8 +8606,10 @@ function abrirImportacaoHorasExtras(aoConcluir) {
         { campo: 'trecho', titulo: leitura.tipo === 'PDF' ? 'Texto lido no PDF' : 'No arquivo', render: (v, l) => h('span', { class: 'csd-he-trecho', title: `${l.ref}: ${v}` }, v) },
         { campo: 'colaborador', titulo: 'Colaborador na base' },
         { campo: 'forma', titulo: 'Encontrado por' },
-        { campo: 'data', titulo: 'Data', tipo: 'data' },
-        { campo: 'he', titulo: 'HE do arquivo', tipo: 'numero', casas: 2, total: 'soma' },
+        { campo: 'data', titulo: 'Data', render: (v) => (v ? formatarData(v) : 'Total do período') },
+        { campo: 'he50', titulo: 'HE 50%', tipo: 'numero', casas: 2, total: 'soma' },
+        { campo: 'he100', titulo: 'HE 100%', tipo: 'numero', casas: 2, total: 'soma' },
+        { campo: 'he', titulo: 'HE total do arquivo', tipo: 'numero', casas: 2, total: 'soma' },
         { campo: 'heAtual', titulo: 'HE atual', tipo: 'numero', casas: 2 },
       ],
     });
@@ -8482,13 +8618,18 @@ function abrirImportacaoHorasExtras(aoConcluir) {
     botaoGravar.addEventListener('click', () => comCarregamento(botaoGravar, async () => {
       const ok = await confirmar({
         titulo: 'Apropriar horas extras?',
-        mensagem: `${aplicar.length} lançamento(s), ${formatarNumero(horas, 1)} h no total, em ${new Set(aplicar.map((l) => l.data)).size} dia(s). ${opcoes.modo === 'somar' ? 'As horas serão SOMADAS às que já existem.' : 'As horas do arquivo SUBSTITUEM as que já existem nesses dias.'}`,
+        mensagem: `Mês de apontamento ${textoCompetencia(opcoes.competencia)}: ${aplicar.length} lançamento(s), ${formatarNumero(horas, 1)} h no total${noPeriodo ? ` (${noPeriodo} como total do período)` : ''}. ${opcoes.modo === 'somar' ? 'As horas serão SOMADAS às que já existem.' : 'As horas do arquivo SUBSTITUEM as que já existem.'}`,
         textoConfirmar: 'Apropriar',
       });
       if (!ok) return;
-      const r = gravarHorasExtras(leitura, linhas);
-      toast.sucesso('Horas extras apropriadas', `${r.registros} lançamento(s) · ${formatarNumero(r.horas, 1)} h · ${r.colaboradores.size} colaborador(es)${r.novos ? ` · ${r.novos} lançamento(s) novo(s)` : ''}.`);
+      const r = gravarHorasExtras(leitura, linhas, opcoes.competencia);
+      toast.sucesso(`Horas extras de ${nomeCompetencia(opcoes.competencia)} apropriadas`, `${r.registros} lançamento(s) · ${formatarNumero(r.horas, 1)} h · ${r.colaboradores.size} colaborador(es)${r.novos ? ` · ${r.novos} lançamento(s) novo(s)` : ''}.`);
       toast.info('Lembrete', 'Salve a base em Controlador > Ferramentas para não perder as horas extras.');
+      // total do periodo so aparece no Painel em modo Mes: abre o mes de apontamento importado
+      if (r.noPeriodo) {
+        const { fim: fimMes } = limitesCompetencia(opcoes.competencia);
+        estadoGerencial.data = [...todasDatas].reverse().find((d) => d >= `${opcoes.competencia}-01` && d <= `${opcoes.competencia}-31`) || fimMes;
+      }
       modal.fechar();
       if (typeof aoConcluir === 'function') aoConcluir();
     }));
@@ -8500,10 +8641,11 @@ function abrirImportacaoHorasExtras(aoConcluir) {
       h('div', { class: 'ctc-grid ctc-grid--4' },
         criarKpi({ rotulo: 'Para apropriar', valor: aplicar.length, formato: 'numero', sub: `${formatarNumero(horas, 1)} h`, variante: aplicar.length ? 'success' : null }).elemento,
         criarKpi({ rotulo: 'Não encontrados', valor: naoAchados, formato: 'numero', sub: 'nome / matrícula fora da base', variante: naoAchados ? 'danger' : null }).elemento,
-        criarKpi({ rotulo: 'Sem data', valor: semData, formato: 'numero', sub: semData ? 'informe a data abaixo' : '—', variante: semData ? 'warning' : null }).elemento,
+        criarKpi({ rotulo: 'Fora do período', valor: foraPeriodo, formato: 'numero', sub: `antes de ${formatarData(iniComp)} ou depois de ${formatarData(fimComp)}`, variante: foraPeriodo ? 'warning' : null }).elemento,
         criarKpi({ rotulo: 'Fora do lançamento', valor: fora, formato: 'numero', sub: 'sem presença no dia', variante: fora ? 'warning' : null }).elemento),
-      h('div', { class: 'ctc-cluster' }, temSemData ? campoData : null, modo, marcarPresenca),
-      semData ? criarAlerta({ tipo: 'warning', mensagem: 'Algumas linhas não têm data no arquivo. Informe a data em que essas horas extras devem ser lançadas.' }) : null,
+      h('div', { class: 'ctc-cluster' }, seletorCompetencia(), formatoHoras, modo, marcarPresenca),
+      leitura.comCasas && opcoes.formato === 'hmm' ? criarAlerta({ tipo: leitura.minutosInvalidos ? 'warning' : 'info', mensagem: `As horas do arquivo estão em horas.minutos (ex.: 59,36 = 59h36 = 59,6 h) e foram convertidas para horas.${leitura.minutosInvalidos ? ` Atenção: ${leitura.minutosInvalidos} valor(es) têm minutos acima de 59 — confira no arquivo (ex.: 8,65 é lido como 8h + 65 min = 9h05).` : ''}` }) : null,
+      criarAlerta({ tipo: 'info', mensagem: `As horas vão para ${nomeCompetencia(opcoes.competencia)}: período de ${formatarData(iniComp)} a ${formatarData(fimComp)}. Linhas com data fora desse período não entram${noPeriodo ? `; linhas sem data (${noPeriodo}) entram como total do período, sem mudar a presença de nenhum dia` : ''}.` }),
       tabela.elemento,
       h('div', { class: 'ctc-cluster' },
         botaoGravar,
@@ -8511,9 +8653,15 @@ function abrirImportacaoHorasExtras(aoConcluir) {
         criarBotao({ texto: 'Cancelar', variante: 'outline', onClick: () => modal.fechar() }))));
   }
 
-  modal.definirConteudo(h('div', { class: 'ctc-stack' },
-    criarAlerta({ tipo: 'info', mensagem: 'Cada linha do arquivo é ligada ao colaborador pela matrícula ou pelo nome e a hora extra vai para o lançamento daquele dia. Você confere tudo antes de apropriar.' }),
-    zonaArquivo()));
+  function telaInicial() {
+    const { inicio, fim } = limitesCompetencia(opcoes.competencia);
+    modal.definirConteudo(h('div', { class: 'ctc-stack' },
+      h('div', { class: 'ctc-cluster' }, seletorCompetencia()),
+      criarAlerta({ tipo: 'info', mensagem: `Escolha o mês de apontamento: as horas extras carregadas valem para o período de ${formatarData(inicio)} a ${formatarData(fim)} (${nomeCompetencia(opcoes.competencia)}). Cada linha é ligada ao colaborador pela matrícula ou pelo nome; com data, vai para o lançamento do dia; sem data, entra como total do período. Você confere tudo antes de apropriar.` }),
+      zonaArquivo()));
+  }
+
+  telaInicial();
   modal.abrir();
 }
 
@@ -8591,35 +8739,35 @@ function exportarEfetivoDia(data, { origem = '', classe = '' } = {}) {
       matricula: c.matricula || '', nome: c.nome, funcao: nomeFuncao(r.f), classe: indiceFuncao.get(r.f)?.classe || '',
       categoria: CATEGORIAS_MAO_DE_OBRA.find((k) => k.id === categoriaMaoDeObra(c, r.f))?.titulo || '',
       origem: c.origem || '', empresa: c.empresa || '', area: a.area, subarea: a.subarea, setor: r.s || c.setor || '',
-      st: r.st, situacao: TEXTO_SITUACAO[r.st] || r.st, hn: r.hn || 0, he: r.he || 0, ob: r.ob || '', ap: r.ap || '',
+      st: r.st, situacao: TEXTO_SITUACAO[r.st] || r.st, hn: r.hn || 0, ...horasExtrasDe(r, data), ob: r.ob || '', ap: r.ap || '',
     };
   }).sort((x, y) => x.area.localeCompare(y.area) || x.subarea.localeCompare(y.subarea) || x.nome.localeCompare(y.nome));
 
   const situacoes = ['presente', 'falta', 'atestado', 'folga', 'ferias', 'afastado'];
   const linhaResumo = (titulo, lista) => [
     titulo, ...situacoes.map((s) => lista.filter((l) => l.st === s).length), lista.length,
-    Math.round(lista.reduce((t, l) => t + l.hn, 0) * 10) / 10, Math.round(lista.reduce((t, l) => t + l.he, 0) * 10) / 10,
+    ...['hn', 'he50', 'he100', 'he'].map((k) => Math.round(lista.reduce((t, l) => t + l[k], 0) * 10) / 10),
   ];
   const filtros = [origem && (origem === 'Próprio' ? 'Próprios' : 'Terceiros'), classe].filter(Boolean).join(' · ');
   const blob = gerarXlsx([
     {
       nome: 'Resumo',
-      larguras: [24, 11, 9, 11, 9, 9, 11, 14, 12, 12],
+      larguras: [24, 11, 9, 11, 9, 9, 11, 14, 12, 12, 12, 12],
       linhas: [
         [`Efetivo do dia ${formatarData(data)}${config.obra ? ` — ${config.obra}` : ''}`],
         [filtros ? `Filtro: ${filtros}` : 'Todos os colaboradores lançados no dia'],
         [],
-        ['Categoria', 'Presentes', 'Faltas', 'Atestados', 'Folgas', 'Férias', 'Afastados', 'Efetivo total', 'Horas normais', 'Horas extras'],
+        ['Categoria', 'Presentes', 'Faltas', 'Atestados', 'Folgas', 'Férias', 'Afastados', 'Efetivo total', 'Horas normais', 'Hora extra 50%', 'Hora extra 100%', 'Hora extra total'],
         ...CATEGORIAS_MAO_DE_OBRA.map((k) => linhaResumo(k.titulo, linhas.filter((l) => l.categoria === k.titulo))),
         linhaResumo('Total', linhas),
       ],
     },
     {
       nome: 'Efetivo',
-      larguras: [12, 38, 30, 8, 22, 13, 20, 16, 22, 18, 11, 9, 9, 26, 20],
+      larguras: [12, 38, 30, 8, 22, 13, 20, 16, 22, 18, 11, 9, 9, 9, 9, 26, 20],
       linhas: [
-        ['Matrícula', 'Nome', 'Função', 'MOD/MOI', 'Categoria', 'Origem', 'Empresa', 'Área', 'Subárea', 'Setor', 'Situação', 'HN', 'HE', 'Observação', 'Apontador'],
-        ...linhas.map((l) => [l.matricula, l.nome, l.funcao, l.classe, l.categoria, l.origem, l.empresa, l.area, l.subarea, l.setor, l.situacao, l.hn, l.he, l.ob, l.ap]),
+        ['Matrícula', 'Nome', 'Função', 'MOD/MOI', 'Categoria', 'Origem', 'Empresa', 'Área', 'Subárea', 'Setor', 'Situação', 'HN', 'HE 50%', 'HE 100%', 'HE total', 'Observação', 'Apontador'],
+        ...linhas.map((l) => [l.matricula, l.nome, l.funcao, l.classe, l.categoria, l.origem, l.empresa, l.area, l.subarea, l.setor, l.situacao, l.hn, l.he50, l.he100, l.he, l.ob, l.ap]),
       ],
     },
   ]);
@@ -8791,7 +8939,7 @@ function paginaPainel(app) {
     const grade = h('div', { class: 'csd-funcs' }, lista.map(cardCirculo));
     return painelRecolhivel({
       chave: setor, recolhidos: estadoPainel.recolhidos,
-      titulo: setor, icone: 'usuario', tema: (i % 5) + 1,
+      titulo: setor, icone: 'usuario', tema: i % 2 ? 5 : 1,
       tag: `${presentes} de ${meta} · ${meta ? `${formatarNumero(pct, 0)}%` : 'folga'} · ${lista.length} função(ões)`,
       conteudo: grade,
     });
@@ -9232,9 +9380,9 @@ const estadoLancamento = { data: null, filtros: { setor: '' }, rascunho: new Map
 
 /** Situacao padrao de quem ainda nao foi lancado: respeita ferias/afastamento do cadastro. */
 function valorPadraoLancamento(colab) {
-  if (colab.status === 'Férias') return { st: 'ferias', hn: 0, he: 0 };
-  if (colab.status === 'Afastado') return { st: 'afastado', hn: 0, he: 0 };
-  return { st: 'presente', hn: config.jornadaHoras, he: 0 };
+  if (colab.status === 'Férias') return { st: 'ferias', hn: 0, he50: 0, he100: 0, he: 0 };
+  if (colab.status === 'Afastado') return { st: 'afastado', hn: 0, he50: 0, he100: 0, he: 0 };
+  return { st: 'presente', hn: config.jornadaHoras, he50: 0, he100: 0, he: 0 };
 }
 
 function nomeApontador() {
@@ -9270,13 +9418,15 @@ function paginaLancamento(app) {
   // Apontador: so os colaboradores dos setores liberados para ele
   const linhas = [...ids].map((id) => indiceColaborador.get(id)).filter(Boolean).map(montarLinha).filter((l) => setorLiberado(l.setor));
 
-  const valorDe = (l) => rascunho.get(l.id) || (l.reg ? { st: l.reg.st, hn: l.reg.hn || 0, he: l.reg.he || 0 } : valorPadraoLancamento(l.colab));
+  const valorDe = (l) => rascunho.get(l.id) || (l.reg ? { st: l.reg.st, hn: l.reg.hn || 0, ...horasExtrasDe(l.reg, data) } : valorPadraoLancamento(l.colab));
   const atualizarDerivados = (l) => {
     const v = valorDe(l);
     l.situacao = v.st;
     l.situacaoTexto = TEXTO_SITUACAO[v.st];
     l.hn = v.hn;
-    l.he = v.he;
+    l.he50 = v.he50 || 0;
+    l.he100 = v.he100 || 0;
+    l.he = arredondarHoras(l.he50 + l.he100);
     if (rascunho.has(l.id)) l.estado = l.reg ? 'Alterado' : 'Marcado';
     else l.estado = l.reg ? 'Lançado' : 'Pendente';
     l.lancadoPor = l.reg ? (l.reg.ap || 'Importação') : '';
@@ -9303,8 +9453,9 @@ function paginaLancamento(app) {
     const novo = { ...atual, ...valor };
     if (valor.st && valor.st !== atual.st) {
       novo.hn = valor.st === 'presente' ? config.jornadaHoras : 0;
-      if (valor.st !== 'presente') novo.he = 0;
+      if (valor.st !== 'presente') { novo.he50 = 0; novo.he100 = 0; }
     }
+    novo.he = arredondarHoras((novo.he50 || 0) + (novo.he100 || 0));
     rascunho.set(l.id, novo);
     atualizarDerivados(l);
   }
@@ -9325,7 +9476,7 @@ function paginaLancamento(app) {
 
   const campoHoras = (l, campo) => h('input', {
     type: 'text', inputmode: 'decimal', class: 'ctc-input ctc-input--sm ctc-input--num',
-    value: formatarNumero(l[campo] || 0, 1).replace(',0', ''), 'aria-label': `${campo === 'hn' ? 'Horas normais' : 'Horas extras'} de ${l.nome}`,
+    value: formatarNumero(l[campo] || 0, 1).replace(',0', ''), 'aria-label': `${{ hn: 'Horas normais', he50: 'Hora extra 50%', he100: 'Hora extra 100%' }[campo] || 'Horas'} de ${l.nome}`,
     onChange: (e) => {
       const n = paraNumero(e.target.value);
       if (n == null || n < 0 || n > 24) { toast.aviso('Horas inválidas', 'Informe um número entre 0 e 24.'); e.target.value = formatarNumero(l[campo] || 0, 1).replace(',0', ''); return; }
@@ -9367,7 +9518,9 @@ function paginaLancamento(app) {
       { campo: 'setor', titulo: 'Setor' },
       { campo: 'situacao', titulo: 'Situação do dia', ordenavel: false, render: (_, l) => seletorSituacao(l) },
       { campo: 'hn', titulo: 'H. normais', ordenavel: false, largura: '90px', render: (_, l) => campoHoras(l, 'hn') },
-      { campo: 'he', titulo: 'H. extras', ordenavel: false, largura: '90px', render: (_, l) => campoHoras(l, 'he') },
+      { campo: 'he50', titulo: 'HE 50%', ordenavel: false, largura: '80px', render: (_, l) => campoHoras(l, 'he50') },
+      { campo: 'he100', titulo: 'HE 100%', ordenavel: false, largura: '80px', render: (_, l) => campoHoras(l, 'he100') },
+      { campo: 'he', titulo: 'HE total', ordenavel: false, largura: '76px', render: (_, l) => h('span', { class: `csd-he-total${l.he ? ' is-he' : ''}` }, formatarNumero(l.he || 0, 1).replace(',0', '')) },
       {
         campo: 'acoes', titulo: '', ordenavel: false, classe: 'ctc-col--actions',
         render: (_, l) => (l.reg ? criarBotao({ icone: 'lixeira', variante: 'ghost', tamanho: 'sm', titulo: `Remover lançamento de ${l.nome}`, apenasEdicao: true, onClick: () => removerLancamento(l) }) : ''),
@@ -9388,7 +9541,7 @@ function paginaLancamento(app) {
   const campoData = h('input', { type: 'date', class: 'ctc-input ctc-input--sm', value: data, 'aria-label': 'Data do lançamento', onChange: (e) => trocarData(e.target.value) });
 
   /* --- acoes em lote --- */
-  const marcarTodosPresentes = () => aplicarEmVisiveis((l) => definirRascunho(l, { st: 'presente', hn: config.jornadaHoras, he: 0 }), 'Todos marcados como presentes');
+  const marcarTodosPresentes = () => aplicarEmVisiveis((l) => definirRascunho(l, { st: 'presente', hn: config.jornadaHoras, he50: 0, he100: 0 }), 'Todos marcados como presentes');
 
   /** Copia situacao e horas de um dia ja lancado para a lista filtrada (fica como rascunho ate gravar). */
   const copiarDe = (origem) => {
@@ -9398,7 +9551,8 @@ function paginaLancamento(app) {
     aplicarEmVisiveis((l) => {
       const r = doDia.get(l.id);
       if (!r) return;
-      definirRascunho(l, { st: r.st, hn: r.hn || 0, he: r.he || 0 });
+      const { he50, he100 } = horasExtrasDe(r, origem);
+      definirRascunho(l, { st: r.st, hn: r.hn || 0, he50, he100 });
       copiados += 1;
     });
     toast.info(`Copiado de ${formatarData(origem)}`, `${copiados} colaborador(es) copiados; quem não estava em ${formatarData(origem)} ficou com o padrão. Confira e grave.`);
@@ -9449,7 +9603,7 @@ function paginaLancamento(app) {
     lista.forEach((l) => {
       const v = valorDe(l);
       const registro = { c: l.id, f: l.reg?.f || l.colab.funcaoId, s: l.reg?.s || l.colab.setor || '', st: v.st, hn: v.hn || 0 };
-      if (v.he) registro.he = v.he;
+      gravarHorasExtrasNoRegistro(registro, v.he50, v.he100);
       registro.ap = apontador;
       if (l.reg?.ob && v.st === l.reg.st) registro.ob = l.reg.ob;
       porColab.set(l.id, registro);    // chave = colaborador: nunca duplica na mesma data
@@ -9550,7 +9704,7 @@ function abrirCadastroRapido(app) {
       colaboradores.push(colab);
       reindexar();
       if (estadoLancamento.dataRascunho !== data) { estadoLancamento.rascunho = new Map(); estadoLancamento.dataRascunho = data; }
-      estadoLancamento.rascunho.set(colab.id, { st: v.situacao, hn: v.situacao === 'presente' ? config.jornadaHoras : 0, he: 0 });
+      estadoLancamento.rascunho.set(colab.id, { st: v.situacao, hn: v.situacao === 'presente' ? config.jornadaHoras : 0, he50: 0, he100: 0, he: 0 });
       sessao.marcarAlteracao();
       toast.sucesso('Colaborador cadastrado', `${nome} entrou na lista de ${formatarData(data)} (falta gravar o lançamento). Complete o cadastro depois em Colaboradores.`);
       modal.fechar();
@@ -9586,9 +9740,10 @@ function periodoTudo() {
 }
 
 function periodoUltimosMeses(n) {
+  // meses de apontamento (20 a 19): "3 meses" = os 3 ultimos meses de apontamento ate a ultima data lancada
   const { ate } = periodoTudo();
-  const inicio = formatarData(adicionarMeses(`${ate.slice(0, 7)}-01`, -(n - 1)), 'iso');
-  return { de: inicio, ate };
+  const primeiro = formatarData(adicionarMeses(`${competenciaDe(ate)}-01`, -(n - 1)), 'iso').slice(0, 7);
+  return { de: limitesCompetencia(primeiro).inicio, ate };
 }
 
 /** Barra de filtros dos indicadores. aoMudar() redesenha so a area de resultados. */
@@ -9907,7 +10062,8 @@ function paginaDocumentacao(app) {
       chips: { campo: 'grupo', opcoes: [{ valor: '', texto: 'Todos' }, { valor: 'Alerta', texto: 'Só com pendência' }, { valor: 'Em dia', texto: 'Em dia' }], valor: '' },
       extras: [
         { texto: 'Novo treinamento', icone: 'mais', variante: 'primary', apenasEdicao: true, onClick: () => abrirModalTreinamento(null, redesenhar) },
-        { texto: 'Avisos de ASO', icone: 'alerta', variante: 'outline', titulo: 'E-mails e telefones que recebem o aviso de ASO a vencer', onClick: () => abrirContatosAso() },
+        { texto: 'Enviar aviso de ASO', icone: 'alerta', variante: 'outline', titulo: 'Abrir o aviso de ASO a vencer (e-mail e WhatsApp com a mensagem padrão)', onClick: () => mostrarAvisoAso(app) },
+        { texto: 'Avisos de ASO', icone: 'usuario', variante: 'outline', titulo: 'E-mails e telefones que recebem o aviso de ASO a vencer', onClick: () => abrirContatosAso() },
         { texto: 'Carregar planilha de ASO', icone: 'upload', variante: 'outline', apenasEdicao: true, titulo: 'Carregar planilha com Nome, Matrícula e Data do ASO', onClick: () => abrirImportacaoAso(redesenhar) },
         { texto: 'Excel', icone: 'download', variante: 'outline', onClick: exportar },
       ],
@@ -10329,6 +10485,7 @@ function abrirImportacaoEquipes(aoConcluir) {
 const avisosAso = () => {
   if (!config.avisosAso || typeof config.avisosAso !== 'object') config.avisosAso = { contatos: [], ultimoEnvio: '' };
   if (!Array.isArray(config.avisosAso.contatos)) config.avisosAso.contatos = [];
+  if (!config.avisosAso.avisados || typeof config.avisosAso.avisados !== 'object') config.avisosAso.avisados = {};
   return config.avisosAso;
 };
 const emailValido = (t) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(t || '').trim());
@@ -10348,15 +10505,73 @@ function asosParaAviso() {
     .map(({ c, situacao, dias }) => ({ id: c.id, nome: c.nome, matricula: c.matricula || '', empresa: c.empresa || '', funcao: nomeFuncao(c.funcaoId), validade: c.asoValidade, dias, situacao }));
 }
 
+/* v1.29 — mensagem padrao por colaborador e registro de quem ja foi avisado.
+   config.avisosAso.avisados = { colabId: { validade, em } }: o aviso vale para aquela validade;
+   quando entra um ASO novo (outra validade), o colaborador volta a ser avisado ao entrar na faixa de 30 dias. */
+const avisadoAso = (l) => {
+  const reg = avisosAso().avisados[l.id];
+  return reg && reg.validade === l.validade ? reg : null;
+};
+function marcarAvisados(lista) {
+  const agora = hojeIso();
+  lista.forEach((l) => { avisosAso().avisados[l.id] = { validade: l.validade, em: agora }; });
+  avisosAso().ultimoEnvio = agora;
+  sessao.marcarAlteracao();
+}
+
+/** "faltam 12 dias", "falta 1 dia", "vence hoje", "venceu ha 3 dias". */
+function prazoAso(l) {
+  if (l.dias > 1) return `faltam ${l.dias} dias`;
+  if (l.dias === 1) return 'falta 1 dia';
+  if (l.dias === 0) return 'vence hoje';
+  return `venceu há ${-l.dias} dia${l.dias === -1 ? '' : 's'}`;
+}
+const quemAso = (l) => `${l.nome}${l.matricula ? `, matrícula ${l.matricula}` : ''}${l.funcao ? `, função ${l.funcao}` : ''}${l.empresa ? `, da empresa ${l.empresa}` : ''}`;
+/** Frase padrao: "o colaborador X, matricula Y, ... esta com o ASO para vencer em dd/mm/aaaa (faltam N dias)". */
+const fraseAso = (l) => (l.dias >= 0
+  ? `o colaborador ${quemAso(l)}, está com o ASO para vencer em ${formatarData(l.validade)} (${prazoAso(l)})`
+  : `o colaborador ${quemAso(l)}, está com o ASO vencido desde ${formatarData(l.validade)} (${prazoAso(l)})`);
+
+const LIMITE_AVISO = 25; // o link de e-mail/WhatsApp tem limite de tamanho
+
+function assuntoAvisoAso(lista) {
+  const obra = config.obra ? ` · ${config.obra}` : '';
+  if (lista.length === 1) {
+    const l = lista[0];
+    return `${l.dias >= 0 ? 'ASO a vencer' : 'ASO vencido'} — ${l.nome}${l.matricula ? ` (mat. ${l.matricula})` : ''} — ${l.dias >= 0 ? 'vence' : 'venceu'} em ${formatarData(l.validade)}${obra}`;
+  }
+  return `ASO a vencer — ${lista.length} colaboradores${obra}`;
+}
+
+/** Texto padrao do e-mail (um colaborador ou varios). */
 function textoAvisoAso(lista) {
-  const avencer = lista.filter((l) => l.situacao === 'A vencer');
-  const vencidos = lista.filter((l) => l.situacao === 'Vencido');
-  const linha = (l) => `- ${l.nome}${l.matricula ? ` (mat. ${l.matricula})` : ''} · ${l.empresa} · ASO ${l.dias >= 0 ? `vence em ${formatarData(l.validade)} (${l.dias} dia${l.dias === 1 ? '' : 's'})` : `venceu em ${formatarData(l.validade)} (há ${-l.dias} dia${l.dias === -1 ? '' : 's'})`}`;
-  const LIMITE = 40;
-  const partes = [`Controle de Efetivo${config.obra ? ` — ${config.obra}` : ''}`, `Aviso de ASO em ${formatarData(hojeIso())}`, ''];
-  if (avencer.length) partes.push(`ASO a vencer nos próximos ${DIAS_ALERTA} dias (${avencer.length}):`, ...avencer.slice(0, LIMITE).map(linha), avencer.length > LIMITE ? `... e mais ${avencer.length - LIMITE}` : '', '');
-  if (vencidos.length) partes.push(`ASO vencido (${vencidos.length}):`, ...vencidos.slice(0, LIMITE).map(linha), vencidos.length > LIMITE ? `... e mais ${vencidos.length - LIMITE}` : '');
+  const partes = ['Prezados,', ''];
+  if (lista.length === 1) {
+    partes.push(`Informamos que ${fraseAso(lista[0])}.`, '',
+      'Pedimos que o exame periódico seja agendado antes do vencimento, para que o colaborador não fique impedido de trabalhar na obra.');
+  } else {
+    const itens = lista.slice(0, LIMITE_AVISO).map((l) => `- ${fraseAso(l).replace(/^o colaborador /, '')}`);
+    partes.push(`Informamos que os colaboradores abaixo estão com o ASO (Atestado de Saúde Ocupacional) ${lista.some((l) => l.dias < 0) ? 'a vencer ou vencido' : 'para vencer'}:`, '',
+      ...itens.map((x, i) => `${x}${i === itens.length - 1 && lista.length <= LIMITE_AVISO ? '.' : ';'}`),
+      lista.length > LIMITE_AVISO ? `- ... e mais ${lista.length - LIMITE_AVISO} (lista completa em Documentação e Segurança, no Controle de Efetivo).` : '', '',
+      'Pedimos que os exames periódicos sejam agendados antes do vencimento, para que os colaboradores não fiquem impedidos de trabalhar na obra.');
+  }
+  partes.push('', 'Atenciosamente,', `Controle de Efetivo${config.obra ? ` — ${config.obra}` : ''}`);
   return partes.filter((p, i, a) => p !== '' || a[i - 1] !== '').join('\n');
+}
+
+/** Texto padrao do WhatsApp (negrito com *). */
+function textoWhatsAso(lista) {
+  const titulo = `⚠️ *Aviso de ASO a vencer*${config.obra ? ` — ${config.obra}` : ''}`;
+  const venc = (l) => (l.dias >= 0 ? `para vencer em *${formatarData(l.validade)}*` : `vencido desde *${formatarData(l.validade)}*`);
+  if (lista.length === 1) {
+    const l = lista[0];
+    return [titulo, `O colaborador *${l.nome}*${l.matricula ? ` (mat. ${l.matricula})` : ''} está com o ASO ${venc(l)} (${prazoAso(l)}).`, 'Por favor, providencie o agendamento do exame.'].join('\n');
+  }
+  return [titulo, 'Colaboradores com o ASO a vencer:',
+    ...lista.slice(0, LIMITE_AVISO).map((l) => `• *${l.nome}*${l.matricula ? ` (mat. ${l.matricula})` : ''} — ${venc(l)} (${prazoAso(l)})`),
+    lista.length > LIMITE_AVISO ? `• ... e mais ${lista.length - LIMITE_AVISO}` : '',
+    'Por favor, providenciem o agendamento dos exames.'].filter(Boolean).join('\n');
 }
 
 function abrirLinkExterno(url, novaAba = false) {
@@ -10368,20 +10583,19 @@ function abrirLinkExterno(url, novaAba = false) {
 
 function enviarEmailAso(lista) {
   const emails = avisosAso().contatos.map((c) => String(c.email || '').trim()).filter(emailValido);
-  if (!emails.length) { toast.aviso('Nenhum e-mail cadastrado', 'Cadastre os contatos em Documentação e Segurança > Avisos de ASO.'); return; }
-  const assunto = `ASO a vencer — ${lista.filter((l) => l.situacao === 'A vencer').length} colaborador(es)${config.obra ? ` · ${config.obra}` : ''}`;
-  abrirLinkExterno(`mailto:${emails.join(',')}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(textoAvisoAso(lista))}`);
-  avisosAso().ultimoEnvio = hojeIso();
-  sessao.marcarAlteracao();
-  toast.info('E-mail preparado', 'Confira e clique em Enviar no seu programa de e-mail.');
+  if (!emails.length) { toast.aviso('Nenhum e-mail cadastrado', 'Cadastre os contatos em Documentação e Segurança > Avisos de ASO.'); return false; }
+  abrirLinkExterno(`mailto:${emails.join(',')}?subject=${encodeURIComponent(assuntoAvisoAso(lista))}&body=${encodeURIComponent(textoAvisoAso(lista))}`);
+  marcarAvisados(lista);
+  toast.info('E-mail preparado', `${lista.length} colaborador(es) marcados como avisados. Confira e clique em Enviar no seu programa de e-mail.`);
+  return true;
 }
 
 function enviarWhatsAso(contato, lista) {
   const numero = telefoneWhats(contato.telefone);
-  if (!numero) return;
-  abrirLinkExterno(`https://wa.me/${numero}?text=${encodeURIComponent(textoAvisoAso(lista))}`, true);
-  avisosAso().ultimoEnvio = hojeIso();
-  sessao.marcarAlteracao();
+  if (!numero) return false;
+  abrirLinkExterno(`https://wa.me/${numero}?text=${encodeURIComponent(textoWhatsAso(lista))}`, true);
+  marcarAvisados(lista);
+  return true;
 }
 
 /** Cadastro dos contatos que recebem o aviso de ASO. */
@@ -10433,15 +10647,22 @@ function abrirContatosAso(aoSalvar) {
   modal.abrir();
 }
 
-/** Notificacao na abertura: ASO vencendo em ate 30 dias (e os ja vencidos). */
-function mostrarAvisoAso(app) {
-  const lista = asosParaAviso();
-  if (!lista.length) return;
+/** Aviso de ASO (vencendo em ate 30 dias e vencidos).
+    Na abertura (automatico) so aparece quando ha colaborador ainda nao avisado para a validade atual;
+    pelo botao "Enviar aviso de ASO" (Documentacao e Seguranca) abre sempre. */
+function mostrarAvisoAso(app, { automatico = false } = {}) {
+  const lista = asosParaAviso().map((l) => ({ ...l, avisadoEm: avisadoAso(l)?.em || '' }));
+  const novos = lista.filter((l) => !l.avisadoEm);
+  if (automatico && !novos.length) return;
+  if (!lista.length) { toast.info('Nenhum ASO a vencer', `Nenhum colaborador ativo com ASO vencido ou vencendo nos próximos ${DIAS_ALERTA} dias.`); return; }
   const avencer = lista.filter((l) => l.situacao === 'A vencer').length;
   const vencidos = lista.length - avencer;
   const contatos = avisosAso().contatos;
   const comEmail = contatos.filter((c) => emailValido(c.email));
   const comFone = contatos.filter((c) => telefoneWhats(c.telefone));
+  let incluir = novos.length ? 'novos' : 'todos';
+  const alvo = () => (incluir === 'novos' ? novos : lista);
+
   const tabela = tabelaFiltravel({
     dados: lista, porPagina: 8, compacta: true, listrada: true, filtro: false,
     linhaVariante: (l) => (l.situacao === 'Vencido' ? 'danger' : 'warning'),
@@ -10451,26 +10672,42 @@ function mostrarAvisoAso(app) {
       { campo: 'validade', titulo: 'Validade do ASO', tipo: 'data', filtro: false },
       { campo: 'dias', titulo: 'Dias', tipo: 'numero', filtro: false, formatar: (v) => (v < 0 ? `${-v} vencido` : `${v}`) },
       { campo: 'situacao', titulo: 'Situação', filtro: false, render: (v) => criarBadge({ texto: v, variante: v === 'Vencido' ? 'danger' : 'warning' }) },
+      { campo: 'avisadoEm', titulo: 'Aviso', filtro: false, render: (v) => criarBadge({ texto: v ? `Avisado em ${formatarData(v)}` : 'Novo', variante: v ? 'neutral' : 'info' }) },
     ],
   });
+
+  const previa = h('pre', { class: 'csd-aviso-previa' });
+  const resumoEnvio = h('p', { class: 'ctc-text-sm' });
+  const atualizar = () => {
+    const l = alvo();
+    resumoEnvio.textContent = `O aviso vai para ${l.length} colaborador(es)${incluir === 'novos' && novos.length < lista.length ? ` (${lista.length - novos.length === 1 ? '1 já avisado fica' : `${lista.length - novos.length} já avisados ficam`} de fora)` : ''}.`;
+    previa.textContent = `Assunto: ${assuntoAvisoAso(l)}\n\n${textoAvisoAso(l)}`;
+  };
+  atualizar();
+
   const modal = criarModal({
     titulo: 'Aviso de ASO', tamanho: 'lg', destruirAoFechar: true,
     conteudo: h('div', { class: 'ctc-stack' },
       criarAlerta({
         tipo: avencer ? 'warning' : 'danger',
-        titulo: `${avencer} ASO a vencer nos próximos ${DIAS_ALERTA} dias${vencidos ? ` · ${vencidos} vencido(s)` : ''}`,
+        titulo: `${avencer} ASO a vencer nos próximos ${DIAS_ALERTA} dias${vencidos ? ` · ${vencidos} vencido(s)` : ''} · ${novos.length} ainda não avisado(s)`,
         mensagem: contatos.length
-          ? `Envie o aviso para ${comEmail.length} e-mail(s)${comFone.length ? ` e ${comFone.length} telefone(s)` : ''}. O e-mail abre no seu programa de e-mail já preenchido; confira e clique em Enviar.${avisosAso().ultimoEnvio ? ` Último envio: ${formatarData(avisosAso().ultimoEnvio)}.` : ''}`
+          ? `Envie o aviso para ${comEmail.length} e-mail(s)${comFone.length ? ` e ${comFone.length} telefone(s)` : ''}. O e-mail e o WhatsApp abrem já preenchidos com a mensagem padrão; confira e clique em Enviar. Ao abrir, os colaboradores ficam marcados como avisados e não voltam a aparecer até entrar um ASO novo.${avisosAso().ultimoEnvio ? ` Último envio: ${formatarData(avisosAso().ultimoEnvio)}.` : ''}`
           : 'Nenhum contato cadastrado para receber o aviso. Cadastre e-mails e telefones em Documentação e Segurança > Avisos de ASO.',
       }),
       tabela.elemento,
+      novos.length && novos.length < lista.length
+        ? criarSegmentado({ rotulo: 'Enviar para', valor: incluir, opcoes: [{ valor: 'novos', texto: `Só os não avisados (${novos.length})` }, { valor: 'todos', texto: `Todos (${lista.length})` }], onMudar: (v) => { incluir = v; atualizar(); } }).elemento
+        : null,
+      resumoEnvio,
+      h('details', {}, h('summary', { class: 'ctc-text-sm' }, 'Ver a mensagem do e-mail'), previa),
       comFone.length ? h('div', { class: 'ctc-cluster' },
         h('span', { class: 'ctc-text-sm ctc-text-muted' }, 'WhatsApp:'),
-        ...comFone.map((c) => criarBotao({ texto: c.nome || c.telefone, variante: 'outline', tamanho: 'sm', titulo: `Abrir WhatsApp para ${c.telefone}`, onClick: () => enviarWhatsAso(c, lista) }))) : null),
+        ...comFone.map((c) => criarBotao({ texto: c.nome || c.telefone, variante: 'outline', tamanho: 'sm', titulo: `Abrir WhatsApp para ${c.telefone}`, onClick: () => enviarWhatsAso(c, alvo()) }))) : null),
     acoes: [
       { texto: 'Fechar', variante: 'outline' },
       { texto: 'Ver Documentação', variante: 'outline', onClick: () => app.navegar('documentacao') },
-      ...(comEmail.length ? [{ texto: 'Enviar e-mail', icone: 'documento', variante: 'primary', fechar: false, onClick: () => { enviarEmailAso(lista); return false; } }]
+      ...(comEmail.length ? [{ texto: 'Enviar e-mail', icone: 'documento', variante: 'primary', fechar: false, onClick: () => { enviarEmailAso(alvo()); return false; } }]
         : [{ texto: 'Cadastrar contatos', variante: 'primary', onClick: () => abrirContatosAso() }]),
     ],
   });
@@ -10832,7 +11069,7 @@ function dataGerencialPadrao() {
 
 /** Soma presencas, ausencias e HH de um conjunto de dias (com filtro de origem). */
 function agregarPeriodo(datas, origem) {
-  const t = { dias: datas.length, presencas: 0, proprios: 0, mod: 0, moi: 0, falta: 0, atestado: 0, hh: 0, he: 0, porDia: [], empresas: new Map(), setores: new Map() };
+  const t = { dias: datas.length, presencas: 0, proprios: 0, mod: 0, moi: 0, falta: 0, atestado: 0, hh: 0, he: 0, he50: 0, he100: 0, porDia: [], empresas: new Map(), setores: new Map() };
   // empresa agrupada por empresa + origem: a mesma empresa pode ter proprios e terceirizados (ex.: PJ)
   const somarGrupo = (mapa, nome, origemGrupo, r) => {
     const chave = origemGrupo ? `${nome}|${origemGrupo}` : nome;
@@ -10848,8 +11085,11 @@ function agregarPeriodo(datas, origem) {
     (apontamentos[d] || []).forEach((r) => {
       const c = indiceColaborador.get(r.c);
       if (!c || (origem && c.origem !== origem)) return;
-      t.hh += (r.hn || 0) + (r.he || 0);
-      t.he += r.he || 0;
+      const x = horasExtrasDe(r, d);
+      t.hh += (r.hn || 0) + x.he;
+      t.he += x.he;
+      t.he50 += x.he50;
+      t.he100 += x.he100;
       if (r.st === 'presente') {
         presentes += 1;
         if (c.origem !== 'Terceirizado') t.proprios += 1;
@@ -10896,11 +11136,12 @@ function categoriaMaoDeObra(c, funcaoId) {
 
 /** Soma por categoria (MOD / MOI / TER) num conjunto de dias, sem filtro de origem. */
 function resumoCategorias(datasLista) {
-  const r = Object.fromEntries(CATEGORIAS_MAO_DE_OBRA.map((k) => [k.id, { dias: datasLista.length, presencas: 0, escalados: 0, falta: 0, atestado: 0, hh: 0, regs: [] }]));
+  const r = Object.fromEntries(CATEGORIAS_MAO_DE_OBRA.map((k) => [k.id, { dias: datasLista.length, presencas: 0, efetivo: 0, escalados: 0, falta: 0, atestado: 0, hh: 0, regs: [] }]));
   datasLista.forEach((d) => (apontamentos[d] || []).forEach((a) => {
     const c = indiceColaborador.get(a.c);
     if (!c) return;
     const t = r[categoriaMaoDeObra(c, a.f)];
+    t.efetivo += 1; // todo apontamento do dia (presente, falta, folga, atestado, ferias, afastado)
     if (a.st !== 'folga') t.escalados += 1;
     if (a.st === 'presente') t.presencas += 1;
     if (a.st === 'falta') t.falta += 1;
@@ -10969,28 +11210,102 @@ function abrirDetalheCategoria(cat, t, data) {
   criarModal({ titulo: `${cat.titulo} — ${formatarData(data)}`, tamanho: 'lg', destruirAoFechar: true, conteudo, acoes: [{ texto: 'Fechar', variante: 'outline' }] }).abrir();
 }
 
-/* --- Periodo de referencia: Dia, Semana (segunda a domingo) ou Mes --- */
+/* --- Horas extras: HE 50% e HE 100%; o total (he) e a soma das duas ---
+   Registro novo grava he50 / he100 / he. Registro antigo (so "he", sem divisao):
+   domingo conta como 100%, os demais dias como 50%. */
+const ehDomingo = (iso) => Boolean(iso) && paraData(iso).getDay() === 0;
+const arredondarHoras = (n) => Math.round((Number(n) || 0) * 100) / 100;
+
+function horasExtrasDe(r, data) {
+  if (!r) return { he50: 0, he100: 0, he: 0 };
+  if (r.he50 != null || r.he100 != null) {
+    const he50 = r.he50 || 0;
+    const he100 = r.he100 || 0;
+    return { he50, he100, he: arredondarHoras(he50 + he100) };
+  }
+  const he = r.he || 0;
+  return ehDomingo(data) ? { he50: 0, he100: he, he } : { he50: he, he100: 0, he };
+}
+
+/** Grava a hora extra no registro (so os campos com valor, para a base ficar menor). */
+function gravarHorasExtrasNoRegistro(reg, he50, he100) {
+  const a = arredondarHoras(he50);
+  const b = arredondarHoras(he100);
+  delete reg.he50; delete reg.he100; delete reg.he;
+  if (a) reg.he50 = a;
+  if (b) reg.he100 = b;
+  if (a + b) reg.he = arredondarHoras(a + b);
+  return reg;
+}
+
+/** Hora extra sem tipo (coluna "Horas extras" ou PDF): domingo = 100%, demais dias = 50%. */
+const dividirHoraExtra = (horas, data) => (ehDomingo(data) ? { he50: 0, he100: horas || 0 } : { he50: horas || 0, he100: 0 });
+
+/* --- Mes de apontamento (competencia): do dia 20 do mes anterior ao dia 19 do mes.
+   Ex.: novembro/2026 = 20/10/2026 a 19/11/2026. Dia 20 em diante ja e do mes seguinte. */
+const DIA_FECHAMENTO = 19;
+
+function competenciaDe(iso) {
+  const d = paraData(iso);
+  const ref = d.getDate() > DIA_FECHAMENTO ? new Date(d.getFullYear(), d.getMonth() + 1, 1) : new Date(d.getFullYear(), d.getMonth(), 1);
+  return formatarData(ref, 'iso').slice(0, 7);
+}
+
+function limitesCompetencia(competencia) {
+  const [a, m] = competencia.split('-').map(Number);
+  return {
+    inicio: formatarData(new Date(a, m - 2, DIA_FECHAMENTO + 1), 'iso'),
+    fim: formatarData(new Date(a, m - 1, DIA_FECHAMENTO), 'iso'),
+  };
+}
+
+const NOMES_MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const nomeCompetencia = (competencia) => {
+  const [a, m] = competencia.split('-').map(Number);
+  const nome = NOMES_MES[m - 1];
+  return `${nome[0].toUpperCase()}${nome.slice(1)}/${a}`;
+};
+
+/** Competencia vizinha: deslocar('2026-11', -1) = '2026-10'. */
+function deslocarCompetencia(competencia, meses) {
+  const [a, m] = competencia.split('-').map(Number);
+  return formatarData(new Date(a, m - 1 + meses, 1), 'iso').slice(0, 7);
+}
+
+/** Texto do periodo: "Novembro/2026 (20/10/2026 a 19/11/2026)". */
+function textoCompetencia(competencia) {
+  const { inicio, fim } = limitesCompetencia(competencia);
+  return `${nomeCompetencia(competencia)} (${formatarData(inicio)} a ${formatarData(fim)})`;
+}
+
+/** Meses de apontamento com horas extras importadas por periodo que cabem inteiros em [inicio, fim]. */
+function competenciasNoIntervalo(inicio, fim) {
+  if (!inicio || !fim) return [];
+  return Object.keys(horasExtrasMes).filter((comp) => {
+    const l = limitesCompetencia(comp);
+    return l.inicio >= inicio && l.fim <= fim;
+  });
+}
+
+/* --- Periodo de referencia: Dia, Semana (segunda a domingo) ou Mes (de apontamento, 20 a 19) --- */
 const MODOS_PERIODO = [{ valor: 'dia', texto: 'Dia' }, { valor: 'semana', texto: 'Semana' }, { valor: 'mes', texto: 'Mês' }];
 const NOME_MODO = { dia: 'dia', semana: 'semana', mes: 'mês' };
 
-/** Inicio e fim (de calendario) do periodo que contem a data. */
+/** Inicio e fim do periodo que contem a data (Mes = mes de apontamento, 20 a 19). */
 function limitesPeriodo(data, modo) {
   if (modo === 'semana') {
     const ini = paraData(inicioSemana(data));
     const fim = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + 6);
     return { inicio: formatarData(ini, 'iso'), fim: formatarData(fim, 'iso') };
   }
-  if (modo === 'mes') {
-    const d = paraData(data);
-    return { inicio: `${data.slice(0, 7)}-01`, fim: formatarData(new Date(d.getFullYear(), d.getMonth() + 1, 0), 'iso') };
-  }
+  if (modo === 'mes') return limitesCompetencia(competenciaDe(data));
   return { inicio: data, fim: data };
 }
 
 function rotuloPeriodo(data, modo) {
   const { inicio, fim } = limitesPeriodo(data, modo);
   if (modo === 'semana') return `Semana de ${formatarData(inicio).slice(0, 5)} a ${formatarData(fim)}`;
-  if (modo === 'mes') return `Mês de ${formatarData(inicio, 'mes-ano')}`;
+  if (modo === 'mes') return `Mês de ${nomeCompetencia(competenciaDe(data))} (${formatarData(inicio).slice(0, 5)} a ${formatarData(fim).slice(0, 5)})`;
   return formatarData(data, 'longa');
 }
 
@@ -11186,55 +11501,155 @@ function barrasDoDia(resumo, cats) {
 }
 
 /* --- Efetivo por setor da obra: lista em cascata area > subarea > colaboradores --- */
-function agregarPorColaborador(datasLista, origem) {
+function agregarPorColaborador(datasLista, origem, periodo = null) {
   const mapa = new Map();
-  datasLista.forEach((d) => (apontamentos[d] || []).forEach((r) => {
-    const c = indiceColaborador.get(r.c);
-    if (!c || (origem && c.origem !== origem)) return;
+  const pegar = (c) => {
     let p = mapa.get(c.id);
     if (!p) {
       const { area, subarea } = areaObra(c);
-      p = { c, nome: c.nome, empresa: c.empresa || '', area, subarea, equipe: c.equipe || '', lider: Boolean(c.equipe && c.equipeLider), funcao: '', presencas: 0, faltas: 0, atestados: 0, hn: 0, he: 0, hh: 0, ultimo: '' };
+      p = { c, nome: c.nome, matricula: c.matricula || '', empresa: c.empresa || '', area, subarea, equipe: c.equipe || '', lider: Boolean(c.equipe && c.equipeLider), funcao: '', presencas: 0, faltas: 0, atestados: 0, hn: 0, he: 0, he50: 0, he100: 0, hh: 0, heMes: 0, ultimo: '' };
       mapa.set(c.id, p);
     }
+    return p;
+  };
+  // horas extras importadas por periodo (mes de apontamento de 20 a 19) entram quando o mes inteiro esta no intervalo
+  competenciasNoIntervalo(periodo?.inicio, periodo?.fim).forEach((comp) => {
+    Object.entries(horasExtrasMes[comp] || {}).forEach(([id, x]) => {
+      const c = indiceColaborador.get(id);
+      if (!c || (origem && c.origem !== origem)) return;
+      const p = pegar(c);
+      if (!p.funcao) p.funcao = nomeFuncao(c.funcaoId);
+      p.he50 += x.he50 || 0;
+      p.he100 += x.he100 || 0;
+      p.heMes = arredondarHoras(p.heMes + (x.he50 || 0) + (x.he100 || 0));
+      p.he = arredondarHoras(p.he50 + p.he100);
+      p.hh = p.hn + p.he;
+    });
+  });
+  datasLista.forEach((d) => (apontamentos[d] || []).forEach((r) => {
+    const c = indiceColaborador.get(r.c);
+    if (!c || (origem && c.origem !== origem)) return;
+    const p = pegar(c);
     if (d >= p.ultimo) { p.ultimo = d; p.funcao = nomeFuncao(r.f || c.funcaoId); }
     if (r.st === 'presente') p.presencas += 1;
     if (r.st === 'falta') p.faltas += 1;
     if (r.st === 'atestado') p.atestados += 1;
+    const x = horasExtrasDe(r, d);
     p.hn += r.hn || 0;
-    p.he += r.he || 0;
+    p.he50 += x.he50;
+    p.he100 += x.he100;
+    p.he = arredondarHoras(p.he50 + p.he100);
     p.hh = p.hn + p.he;
   }));
   return [...mapa.values()];
 }
 
 /** Top 10 colaboradores com mais horas extras no periodo (lista ranqueada). */
-function rankingHorasExtras(datasLista, origem) {
-  const top = agregarPorColaborador(datasLista, origem)
+function rankingHorasExtras(datasLista, origem, periodo = null) {
+  const top = agregarPorColaborador(datasLista, origem, periodo)
     .filter((p) => p.he > 0)
     .sort((a, b) => b.he - a.he || a.nome.localeCompare(b.nome))
     .slice(0, 10);
   const maximo = top[0]?.he || 1;
   return h('div', { class: 'csd-ranking' },
-    h('div', { class: 'csd-ranking__titulo' }, criarIcone('grafico', 16), h('span', {}, 'Top 10 — horas extras')),
+    h('div', { class: 'csd-ranking__titulo' }, criarIcone('grafico', 16), h('span', {}, periodo?.fim ? `Top 10 — horas extras de ${nomeCompetencia(competenciaDe(periodo.fim))}` : 'Top 10 — horas extras')),
     top.length
       ? h('ol', { class: 'csd-ranking__lista' }, top.map((p, i) => h('li', { class: `csd-ranking__item${i < 3 ? ' is-podio' : ''}` },
         h('span', { class: 'csd-ranking__pos' }, String(i + 1)),
         h('span', { class: 'csd-ranking__quem' },
           h('span', { class: 'csd-ranking__nome', title: p.nome }, p.nome),
-          h('span', { class: 'csd-ranking__info' }, [p.funcao, p.empresa].filter(Boolean).join(' · '))),
+          h('span', { class: 'csd-ranking__info' }, [p.funcao, `50%: ${formatarNumero(p.he50, 1)} h · 100%: ${formatarNumero(p.he100, 1)} h`].filter(Boolean).join(' · '))),
         h('progress', { class: 'csd-ranking__barra', max: maximo, value: p.he, 'aria-hidden': 'true' }),
-        h('strong', { class: 'csd-ranking__valor' }, `${formatarNumero(p.he, 1)} h`))))
-      : h('p', { class: 'ctc-text-sm ctc-text-muted csd-ranking__vazio' }, 'Nenhuma hora extra lançada no período.'));
+        h('strong', { class: 'csd-ranking__valor', title: 'Total de horas extras (50% + 100%)' }, `${formatarNumero(p.he, 1)} h`))))
+      : h('p', { class: 'ctc-text-sm ctc-text-muted csd-ranking__vazio' }, 'Nenhuma hora extra lançada no período.'),
+    // total do mes importado (sem data por dia) so entra na visao Mes
+    (() => {
+      const comp = periodo?.fim ? competenciaDe(periodo.fim) : '';
+      if (!comp || !horasExtrasMes[comp] || competenciasNoIntervalo(periodo.inicio, periodo.fim).includes(comp)) return null;
+      return h('p', { class: 'ctc-text-sm ctc-text-muted csd-ranking__vazio' }, `Há horas extras de ${nomeCompetencia(comp)} importadas como total do período: veja no período "Mês".`);
+    })());
 }
 
-function painelSetoresObra({ datasLista, origem, rotulo, abertos, aoMudar }) {
-  const pessoas = agregarPorColaborador(datasLista, origem);
-  const somar = (lista) => lista.reduce((s, p) => ({ n: s.n + 1, presencas: s.presencas + p.presencas, hh: s.hh + p.hh, he: s.he + p.he }), { n: 0, presencas: 0, hh: 0, he: 0 });
+/** Horas extras do periodo (HE 50% / HE 100% / total) por colaborador. No modo Mes e o fechamento do mes de apontamento (20 a 19). */
+function painelHorasExtrasPeriodo({ datasLista, origem, rotulo, modo, data }) {
+  const { inicio, fim } = limitesPeriodo(data, modo);
+  const pessoas = agregarPorColaborador(datasLista, origem, { inicio, fim }).filter((p) => p.he > 0);
+  const total = pessoas.reduce((s, p) => ({ he50: s.he50 + p.he50, he100: s.he100 + p.he100, he: s.he + p.he }), { he50: 0, he100: 0, he: 0 });
+  const ehMes = modo === 'mes';
+  const fechado = fim < hojeIso();
+  const numero = (rotulo2, valor, classe = '') => h('div', { class: `csd-num ${classe}` }, h('strong', {}, `${formatarNumero(valor, 1)} h`), h('span', {}, rotulo2));
+  const cabeca = h('div', { class: 'csd-fechamento__cabeca' },
+    ehMes ? criarBadge({ texto: fechado ? 'Mês fechado' : 'Mês em aberto', variante: fechado ? 'success' : 'warning' }) : null,
+    h('span', { class: 'ctc-text-sm ctc-text-muted' }, ehMes
+      ? `Período de apontamento: ${formatarData(inicio)} a ${formatarData(fim)}. As horas desse intervalo contam para ${nomeCompetencia(competenciaDe(data))}.`
+      : `${formatarData(inicio)} a ${formatarData(fim)}`),
+    (() => {
+      const doArquivo = arredondarHoras(pessoas.reduce((s, p) => s + (p.heMes || 0), 0));
+      return doArquivo ? h('span', { class: 'ctc-text-sm ctc-text-muted' }, `${formatarNumero(doArquivo, 1)} h vieram do arquivo de horas extras como total do período (sem data por dia).`) : null;
+    })());
+  const nums = h('div', { class: 'csd-nums csd-nums--he' },
+    numero('Hora extra 50%', total.he50),
+    numero('Hora extra 100%', total.he100, 'csd-num--he100'),
+    numero('Total de horas extras', total.he, 'csd-num--total'),
+    h('div', { class: 'csd-num' }, h('strong', {}, formatarNumero(pessoas.length)), h('span', {}, 'Colaboradores com HE')));
+  const colunas = [
+    { campo: 'nome', titulo: 'Nome', fixa: true },
+    { campo: 'matricula', titulo: 'Matrícula' },
+    { campo: 'funcao', titulo: 'Função' },
+    { campo: 'empresa', titulo: 'Empresa' },
+    { campo: 'area', titulo: 'Setor' },
+    { campo: 'he50', titulo: 'HE 50%', tipo: 'numero', casas: 1, total: 'soma' },
+    { campo: 'he100', titulo: 'HE 100%', tipo: 'numero', casas: 1, total: 'soma' },
+    { campo: 'he', titulo: 'HE total', tipo: 'numero', casas: 1, total: 'soma' },
+  ];
+  const tabela = tabelaFiltravel({
+    dados: pessoas, colunas, compacta: true, listrada: true, porPagina: 15, ordenacao: { campo: 'he', direcao: 'desc' },
+    vazio: { titulo: 'Nenhuma hora extra no período', mensagem: 'Lance HE 50% / HE 100% no lançamento diário ou importe o arquivo de horas extras.' },
+  });
+  const arquivo = ehMes ? `fechamento-he-${competenciaDe(data)}` : `horas-extras-${inicio}-a-${fim}`;
+  // planilha de horas extras: Matricula, Nome, HE 50%, HE 100%, HE total + linha de TOTAL
+  const exportarPlanilhaHe = () => {
+    const linhas = tabela.obterFiltrados();
+    const horas = (v) => arredondarHoras(Number(v) || 0);
+    const soma = (campo) => horas(linhas.reduce((s, p) => s + (Number(p[campo]) || 0), 0));
+    const colunasXls = [
+      { titulo: 'Matrícula', largura: 14, valor: (p) => p.matricula || '' },
+      { titulo: 'Nome do colaborador', largura: 40, valor: (p) => p.nome || '' },
+      { titulo: 'Hora extra 50%', largura: 16, valor: (p) => horas(p.he50) },
+      { titulo: 'Hora extra 100%', largura: 16, valor: (p) => horas(p.he100) },
+      { titulo: 'Total de horas extras', largura: 22, valor: (p) => horas(p.he) },
+    ];
+    const totalLinha = { matricula: 'TOTAL', nome: '', he50: soma('he50'), he100: soma('he100'), he: soma('he') };
+    exportarExcel(arquivo, 'Horas extras', colunasXls, linhas.length ? [...linhas, totalLinha] : linhas);
+  };
+  return criarPainel({
+    titulo: ehMes ? `Fechamento de horas extras — ${rotulo}` : `Horas extras — ${rotulo}`, icone: 'calendario', tema: 5,
+    acoes: [{ texto: 'Excel', icone: 'download', variante: 'ghost', onClick: exportarPlanilhaHe }],
+    conteudo: h('div', { class: 'ctc-stack' }, cabeca, nums, tabela.elemento),
+  }).elemento;
+}
+
+function painelSetoresObra({ datasLista, origem, rotulo, abertos, aoMudar, periodo = null, mesHe = null }) {
+  const pessoas = agregarPorColaborador(datasLista, origem, periodo);
+  // horas extras: sempre do mes vigente (lancadas por dia + total do periodo importado), em Dia, Semana ou Mes
+  if (mesHe) {
+    const doMes = new Map(agregarPorColaborador(mesHe.datas, origem, mesHe.periodo).filter((p) => p.he > 0).map((p) => [p.c.id, p]));
+    pessoas.forEach((p) => {
+      const x = doMes.get(p.c.id);
+      p.he50 = x ? x.he50 : 0;
+      p.he100 = x ? x.he100 : 0;
+      p.he = x ? x.he : 0;
+      doMes.delete(p.c.id);
+    });
+    // quem tem hora extra no mes mas nao foi lancado no periodo entra so com as horas extras (nao conta como pessoa)
+    doMes.forEach((x) => pessoas.push({ ...x, presencas: 0, faltas: 0, atestados: 0, hn: 0, hh: 0, soHe: true }));
+  }
+  const somar = (lista) => lista.reduce((s, p) => ({ n: s.n + (p.soHe ? 0 : 1), presencas: s.presencas + p.presencas, hh: s.hh + p.hh, he: s.he + p.he, he50: s.he50 + p.he50, he100: s.he100 + p.he100 }), { n: 0, presencas: 0, hh: 0, he: 0, he50: 0, he100: 0 });
   const resumo = (t) => h('span', { class: 'csd-arvore__resumo' },
     h('span', {}, `${formatarNumero(t.n)} pessoa(s)`),
     h('span', {}, `HH ${formatarNumero(t.hh, 0)}`),
-    h('span', { class: t.he ? 'csd-arvore__he' : '' }, `HE ${formatarNumero(t.he, 1)}`));
+    h('span', { class: t.he ? 'csd-arvore__he' : '', title: `HE 50%: ${formatarNumero(t.he50, 1)} h · HE 100%: ${formatarNumero(t.he100, 1)} h` },
+      `HE 50% ${formatarNumero(t.he50, 1)} · 100% ${formatarNumero(t.he100, 1)} · Total ${formatarNumero(t.he, 1)}`));
 
   const colunas = [
     { campo: 'nome', titulo: 'Nome', fixa: true },
@@ -11244,7 +11659,9 @@ function painelSetoresObra({ datasLista, origem, rotulo, abertos, aoMudar }) {
     { campo: 'faltas', titulo: 'Faltas', tipo: 'numero', total: 'soma' },
     { campo: 'atestados', titulo: 'Atestados', tipo: 'numero', total: 'soma' },
     { campo: 'hh', titulo: 'HH', tipo: 'numero', casas: 1, total: 'soma' },
-    { campo: 'he', titulo: 'HE', tipo: 'numero', casas: 1, total: 'soma' },
+    { campo: 'he50', titulo: 'HE 50%', tipo: 'numero', casas: 1, total: 'soma' },
+    { campo: 'he100', titulo: 'HE 100%', tipo: 'numero', casas: 1, total: 'soma' },
+    { campo: 'he', titulo: 'HE total', tipo: 'numero', casas: 1, total: 'soma' },
   ];
 
   // arrastar colaborador entre equipes (cartoes moveis); so quem edita
@@ -11318,7 +11735,8 @@ function painelSetoresObra({ datasLista, origem, rotulo, abertos, aoMudar }) {
   const linhasDe = (ls) => h('div', { class: `csd-linhas${podeArrastar ? ' is-movel' : ''}`, role: 'table' },
     h('div', { class: 'csd-linha csd-linha--cabeca', role: 'row' },
       celula('csd-linha__alca', ''), celula('csd-linha__nome', 'Nome'), celula('', 'Função'), celula('', 'Empresa'),
-      celula('is-num', 'Presenças'), celula('is-num', 'Faltas'), celula('is-num', 'HH'), celula('is-num', 'HE')),
+      celula('is-num', 'Presenças'), celula('is-num', 'Faltas'), celula('is-num', 'HH'),
+      celula('is-num', 'HE 50%'), celula('is-num', 'HE 100%'), celula('is-num', 'HE total')),
     ordenar(ls, [{ campo: 'lider', direcao: 'desc' }, { campo: 'nome' }]).map((p) => {
       const linha = h('div', {
         class: `csd-linha${p.lider ? ' is-lider' : ''}`, role: 'row', draggable: podeArrastar ? 'true' : 'false',
@@ -11331,6 +11749,8 @@ function painelSetoresObra({ datasLista, origem, rotulo, abertos, aoMudar }) {
       celula('is-num', formatarNumero(p.presencas)),
       celula('is-num', formatarNumero(p.faltas + p.atestados)),
       celula('is-num', formatarNumero(p.hh, 1)),
+      celula('is-num', formatarNumero(p.he50, 1)),
+      celula('is-num', formatarNumero(p.he100, 1)),
       celula(`is-num${p.he ? ' is-he' : ''}`, formatarNumero(p.he, 1)));
       if (podeArrastar) {
         linha.addEventListener('dragstart', (e) => {
@@ -11383,11 +11803,13 @@ function painelSetoresObra({ datasLista, origem, rotulo, abertos, aoMudar }) {
     { titulo: 'Faltas', largura: 8, valor: (p) => p.faltas },
     { titulo: 'Atestados', largura: 8, valor: (p) => p.atestados },
     { titulo: 'HH', largura: 10, valor: (p) => Math.round(p.hh * 10) / 10 },
-    { titulo: 'Horas extras', largura: 10, valor: (p) => Math.round(p.he * 10) / 10 },
+    { titulo: 'Hora extra 50%', largura: 10, valor: (p) => Math.round(p.he50 * 10) / 10 },
+    { titulo: 'Hora extra 100%', largura: 10, valor: (p) => Math.round(p.he100 * 10) / 10 },
+    { titulo: 'Hora extra total', largura: 10, valor: (p) => Math.round(p.he * 10) / 10 },
   ], ordenar(pessoas, [{ campo: 'area' }, { campo: 'equipe' }, { campo: 'subarea' }, { campo: 'nome' }]));
 
   return criarPainel({
-    titulo: `Efetivo por setor da obra — ${rotulo}`, icone: 'usuario', tema: 3,
+    titulo: `Efetivo por setor da obra — ${rotulo}${mesHe ? ` · HE de ${mesHe.nome}` : ''}`, icone: 'usuario', tema: 5,
     acoes: [
       ...(sessao.podeEditar() && aoMudar ? [{ texto: 'Carregar equipes', icone: 'upload', onClick: () => abrirImportacaoEquipes(aoMudar) }] : []),
       { texto: 'Expandir', icone: 'chevron-baixo', onClick: () => alternarTudo(true) },
@@ -11420,6 +11842,10 @@ function paginaGerencial(app) {
     ? [...datas].reverse().find((d) => d <= limitesPeriodo(dataProxima, modo).fim)
     : dataProxima;
   const rotulo = rotuloPeriodo(data, modo);
+  // horas extras (ranking, fechamento e setores) sempre do mes vigente da data escolhida, em Dia, Semana ou Mes.
+  // As horas sao do mes: valem do dia 1 ao ultimo dia do mes (ex.: 25/11 mostra Novembro = apontamento de 20/10 a 19/11)
+  const mesVigente = limitesCompetencia(data.slice(0, 7));
+  const datasMesVigente = datas.filter((d) => d >= mesVigente.inicio && d <= mesVigente.fim);
 
   const ehDia = modo === 'dia';
 
@@ -11437,6 +11863,18 @@ function paginaGerencial(app) {
     fatias,
     centro: formatarNumero(totalPizza, ehDia ? 0 : 1),
     centroSub: ehDia ? 'presentes' : 'média/dia',
+    aoClicar: ehDia ? (f) => abrirDetalheCategoria(CATEGORIAS_MAO_DE_OBRA.find((k) => k.id === f.id), resumo[f.id], data) : null,
+  });
+  // segunda pizza: quantitativo total da mao de obra (efetivo = todos os apontados, em qualquer situacao)
+  const fatiasEfetivo = cats.map((k) => {
+    const valor = resumo[k.id].efetivo / divisor;
+    return { id: k.id, nome: k.titulo, classe: CLASSE_SERIE[k.id], valor, texto: ehDia ? `${formatarNumero(valor)} no efetivo` : `${formatarNumero(valor, 1)} por dia` };
+  });
+  const totalEfetivo = fatiasEfetivo.reduce((s, f) => s + f.valor, 0);
+  const pizzaEfetivo = graficoPizza({
+    fatias: fatiasEfetivo,
+    centro: formatarNumero(totalEfetivo, ehDia ? 0 : 1),
+    centroSub: ehDia ? 'efetivo total' : 'efetivo/dia',
     aoClicar: ehDia ? (f) => abrirDetalheCategoria(CATEGORIAS_MAO_DE_OBRA.find((k) => k.id === f.id), resumo[f.id], data) : null,
   });
 
@@ -11470,14 +11908,21 @@ function paginaGerencial(app) {
     criarPainel({
       titulo: `Distribuição da mão de obra — ${rotulo}`, icone: 'grafico', tema: 1,
       conteudo: h('div', { class: 'csd-dist' },
-        h('div', { class: 'csd-dist__pizza' }, totalPizza ? pizza : h('p', { class: 'ctc-text-sm ctc-text-muted' }, 'Sem presentes no período.')),
-        rankingHorasExtras(datasPeriodo, origem)),
+        h('div', { class: 'csd-dist__pizzas' },
+          h('div', { class: 'csd-dist__pizza' },
+            h('div', { class: 'csd-dist__titulo' }, ehDia ? 'Presentes' : 'Presentes (média por dia)'),
+            totalPizza ? pizza : h('p', { class: 'ctc-text-sm ctc-text-muted' }, 'Sem presentes no período.')),
+          h('div', { class: 'csd-dist__pizza' },
+            h('div', { class: 'csd-dist__titulo' }, ehDia ? 'Quantitativo total da mão de obra' : 'Quantitativo total (média por dia)'),
+            totalEfetivo ? pizzaEfetivo : h('p', { class: 'ctc-text-sm ctc-text-muted' }, 'Sem efetivo no período.'))),
+        rankingHorasExtras(datasMesVigente, origem, mesVigente)),
     }).elemento,
     criarPainel({
-      titulo: `Presentes e faltantes ${tituloLinhas}`, icone: 'grafico', tema: 2,
+      titulo: `Presentes e faltantes ${tituloLinhas}`, icone: 'grafico', tema: 5,
       conteudo: baldes.length ? linhas : h('p', { class: 'ctc-text-sm ctc-text-muted' }, 'Sem lançamentos.'),
     }).elemento,
-    painelSetoresObra({ datasLista: datasPeriodo, origem, rotulo, abertos: estadoGerencial.abertos, aoMudar: () => app.navegar('gerencial') }),
+    painelHorasExtrasPeriodo({ datasLista: datasMesVigente, origem, rotulo: rotuloPeriodo(mesVigente.fim, 'mes'), modo: 'mes', data: mesVigente.fim }),
+    painelSetoresObra({ datasLista: datasPeriodo, origem, rotulo, periodo: { inicio, fim }, mesHe: { datas: datasMesVigente, periodo: mesVigente, nome: nomeCompetencia(data.slice(0, 7)) }, abertos: estadoGerencial.abertos, aoMudar: () => app.navegar('gerencial') }),
   ];
 }
 
@@ -12728,7 +13173,7 @@ function paginaImportacao(app) {
     criarPainel({ titulo: '2. Escolher arquivo', icone: 'download', conteudo: h('div', { class: 'ctc-stack' }, zona, opcoes.elemento) }).elemento,
     previa.elemento,
     criarPainel({
-      titulo: 'Horas extras (Excel, CSV ou PDF)', icone: 'upload', tema: 3,
+      titulo: 'Horas extras (Excel, CSV ou PDF)', icone: 'upload', tema: 5,
       acoes: [{ texto: 'Importar horas extras', icone: 'upload', variante: 'primary', apenasEdicao: true, onClick: () => abrirImportacaoHorasExtras(() => app.navegar('gerencial')) }],
       conteudo: h('p', { class: 'ctc-text-sm' }, 'Suba o relatório de horas extras: cada linha é ligada ao colaborador pela matrícula ou pelo nome e as horas vão para o lançamento do dia. Excel: cabeçalho com Nome ou Matrícula, Data e Horas extras (ou uma coluna por dia). PDF: precisa ser gerado por sistema (não escaneado).'),
     }).elemento,
@@ -12895,11 +13340,11 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
   let detalheAcesso = 'Lembre-se de salvar a base em Controlador > Ferramentas.';
   if (perfil === 'visualizador') detalheAcesso = 'Acesso somente para consulta.';
   else if (apontador) detalheAcesso = acessoSessao.setores.length ? `Setores liberados: ${acessoSessao.setores.join(', ')}. Salve a base em Controlador > Ferramentas.` : 'Nenhum setor liberado: peça ao RH (Perfis de acesso).';
-  if (!apontador) setTimeout(() => { if (appAtual === app) mostrarAvisoAso(app); }, 1800);
+  if (!apontador) setTimeout(() => { if (appAtual === app) mostrarAvisoAso(app, { automatico: true }); }, 1800);
   toast.info(`Bem-vindo, ${usuario ? usuario.nome : NOME_PERFIL[perfil]} · ${PAPEIS[acessoSessao.papel]}`, detalheAcesso);
 
   /* Exposto apenas para inspecao no console do navegador durante testes */
-  window.ctcEfetivo = { app, sessao, acesso: () => ({ ...acessoSessao }), estado: () => ({ config, funcoes, colaboradores, treinamentos, previsto, apontamentos, importacoes, acessos }) };
+  window.ctcEfetivo = { app, sessao, acesso: () => ({ ...acessoSessao }), estado: () => ({ config, funcoes, colaboradores, treinamentos, previsto, apontamentos, importacoes, horasExtrasMes, acessos }) };
 }
 
 /* Inicio: toda abertura passa pela tela de entrada */
