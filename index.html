@@ -8396,18 +8396,17 @@ const NOME_PERFIL = { controlador: 'Controlador (RH / Apontador)', visualizador:
 const sessao = criarSessao();
 let baseDemonstrativa = false;   // true quando nenhum JSON foi importado
 let appAtual = null;             // aplicativo montado (para navegar apos importar)
-const VERSAO_APP = '1.31.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
+const VERSAO_APP = '1.32.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
 
 /**
  * Acesso pelo Portal KZ (fluxo de abertura do Grupo CSD, CTC App Standard v1.11.3).
- * DESLIGADO por decisao do usuario (15/12/2026): o controle continua OFFLINE, com a base em
- * arquivo JSON e as senhas locais (Administrador / Controlador / Visualizador).
- * Para ligar depois: mudar exigir para true e confirmar o codigo "controle" cadastrado na obra, no Portal KZ.
+ * LIGADO por decisao do usuario (18/12/2026): o login do Portal controla quem entra pela tela.
+ * Os DADOS ficam no Firebase proprio do controle (FIREBASE_EFETIVO), nao no Firebase do Portal.
  *   controle: codigo do controle na obra, no Portal (obras/{obra} -> controles.{codigo}) — A CONFIRMAR
  *   link:     trecho do endereco publicado (github.io/Controle-de-Efetivo)
  */
 const PORTAL_KZ = {
-  exigir: false,
+  exigir: true,
   nome: 'Controle de Efetivo',
   controle: 'controle-efetivo',
   link: 'controle-de-efetivo',
@@ -8440,17 +8439,39 @@ const ETAPAS_CARREGAMENTO_APP = {
 };
 
 /**
- * Versoes de "Salvar na nuvem": Firebase quando configurado pelo administrador,
- * senao o proprio navegador (provisorio). Com o Portal KZ ligado, vira a nuvem da obra (secao 10).
+ * Firebase PROPRIO do Controle de Efetivo (decisao do usuario, 18/12/2026), separado do Firebase do Portal KZ.
+ * Projeto controle-de-efetivo-f1b7a, Firestore em Sao Paulo (southamerica-east1).
+ * As versoes ficam em obras/{obra}/controle-efetivo (lista) e obras/{obra}/controle-efetivo_conteudo (base).
+ * ATENCAO: as regras do Firestore liberam essas colecoes sem login; o Portal KZ controla so a entrada pela tela.
  */
-let armazenamento = criarArmazenamentoNuvem({
-  chave: 'csd-controle-efetivo',
-  colecao: 'csd_controle_efetivo_versoes',
-  alternativo: criarArmazenamentoNavegador({
-    banco: 'csd-controle-efetivo',
-    descricao: 'neste navegador (Firebase ainda não configurado)',
-  }),
-});
+const FIREBASE_EFETIVO = {
+  apiKey: 'AIzaSyA3x6POd1D4ApHFUZYJibZT0A3mfbhuB5k',
+  authDomain: 'controle-de-efetivo-f1b7a.firebaseapp.com',
+  projectId: 'controle-de-efetivo-f1b7a',
+  storageBucket: 'controle-de-efetivo-f1b7a.firebasestorage.app',
+  messagingSenderId: '66952702724',
+  appId: '1:66952702724:web:de2049c8a4c138a1527e51',
+};
+
+/** Versoes de "Salvar na nuvem" da obra, sempre no Firebase do Controle de Efetivo. */
+function criarNuvemEfetivo(obra, controle = PORTAL_KZ.controle) {
+  const codigoObra = String(obra || '').toLowerCase().replace(/[^a-z0-9-]/g, '') || 'sem-obra';
+  const nuvem = criarArmazenamentoFirebase({ config: FIREBASE_EFETIVO, colecao: `obras/${codigoObra}/${controle}` });
+  return {
+    ...nuvem,
+    descricao: `Nuvem do Controle de Efetivo — obra ${codigoObra.toUpperCase()}`,
+    usandoFirebase: () => true,
+    obterConfig: () => ({ ...FIREBASE_EFETIVO }),
+    /* a nuvem deste controle e fixa: uma base com outra configuracao nao muda o destino */
+    configurar: async (config, { testar = true } = {}) => {
+      if (!testar) return { versoes: null };
+      throw new Error(`A nuvem deste controle é fixa (projeto ${FIREBASE_EFETIVO.projectId}).`);
+    },
+    removerConfig: () => {},
+  };
+}
+
+let armazenamento = criarNuvemEfetivo(obraDaUrl());
 
 const IDENTIDADE_PADRAO = { logo: null, titulo: 'Controle de Efetivo', subtitulo: '' };
 let identidade = { ...IDENTIDADE_PADRAO };
@@ -15536,7 +15557,7 @@ function mostrarEntrada() {
       /* base em branco do botao "Iniciar controle": mesma estrutura, sem nenhum registro */
       criarBaseNova: () => ({ ...criarBaseVazia(FORMATO_BASE), dados: dadosVazios() }),
       textoBaseInicial: 'Nenhuma base importada: será usada a base de demonstração com dados fictícios. Para começar a base real, use "Iniciar controle" e depois Cadastros e base > Importação.',
-      rodape: `Controle de Efetivo v${VERSAO_APP} · CTC App Standard v1.11.3 — offline: a base fica no arquivo JSON e os perfis controlam o uso, não substituem segurança de rede.`,
+      rodape: `Controle de Efetivo v${VERSAO_APP} · CTC App Standard v1.11.3 — entrada pelo Portal KZ; versões na nuvem do Controle de Efetivo (Firebase próprio).`,
       onAjuda: abrirAjuda,
       portal: acessoPortal,
       onSairPortal: PORTAL_KZ.exigir ? sairDoPortal : undefined,
@@ -15649,7 +15670,7 @@ async function conferirAcessoPortal(usuario) {
     return null;
   }
   try { localStorage.setItem('kz-portal-obra', obra); } catch (erro) { /* sem armazenamento local */ }
-  armazenamento = criarArmazenamentoObra({ obra, controle: acesso.controle });
+  armazenamento = criarNuvemEfetivo(obra, acesso.controle);
   return { nome: acesso.nome, email: usuario.email, papel: acesso.papel, obra: acesso.obra.sigla || obra };
 }
 
