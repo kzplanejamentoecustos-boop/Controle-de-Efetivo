@@ -8396,7 +8396,7 @@ const NOME_PERFIL = { controlador: 'Controlador (RH / Apontador)', visualizador:
 const sessao = criarSessao();
 let baseDemonstrativa = false;   // true quando nenhum JSON foi importado
 let appAtual = null;             // aplicativo montado (para navegar apos importar)
-const VERSAO_APP = '1.32.2';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
+const VERSAO_APP = '1.33.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
 
 /**
  * Acesso pelo Portal KZ (fluxo de abertura do Grupo CSD, CTC App Standard v1.11.3).
@@ -8420,6 +8420,27 @@ const PORTAL_KZ = {
     appId: '1:755715307647:web:6573d0437b23b880bae74a',
   },
 };
+
+/**
+ * Nuvem do controle definida no Portal KZ (Controles da obra > Editar > "Nuvem do controle").
+ * Lida a cada abertura: trocou no Portal, o controle passa a usar a nova na proxima vez que abrir.
+ *   - em branco ou o Firebase do Portal: pasta da obra no Firebase do Portal, protegida pelas permissoes do Portal;
+ *   - outro Firebase: mesma pasta (obras/{obra}/{controle}) nesse projeto; as regras dele precisam liberar o acesso,
+ *     porque o login do Portal nao vale em outro projeto.
+ */
+function criarNuvemDoPortal({ obra, controle, dadosObra }) {
+  const nuvem = (((dadosObra || {}).controles || {})[controle] || {}).nuvem;
+  if (!nuvem || !nuvem.projectId || nuvem.projectId === PORTAL_KZ.firebase.projectId) return criarArmazenamentoObra({ obra, controle });
+  const externa = criarArmazenamentoFirebase({ config: nuvem, colecao: `obras/${obra}/${controle}` });
+  return {
+    ...externa,
+    descricao: `Nuvem ${nuvem.projectId} — obra ${obra.toUpperCase()}`,
+    usandoFirebase: () => true,
+    obterConfig: () => null,
+    configurar: async () => { throw new Error('A nuvem deste controle é definida no Portal KZ (Controles da obra > Editar).'); },
+    removerConfig: () => {},
+  };
+}
 
 /** Textos proprios deste controle no Aviso de Privacidade e nos Termos de Uso (o resto vem do modelo). */
 const PRIVACIDADE = {
@@ -15756,7 +15777,7 @@ function mostrarEntrada() {
       /* base em branco do botao "Iniciar controle": mesma estrutura, sem nenhum registro */
       criarBaseNova: () => ({ ...criarBaseVazia(FORMATO_BASE), dados: dadosVazios() }),
       textoBaseInicial: 'Nenhuma base importada: será usada a base de demonstração com dados fictícios. Para começar a base real, use "Iniciar controle" e depois Cadastros e base > Importação.',
-      rodape: `Controle de Efetivo v${VERSAO_APP} · CTC App Standard v1.11.3 — entrada pelo Portal KZ; versões na nuvem da obra (Portal KZ).`,
+      rodape: `Controle de Efetivo v${VERSAO_APP} · CTC App Standard v1.11.3 — entrada pelo Portal KZ; versões na nuvem definida no Portal KZ.`,
       onAjuda: abrirAjuda,
       portal: acessoPortal,
       onSairPortal: PORTAL_KZ.exigir ? sairDoPortal : undefined,
@@ -15869,7 +15890,7 @@ async function conferirAcessoPortal(usuario) {
     return null;
   }
   try { localStorage.setItem('kz-portal-obra', obra); } catch (erro) { /* sem armazenamento local */ }
-  armazenamento = criarArmazenamentoObra({ obra, controle: acesso.controle });
+  armazenamento = criarNuvemDoPortal({ obra, controle: acesso.controle, dadosObra: acesso.obra });
   return { nome: acesso.nome, email: usuario.email, papel: acesso.papel, obra: acesso.obra.sigla || obra };
 }
 
