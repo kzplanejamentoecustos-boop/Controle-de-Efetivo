@@ -4240,6 +4240,72 @@ function criarArmazenamentoNavegador({ banco = 'ctc-app', descricao = 'Neste nav
 const VERSAO_SDK_FIREBASE = '12.18.0';
 const LIMITE_DOCUMENTO = 900000; // Firestore: 1 MiB por documento (margem de seguranca)
 
+/* Salvamento comprimido e em partes (v1.33.1)
+   A base vai comprimida (gzip, em base64) e, se ainda passar de TAMANHO_PARTE_NUVEM,
+   dividida em varios documentos na colecao de conteudo:
+     x_conteudo/{id}       -> { formato: 'gzip-base64', partes, resumo, conteudo: parte 1 }
+     x_conteudo/{id}__p2.. -> { conteudo: parte 2, 3... }
+   Tudo vai num lote so (ou salva inteiro ou nao salva nada). Versoes antigas
+   ({ conteudo: "<JSON em texto>" }) continuam abrindo. */
+const TAMANHO_PARTE_NUVEM = 700000;
+const LIMITE_LOTE_NUVEM = 9000000; // Firestore: 10 MiB por gravacao em lote (margem de seguranca)
+
+async function comprimirTextoNuvem(texto) {
+  const fluxo = new Blob([texto]).stream().pipeThrough(new CompressionStream('gzip'));
+  const bytes = new Uint8Array(await new Response(fluxo).arrayBuffer());
+  let binario = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) binario += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(binario);
+}
+
+async function descomprimirTextoNuvem(base64) {
+  const binario = atob(base64);
+  const bytes = new Uint8Array(binario.length);
+  for (let i = 0; i < binario.length; i++) bytes[i] = binario.charCodeAt(i);
+  const fluxo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(fluxo).text();
+}
+
+async function resumoTextoNuvem(texto) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+  return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** Id do documento da parte n (a parte 1 usa o proprio id da versao). */
+function idParteNuvem(id, n) { return n === 1 ? id : `${id}__p${n}`; }
+
+/** Comprime e divide a base. Retorna { partes, tamanho, tamanhoSalvo, resumo }. */
+async function empacotarBaseNuvem(base) {
+  const json = JSON.stringify(base);
+  const comprimido = await comprimirTextoNuvem(json);
+  if (comprimido.length > LIMITE_LOTE_NUVEM) {
+    throw new Error(`A base tem ${Math.round(json.length / 1024)} KB (${Math.round(comprimido.length / 1024)} KB comprimida) e passa do limite de um salvamento. Fale com o suporte.`);
+  }
+  const partes = [];
+  for (let i = 0; i < comprimido.length; i += TAMANHO_PARTE_NUVEM) partes.push(comprimido.slice(i, i + TAMANHO_PARTE_NUVEM));
+  if (!partes.length) partes.push('');
+  return { partes, tamanho: json.length, tamanhoSalvo: comprimido.length, resumo: await resumoTextoNuvem(comprimido) };
+}
+
+/** Coloca as partes no lote; refParte(n) devolve o documento da parte n. Apaga as partes que sobraram. */
+function gravarPartesNuvem(lote, refParte, pacote, partesAntigas = 0) {
+  pacote.partes.forEach((conteudo, i) => {
+    const n = i + 1;
+    lote.set(refParte(n), n === 1 ? { formato: 'gzip-base64', partes: pacote.partes.length, resumo: pacote.resumo, conteudo } : { conteudo });
+  });
+  for (let n = pacote.partes.length + 1; n <= partesAntigas; n++) lote.delete(refParte(n));
+}
+
+/** Remonta a base a partir da parte 1; lerParte(n) devolve o documento (snapshot) da parte n. */
+async function desempacotarBaseNuvem(primeira, lerParte) {
+  if (primeira.formato !== 'gzip-base64') return JSON.parse(primeira.conteudo);
+  const resto = await Promise.all(Array.from({ length: primeira.partes - 1 }, (_, i) => lerParte(i + 2)));
+  if (resto.some((d) => !d.exists())) throw new Error('Versão incompleta na nuvem: falta uma das partes.');
+  const comprimido = primeira.conteudo + resto.map((d) => d.data().conteudo).join('');
+  if (primeira.resumo && (await resumoTextoNuvem(comprimido)) !== primeira.resumo) throw new Error('Versão corrompida na nuvem: as partes não conferem.');
+  return JSON.parse(await descomprimirTextoNuvem(comprimido));
+}
+
 /**
  * Le o trecho de configuracao copiado do console do Firebase ("firebaseConfig")
  * e extrai os campos. Aceita o trecho com const, imports, comentarios etc.
@@ -4312,13 +4378,7 @@ function criarArmazenamentoFirebase({ config, colecao = 'ctc_versoes', versaoSdk
     }
   }
 
-  function serializar(base) {
-    const conteudo = JSON.stringify(base);
-    if (conteudo.length > LIMITE_DOCUMENTO) {
-      throw new Error(`A base tem ${Math.round(conteudo.length / 1024)} KB e passa do limite de cerca de 900 KB por salvamento no Firestore. Reduza a logo ou fale com o suporte para dividir a base.`);
-    }
-    return conteudo;
-  }
+  const refParte = (fs, db, id) => (n) => fs.doc(db, colecaoConteudo, idParteNuvem(id, n));
 
   return {
     descricao: `Firebase — projeto ${config.projectId}`,
@@ -4328,28 +4388,28 @@ function criarArmazenamentoFirebase({ config, colecao = 'ctc_versoes', versaoSdk
         return resultado.docs.map((d) => ({ id: d.id, ...d.data() }));
       });
     },
-    salvar({ nome, base, autor }) {
-      const conteudo = serializar(base);
+    async salvar({ nome, base, autor }) {
+      const pacote = await empacotarBaseNuvem(base);
       return executar(async (fs, db) => {
         const ref = fs.doc(fs.collection(db, colecao));
-        const meta = { nome: String(nome).trim(), salvoEm: new Date().toISOString(), autor: autor || '', tamanho: conteudo.length };
+        const meta = { nome: String(nome).trim(), salvoEm: new Date().toISOString(), autor: autor || '', tamanho: pacote.tamanho, tamanhoSalvo: pacote.tamanhoSalvo, partes: pacote.partes.length };
         const lote = fs.writeBatch(db);
         lote.set(ref, meta);
-        lote.set(fs.doc(db, colecaoConteudo, ref.id), { conteudo });
+        gravarPartesNuvem(lote, refParte(fs, db, ref.id), pacote);
         await lote.commit();
         return { id: ref.id, ...meta };
       });
     },
-    substituir(id, { base, autor }) {
-      const conteudo = serializar(base);
+    async substituir(id, { base, autor }) {
+      const pacote = await empacotarBaseNuvem(base);
       return executar(async (fs, db) => {
         const refMeta = fs.doc(db, colecao, id);
         const atual = await fs.getDoc(refMeta);
         if (!atual.exists()) throw new Error('Versão não encontrada na nuvem.');
-        const meta = { ...atual.data(), salvoEm: new Date().toISOString(), autor: autor || atual.data().autor || '', tamanho: conteudo.length };
+        const meta = { ...atual.data(), salvoEm: new Date().toISOString(), autor: autor || atual.data().autor || '', tamanho: pacote.tamanho, tamanhoSalvo: pacote.tamanhoSalvo, partes: pacote.partes.length };
         const lote = fs.writeBatch(db);
         lote.set(refMeta, meta);
-        lote.set(fs.doc(db, colecaoConteudo, id), { conteudo });
+        gravarPartesNuvem(lote, refParte(fs, db, id), pacote, Number(atual.data().partes) || 1);
         await lote.commit();
         return { id, ...meta };
       });
@@ -4358,14 +4418,17 @@ function criarArmazenamentoFirebase({ config, colecao = 'ctc_versoes', versaoSdk
       return executar(async (fs, db) => {
         const [meta, dados] = await Promise.all([fs.getDoc(fs.doc(db, colecao, id)), fs.getDoc(fs.doc(db, colecaoConteudo, id))]);
         if (!meta.exists() || !dados.exists()) throw new Error('Versão não encontrada na nuvem.');
-        return { id, ...meta.data(), base: JSON.parse(dados.data().conteudo) };
+        const base = await desempacotarBaseNuvem(dados.data(), (n) => fs.getDoc(refParte(fs, db, id)(n)));
+        return { id, ...meta.data(), base };
       });
     },
     remover(id) {
       return executar(async (fs, db) => {
+        const meta = await fs.getDoc(fs.doc(db, colecao, id));
+        const partes = Number(meta.exists() && meta.data().partes) || 1;
         const lote = fs.writeBatch(db);
         lote.delete(fs.doc(db, colecao, id));
-        lote.delete(fs.doc(db, colecaoConteudo, id));
+        for (let n = 1; n <= partes; n++) lote.delete(refParte(fs, db, id)(n));
         await lote.commit();
       });
     },
@@ -7944,16 +8007,12 @@ function criarTelaAviso({ logo = 'KZ', titulo, aviso, mensagem, acoes = [], onSa
  * Versoes salvas de um controle DENTRO da obra, usando o login do Firebase.
  * Mesmos metodos e formato do armazenamento de versoes do padrao:
  *   obras/{obra}/{controle}/{id}            -> { nome, salvoEm, autor, tamanho }
- *   obras/{obra}/{controle}_conteudo/{id}   -> { conteudo: "<base JSON em texto>" }
+ *   obras/{obra}/{controle}_conteudo/{id}   -> base comprimida, em uma ou mais partes (ver empacotarBaseNuvem)
  */
-function criarArmazenamentoObra({ obra, controle, limite = 900000 }) {
+function criarArmazenamentoObra({ obra, controle }) {
   const colecao = ['obras', obra, controle];
   const colecaoConteudo = ['obras', obra, `${controle}_conteudo`];
-  const serializar = (base) => {
-    const conteudo = JSON.stringify(base);
-    if (conteudo.length > limite) throw new Error(`A base tem ${Math.round(conteudo.length / 1024)} KB e passa do limite de cerca de 900 KB por salvamento. Reduza a logo ou fale com o suporte.`);
-    return conteudo;
-  };
+  const refParte = (fs, db, id) => (n) => fs.doc(db, ...colecaoConteudo, idParteNuvem(id, n));
   return {
     descricao: `Nuvem KZ — obra ${obra.toUpperCase()}`,
     usandoFirebase: () => true,
@@ -7964,37 +8023,44 @@ function criarArmazenamentoObra({ obra, controle, limite = 900000 }) {
       const r = await fs.getDocs(fs.query(fs.collection(db, ...colecao), fs.orderBy('salvoEm', 'desc')));
       return r.docs.map((d) => ({ id: d.id, ...d.data() }));
     }),
-    salvar: ({ nome, base, autor }) => executar(async ({ db, fs }) => {
-      const conteudo = serializar(base);
-      const ref = fs.doc(fs.collection(db, ...colecao));
-      const meta = { nome: String(nome).trim(), salvoEm: new Date().toISOString(), autor: autor || '', tamanho: conteudo.length };
-      const lote = fs.writeBatch(db);
-      lote.set(ref, meta);
-      lote.set(fs.doc(db, ...colecaoConteudo, ref.id), { conteudo });
-      await lote.commit();
-      return { id: ref.id, ...meta };
-    }),
-    substituir: (id, { base, autor }) => executar(async ({ db, fs }) => {
-      const conteudo = serializar(base);
-      const refMeta = fs.doc(db, ...colecao, id);
-      const atual = await fs.getDoc(refMeta);
-      if (!atual.exists()) throw new Error('Versão não encontrada na nuvem.');
-      const meta = { ...atual.data(), salvoEm: new Date().toISOString(), autor: autor || atual.data().autor || '', tamanho: conteudo.length };
-      const lote = fs.writeBatch(db);
-      lote.set(refMeta, meta);
-      lote.set(fs.doc(db, ...colecaoConteudo, id), { conteudo });
-      await lote.commit();
-      return { id, ...meta };
-    }),
+    salvar: async ({ nome, base, autor }) => {
+      const pacote = await empacotarBaseNuvem(base);
+      return executar(async ({ db, fs }) => {
+        const ref = fs.doc(fs.collection(db, ...colecao));
+        const meta = { nome: String(nome).trim(), salvoEm: new Date().toISOString(), autor: autor || '', tamanho: pacote.tamanho, tamanhoSalvo: pacote.tamanhoSalvo, partes: pacote.partes.length };
+        const lote = fs.writeBatch(db);
+        lote.set(ref, meta);
+        gravarPartesNuvem(lote, refParte(fs, db, ref.id), pacote);
+        await lote.commit();
+        return { id: ref.id, ...meta };
+      });
+    },
+    substituir: async (id, { base, autor }) => {
+      const pacote = await empacotarBaseNuvem(base);
+      return executar(async ({ db, fs }) => {
+        const refMeta = fs.doc(db, ...colecao, id);
+        const atual = await fs.getDoc(refMeta);
+        if (!atual.exists()) throw new Error('Versão não encontrada na nuvem.');
+        const meta = { ...atual.data(), salvoEm: new Date().toISOString(), autor: autor || atual.data().autor || '', tamanho: pacote.tamanho, tamanhoSalvo: pacote.tamanhoSalvo, partes: pacote.partes.length };
+        const lote = fs.writeBatch(db);
+        lote.set(refMeta, meta);
+        gravarPartesNuvem(lote, refParte(fs, db, id), pacote, Number(atual.data().partes) || 1);
+        await lote.commit();
+        return { id, ...meta };
+      });
+    },
     abrir: (id) => executar(async ({ db, fs }) => {
       const [meta, dados] = await Promise.all([fs.getDoc(fs.doc(db, ...colecao, id)), fs.getDoc(fs.doc(db, ...colecaoConteudo, id))]);
       if (!meta.exists() || !dados.exists()) throw new Error('Versão não encontrada na nuvem.');
-      return { id, ...meta.data(), base: JSON.parse(dados.data().conteudo) };
+      const base = await desempacotarBaseNuvem(dados.data(), (n) => fs.getDoc(refParte(fs, db, id)(n)));
+      return { id, ...meta.data(), base };
     }),
     remover: (id) => executar(async ({ db, fs }) => {
+      const meta = await fs.getDoc(fs.doc(db, ...colecao, id));
+      const partes = Number(meta.exists() && meta.data().partes) || 1;
       const lote = fs.writeBatch(db);
       lote.delete(fs.doc(db, ...colecao, id));
-      lote.delete(fs.doc(db, ...colecaoConteudo, id));
+      for (let n = 1; n <= partes; n++) lote.delete(refParte(fs, db, id)(n));
       await lote.commit();
     }),
   };
@@ -8098,7 +8164,13 @@ function migrarColecao({ origem, obra, controle, comConteudo = false, onProgress
           const conteudo = await fs.getDoc(fs.doc(db, `${origem}_conteudo`, doc.id));
           const lote = fs.writeBatch(db);
           lote.set(destino, { ...dados, ...marca });
-          if (conteudo.exists()) lote.set(fs.doc(db, 'obras', obra, `${controle}_conteudo`, doc.id), conteudo.data());
+          if (conteudo.exists()) {
+            lote.set(fs.doc(db, 'obras', obra, `${controle}_conteudo`, doc.id), conteudo.data());
+            for (let n = 2; n <= (Number(conteudo.data().partes) || 1); n++) {
+              const parte = await fs.getDoc(fs.doc(db, `${origem}_conteudo`, idParteNuvem(doc.id, n)));
+              if (parte.exists()) lote.set(fs.doc(db, 'obras', obra, `${controle}_conteudo`, idParteNuvem(doc.id, n)), parte.data());
+            }
+          }
           await lote.commit();
         } else {
           await fs.setDoc(destino, { ...dados, ...marca });
@@ -8320,7 +8392,7 @@ function abrirPainelSessao({ perfil, descricao = '', abasExtras = [], onSair, on
 /* ===== app.js ===== */
 /* =============================================================================
    CSD — Controle de Efetivo (RH) — app.js
-   Versao: 1.32.1 (Quantitativo total da mao de obra acumulado: todos que ja entraram na obra, so diminui com desligamento) / 1.32.0 (planilha do efetivo do dia e de horas extras no modelo da Apropriacao diaria da obra; Preencher > Zerar efetivo do dia) / 1.31.0 (CTC App Standard v1.11.3 offline: biblioteca nova (design-system 1.9.0 + bloco CSD, componentes 1.11.0, acesso-kz 1.7.0), tela de entrada Rev135, aceite de Privacidade e Termos ao entrar, boas-vindas, Sair/Trocar no menu, Portal KZ pronto e desligado; planilhas no padrao (titulo, identificacao, cabecalho azul com filtro, zebra, datas e numeros BR, Total, impressao). Anterior 1.30.1: um botao Equipes e sem Excel no Efetivo por setor. Anterior 1.30.0: equipes criadas no app, ordem na equipe, graficos invertidos, HE com rolagem. Anterior 1.29.0: aviso de ASO com mensagem padrao por colaborador, registro de quem ja foi avisado e botao Enviar aviso de ASO. Anterior 1.28.0: Distribuicao da mao de obra com 2 pizzas: presentes e quantitativo total (efetivo). Anterior 1.27.0: cores padronizadas pela Skill CTC, visual sobrio: paineis so em azul e slate. Anterior 1.26.3: HE do mes vigente tambem na arvore de setores; mes vigente = mes do calendario da data (dia 1 ao ultimo dia). Anterior 1.26.2: ranking e fechamento de horas extras sempre do mes de apontamento vigente, em Dia/Semana/Mes. Anterior 1.26.1: horas extras em horas.minutos (5,49 = 5h49) detectadas e convertidas; apos importar total do periodo o Painel abre no Mes. Anterior 1.26.0: importacao de horas extras por mes de apontamento (20 a 19): linhas fora do periodo nao entram, linhas sem data viram total do periodo (horasExtrasMes). Anterior 1.25.1: planilha de horas extras: matricula, nome, HE 50%, HE 100%, total e linha TOTAL. Anterior 1.25.0: HE 50% / HE 100% / total; mes de apontamento de 20 a 19; fechamento de horas extras. Anterior: barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
+   Versao: 1.33.1 (Salvamento na nuvem comprimido e em partes: sem o limite de 900 KB por salvamento) / 1.32.1 (Quantitativo total da mao de obra acumulado: todos que ja entraram na obra, so diminui com desligamento) / 1.32.0 (planilha do efetivo do dia e de horas extras no modelo da Apropriacao diaria da obra; Preencher > Zerar efetivo do dia) / 1.31.0 (CTC App Standard v1.11.3 offline: biblioteca nova (design-system 1.9.0 + bloco CSD, componentes 1.11.0, acesso-kz 1.7.0), tela de entrada Rev135, aceite de Privacidade e Termos ao entrar, boas-vindas, Sair/Trocar no menu, Portal KZ pronto e desligado; planilhas no padrao (titulo, identificacao, cabecalho azul com filtro, zebra, datas e numeros BR, Total, impressao). Anterior 1.30.1: um botao Equipes e sem Excel no Efetivo por setor. Anterior 1.30.0: equipes criadas no app, ordem na equipe, graficos invertidos, HE com rolagem. Anterior 1.29.0: aviso de ASO com mensagem padrao por colaborador, registro de quem ja foi avisado e botao Enviar aviso de ASO. Anterior 1.28.0: Distribuicao da mao de obra com 2 pizzas: presentes e quantitativo total (efetivo). Anterior 1.27.0: cores padronizadas pela Skill CTC, visual sobrio: paineis so em azul e slate. Anterior 1.26.3: HE do mes vigente tambem na arvore de setores; mes vigente = mes do calendario da data (dia 1 ao ultimo dia). Anterior 1.26.2: ranking e fechamento de horas extras sempre do mes de apontamento vigente, em Dia/Semana/Mes. Anterior 1.26.1: horas extras em horas.minutos (5,49 = 5h49) detectadas e convertidas; apos importar total do periodo o Painel abre no Mes. Anterior 1.26.0: importacao de horas extras por mes de apontamento (20 a 19): linhas fora do periodo nao entram, linhas sem data viram total do periodo (horasExtrasMes). Anterior 1.25.1: planilha de horas extras: matricula, nome, HE 50%, HE 100%, total e linha TOTAL. Anterior 1.25.0: HE 50% / HE 100% / total; mes de apontamento de 20 a 19; fechamento de horas extras. Anterior: barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
    1.1.0: Visao gerencial
    1.0.0: Etapa 5 - perfis de acesso
    0.4.0: Etapa 4 - indicadores
@@ -8396,7 +8468,7 @@ const NOME_PERFIL = { controlador: 'Controlador (RH / Apontador)', visualizador:
 const sessao = criarSessao();
 let baseDemonstrativa = false;   // true quando nenhum JSON foi importado
 let appAtual = null;             // aplicativo montado (para navegar apos importar)
-const VERSAO_APP = '1.33.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
+const VERSAO_APP = '1.33.1';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
 
 /**
  * Acesso pelo Portal KZ (fluxo de abertura do Grupo CSD, CTC App Standard v1.11.3).
