@@ -8396,7 +8396,7 @@ const NOME_PERFIL = { controlador: 'Controlador (RH / Apontador)', visualizador:
 const sessao = criarSessao();
 let baseDemonstrativa = false;   // true quando nenhum JSON foi importado
 let appAtual = null;             // aplicativo montado (para navegar apos importar)
-const VERSAO_APP = '1.32.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
+const VERSAO_APP = '1.32.1';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
 
 /**
  * Acesso pelo Portal KZ (fluxo de abertura do Grupo CSD, CTC App Standard v1.11.3).
@@ -15670,7 +15670,8 @@ async function conferirAcessoPortal(usuario) {
     return null;
   }
   try { localStorage.setItem('kz-portal-obra', obra); } catch (erro) { /* sem armazenamento local */ }
-  armazenamento = criarNuvemEfetivo(obra, acesso.controle);
+  /* caminho fixo obras/{obra}/controle-efetivo: o codigo do controle no Portal pode ser outro, e as regras do Firebase do efetivo so liberam esse nome */
+  armazenamento = criarNuvemEfetivo(obra);
   return { nome: acesso.nome, email: usuario.email, papel: acesso.papel, obra: acesso.obra.sigla || obra };
 }
 
