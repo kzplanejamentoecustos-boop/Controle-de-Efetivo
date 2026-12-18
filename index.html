@@ -8396,18 +8396,18 @@ const NOME_PERFIL = { controlador: 'Controlador (RH / Apontador)', visualizador:
 const sessao = criarSessao();
 let baseDemonstrativa = false;   // true quando nenhum JSON foi importado
 let appAtual = null;             // aplicativo montado (para navegar apos importar)
-const VERSAO_APP = '1.32.1';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
+const VERSAO_APP = '1.32.2';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
 
 /**
  * Acesso pelo Portal KZ (fluxo de abertura do Grupo CSD, CTC App Standard v1.11.3).
- * DESLIGADO por decisao do usuario (15/12/2026): o controle continua OFFLINE, com a base em
- * arquivo JSON e as senhas locais (Administrador / Controlador / Visualizador).
- * Para ligar depois: mudar exigir para true e confirmar o codigo "controle" cadastrado na obra, no Portal KZ.
+ * LIGADO por decisao do usuario (18/12/2026): login do Portal KZ e nuvem na pasta da obra, no Firebase
+ * do Portal, igual aos outros controles: obras/{obra}/{codigo do controle no Portal}
+ * (na WSF3: obras/wsf3/controle-de-efetivo-r01). Permissoes pelas regras do Firestore do Portal.
  *   controle: codigo do controle na obra, no Portal (obras/{obra} -> controles.{codigo}) — A CONFIRMAR
  *   link:     trecho do endereco publicado (github.io/Controle-de-Efetivo)
  */
 const PORTAL_KZ = {
-  exigir: false,
+  exigir: true,
   nome: 'Controle de Efetivo',
   controle: 'controle-efetivo',
   link: 'controle-de-efetivo',
@@ -15756,7 +15756,7 @@ function mostrarEntrada() {
       /* base em branco do botao "Iniciar controle": mesma estrutura, sem nenhum registro */
       criarBaseNova: () => ({ ...criarBaseVazia(FORMATO_BASE), dados: dadosVazios() }),
       textoBaseInicial: 'Nenhuma base importada: será usada a base de demonstração com dados fictícios. Para começar a base real, use "Iniciar controle" e depois Cadastros e base > Importação.',
-      rodape: `Controle de Efetivo v${VERSAO_APP} · CTC App Standard v1.11.3 — offline: a base fica no arquivo JSON e os perfis controlam o uso, não substituem segurança de rede.`,
+      rodape: `Controle de Efetivo v${VERSAO_APP} · CTC App Standard v1.11.3 — entrada pelo Portal KZ; versões na nuvem da obra (Portal KZ).`,
       onAjuda: abrirAjuda,
       portal: acessoPortal,
       onSairPortal: PORTAL_KZ.exigir ? sairDoPortal : undefined,
