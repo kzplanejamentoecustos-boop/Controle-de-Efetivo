@@ -8320,7 +8320,7 @@ function abrirPainelSessao({ perfil, descricao = '', abasExtras = [], onSair, on
 /* ===== app.js ===== */
 /* =============================================================================
    CSD — Controle de Efetivo (RH) — app.js
-   Versao: 1.31.0 (CTC App Standard v1.11.3 offline: biblioteca nova (design-system 1.9.0 + bloco CSD, componentes 1.11.0, acesso-kz 1.7.0), tela de entrada Rev135, aceite de Privacidade e Termos ao entrar, boas-vindas, Sair/Trocar no menu, Portal KZ pronto e desligado; planilhas no padrao (titulo, identificacao, cabecalho azul com filtro, zebra, datas e numeros BR, Total, impressao). Anterior 1.30.1: um botao Equipes e sem Excel no Efetivo por setor. Anterior 1.30.0: equipes criadas no app, ordem na equipe, graficos invertidos, HE com rolagem. Anterior 1.29.0: aviso de ASO com mensagem padrao por colaborador, registro de quem ja foi avisado e botao Enviar aviso de ASO. Anterior 1.28.0: Distribuicao da mao de obra com 2 pizzas: presentes e quantitativo total (efetivo). Anterior 1.27.0: cores padronizadas pela Skill CTC, visual sobrio: paineis so em azul e slate. Anterior 1.26.3: HE do mes vigente tambem na arvore de setores; mes vigente = mes do calendario da data (dia 1 ao ultimo dia). Anterior 1.26.2: ranking e fechamento de horas extras sempre do mes de apontamento vigente, em Dia/Semana/Mes. Anterior 1.26.1: horas extras em horas.minutos (5,49 = 5h49) detectadas e convertidas; apos importar total do periodo o Painel abre no Mes. Anterior 1.26.0: importacao de horas extras por mes de apontamento (20 a 19): linhas fora do periodo nao entram, linhas sem data viram total do periodo (horasExtrasMes). Anterior 1.25.1: planilha de horas extras: matricula, nome, HE 50%, HE 100%, total e linha TOTAL. Anterior 1.25.0: HE 50% / HE 100% / total; mes de apontamento de 20 a 19; fechamento de horas extras. Anterior: barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
+   Versao: 1.32.1 (Quantitativo total da mao de obra acumulado: todos que ja entraram na obra, so diminui com desligamento) / 1.32.0 (planilha do efetivo do dia e de horas extras no modelo da Apropriacao diaria da obra; Preencher > Zerar efetivo do dia) / 1.31.0 (CTC App Standard v1.11.3 offline: biblioteca nova (design-system 1.9.0 + bloco CSD, componentes 1.11.0, acesso-kz 1.7.0), tela de entrada Rev135, aceite de Privacidade e Termos ao entrar, boas-vindas, Sair/Trocar no menu, Portal KZ pronto e desligado; planilhas no padrao (titulo, identificacao, cabecalho azul com filtro, zebra, datas e numeros BR, Total, impressao). Anterior 1.30.1: um botao Equipes e sem Excel no Efetivo por setor. Anterior 1.30.0: equipes criadas no app, ordem na equipe, graficos invertidos, HE com rolagem. Anterior 1.29.0: aviso de ASO com mensagem padrao por colaborador, registro de quem ja foi avisado e botao Enviar aviso de ASO. Anterior 1.28.0: Distribuicao da mao de obra com 2 pizzas: presentes e quantitativo total (efetivo). Anterior 1.27.0: cores padronizadas pela Skill CTC, visual sobrio: paineis so em azul e slate. Anterior 1.26.3: HE do mes vigente tambem na arvore de setores; mes vigente = mes do calendario da data (dia 1 ao ultimo dia). Anterior 1.26.2: ranking e fechamento de horas extras sempre do mes de apontamento vigente, em Dia/Semana/Mes. Anterior 1.26.1: horas extras em horas.minutos (5,49 = 5h49) detectadas e convertidas; apos importar total do periodo o Painel abre no Mes. Anterior 1.26.0: importacao de horas extras por mes de apontamento (20 a 19): linhas fora do periodo nao entram, linhas sem data viram total do periodo (horasExtrasMes). Anterior 1.25.1: planilha de horas extras: matricula, nome, HE 50%, HE 100%, total e linha TOTAL. Anterior 1.25.0: HE 50% / HE 100% / total; mes de apontamento de 20 a 19; fechamento de horas extras. Anterior: barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
    1.1.0: Visao gerencial
    1.0.0: Etapa 5 - perfis de acesso
    0.4.0: Etapa 4 - indicadores
@@ -8400,13 +8400,14 @@ const VERSAO_APP = '1.32.1';      // mostrada na tela de entrada (conferir se a 
 
 /**
  * Acesso pelo Portal KZ (fluxo de abertura do Grupo CSD, CTC App Standard v1.11.3).
- * LIGADO por decisao do usuario (18/12/2026): o login do Portal controla quem entra pela tela.
- * Os DADOS ficam no Firebase proprio do controle (FIREBASE_EFETIVO), nao no Firebase do Portal.
+ * DESLIGADO por decisao do usuario (15/12/2026): o controle continua OFFLINE, com a base em
+ * arquivo JSON e as senhas locais (Administrador / Controlador / Visualizador).
+ * Para ligar depois: mudar exigir para true e confirmar o codigo "controle" cadastrado na obra, no Portal KZ.
  *   controle: codigo do controle na obra, no Portal (obras/{obra} -> controles.{codigo}) — A CONFIRMAR
  *   link:     trecho do endereco publicado (github.io/Controle-de-Efetivo)
  */
 const PORTAL_KZ = {
-  exigir: true,
+  exigir: false,
   nome: 'Controle de Efetivo',
   controle: 'controle-efetivo',
   link: 'controle-de-efetivo',
@@ -8439,39 +8440,17 @@ const ETAPAS_CARREGAMENTO_APP = {
 };
 
 /**
- * Firebase PROPRIO do Controle de Efetivo (decisao do usuario, 18/12/2026), separado do Firebase do Portal KZ.
- * Projeto controle-de-efetivo-f1b7a, Firestore em Sao Paulo (southamerica-east1).
- * As versoes ficam em obras/{obra}/controle-efetivo (lista) e obras/{obra}/controle-efetivo_conteudo (base).
- * ATENCAO: as regras do Firestore liberam essas colecoes sem login; o Portal KZ controla so a entrada pela tela.
+ * Versoes de "Salvar na nuvem": Firebase quando configurado pelo administrador,
+ * senao o proprio navegador (provisorio). Com o Portal KZ ligado, vira a nuvem da obra (secao 10).
  */
-const FIREBASE_EFETIVO = {
-  apiKey: 'AIzaSyA3x6POd1D4ApHFUZYJibZT0A3mfbhuB5k',
-  authDomain: 'controle-de-efetivo-f1b7a.firebaseapp.com',
-  projectId: 'controle-de-efetivo-f1b7a',
-  storageBucket: 'controle-de-efetivo-f1b7a.firebasestorage.app',
-  messagingSenderId: '66952702724',
-  appId: '1:66952702724:web:de2049c8a4c138a1527e51',
-};
-
-/** Versoes de "Salvar na nuvem" da obra, sempre no Firebase do Controle de Efetivo. */
-function criarNuvemEfetivo(obra, controle = PORTAL_KZ.controle) {
-  const codigoObra = String(obra || '').toLowerCase().replace(/[^a-z0-9-]/g, '') || 'sem-obra';
-  const nuvem = criarArmazenamentoFirebase({ config: FIREBASE_EFETIVO, colecao: `obras/${codigoObra}/${controle}` });
-  return {
-    ...nuvem,
-    descricao: `Nuvem do Controle de Efetivo — obra ${codigoObra.toUpperCase()}`,
-    usandoFirebase: () => true,
-    obterConfig: () => ({ ...FIREBASE_EFETIVO }),
-    /* a nuvem deste controle e fixa: uma base com outra configuracao nao muda o destino */
-    configurar: async (config, { testar = true } = {}) => {
-      if (!testar) return { versoes: null };
-      throw new Error(`A nuvem deste controle é fixa (projeto ${FIREBASE_EFETIVO.projectId}).`);
-    },
-    removerConfig: () => {},
-  };
-}
-
-let armazenamento = criarNuvemEfetivo(obraDaUrl());
+let armazenamento = criarArmazenamentoNuvem({
+  chave: 'csd-controle-efetivo',
+  colecao: 'csd_controle_efetivo_versoes',
+  alternativo: criarArmazenamentoNavegador({
+    banco: 'csd-controle-efetivo',
+    descricao: 'neste navegador (Firebase ainda não configurado)',
+  }),
+});
 
 const IDENTIDADE_PADRAO = { logo: null, titulo: 'Controle de Efetivo', subtitulo: '' };
 let identidade = { ...IDENTIDADE_PADRAO };
@@ -9041,14 +9020,23 @@ function abaXlsx(aba) {
   return { xml, filtro };
 }
 
+const nomeAbaXlsx = (nome) => String(nome).replace(/[[\]:*?/\\]/g, ' ').slice(0, 31);
+const refAbaXlsx = (nome) => `'${escXml(nomeAbaXlsx(nome).replace(/'/g, "''"))}'`;
+
 /** Gera um .xlsx no padrao das planilhas do controle (ver 03.x acima). */
 function gerarXlsx(abas) {
-  const cab = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   const montadas = abas.map(abaXlsx);
-  const planilhas = montadas.map((m, i) => ({ nome: `xl/worksheets/sheet${i + 1}.xml`, texto: m.xml }));
-  const nomesAbas = abas.map((a) => String(a.nome).replace(/[[\]:*?/\\]/g, ' ').slice(0, 31));
   const filtros = montadas.map((m, i) => (m.filtro
-    ? `<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${escXml(nomesAbas[i].replace(/'/g, "''"))}'!${m.filtro}</definedName>` : '')).join('');
+    ? `<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">${refAbaXlsx(abas[i].nome)}!${m.filtro}</definedName>` : '')).join('');
+  return pacoteXlsx({ abas: montadas.map((m, i) => ({ nome: abas[i].nome, xml: m.xml })), estilos: ESTILOS_XLSX, nomesDefinidos: filtros });
+}
+
+/** Empacota as abas prontas (XML) num .xlsx. abas: [{ nome, xml }]. */
+function pacoteXlsx({ abas, estilos, nomesDefinidos = '', recalcular = false }) {
+  const cab = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const planilhas = abas.map((a, i) => ({ nome: `xl/worksheets/sheet${i + 1}.xml`, texto: a.xml }));
+  const nomesAbas = abas.map((a) => nomeAbaXlsx(a.nome));
+  const filtros = nomesDefinidos;
   const nRel = planilhas.length + 1;
   return zipGerar([
     {
@@ -9061,16 +9049,201 @@ function gerarXlsx(abas) {
     },
     {
       nome: 'xl/workbook.xml',
-      texto: `${cab}<workbook xmlns="${NS_XLSX}" xmlns:r="${NS_RELACOES}"><sheets>${nomesAbas.map((n, i) => `<sheet name="${escXml(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets>${filtros ? `<definedNames>${filtros}</definedNames>` : ''}</workbook>`,
+      texto: `${cab}<workbook xmlns="${NS_XLSX}" xmlns:r="${NS_RELACOES}"><sheets>${nomesAbas.map((n, i) => `<sheet name="${escXml(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets>${filtros ? `<definedNames>${filtros}</definedNames>` : ''}${recalcular ? '<calcPr calcId="191029" fullCalcOnLoad="1"/>' : ''}</workbook>`,
     },
     {
       nome: 'xl/_rels/workbook.xml.rels',
       texto: `${cab}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${planilhas.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${NS_RELACOES}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${nRel}" Type="${NS_RELACOES}/styles" Target="styles.xml"/></Relationships>`,
     },
-    { nome: 'xl/styles.xml', texto: ESTILOS_XLSX },
+    { nome: 'xl/styles.xml', texto: estilos },
     ...planilhas,
   ]);
 }
+
+/* --- 03.y Planilha no modelo da Apropriacao diaria da obra (v1.32.0) ---
+   Mesmo layout da planilha da obra ("efetivo modelo.xlsx"): faixa azul com APROPRIACAO DIARIA / CSD
+   e o dia, cabecalho azul-marinho, um bloco por secao (Gerencia ... Terceirizados - Noturno,
+   Afastados/Ausentes), linhas azul-claras, MOBILIZADO = 1 por pessoa, OPERACIONAL = numero na secao,
+   contagens e somas por formula e o RESUMO DIARIO no fim. A aba do dia se chama aaaammdd, entao a
+   planilha exportada pode ser importada de volta (leitor 04.3). A de horas extras ganha a coluna K. */
+const COLUNAS_APROPRIACAO = [
+  ['MOBILIZADO', 33.89], ['OPERACIONAL', 36.56], ['MATRÍCULA', 31.89], ['NOME', 76.78], ['FUNÇÃO', 71.89],
+  ['DATA DE INICIO', 39.67], ['O.S.', 17.33], ['SERVIÇO', 65.33], ['HH', 14.11], ['EMPRESA', 66.78],
+];
+const XA = { titulo: 1, dia: 2, cabecalho: 3, secao: 4, numero: 5, matricula: 6, nome: 7, data: 8, os: 9, texto: 10, motivo: 11, resumoCab: 12, resumo: 13, secaoAusente: 14 };
+const ESTILOS_APROPRIACAO = (() => {
+  const fonte = (sz, negrito, cor) => `<font>${negrito ? '<b/>' : ''}<sz val="${sz}"/><color rgb="${cor}"/><name val="Calibri"/><family val="2"/></font>`;
+  const solido = (cor) => `<fill><patternFill patternType="solid"><fgColor rgb="${cor}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const borda = (est) => `<border>${['left', 'right', 'top', 'bottom'].map((l) => `<${l} ${XML_EST}="${est}"><color rgb="FF000000"/></${l}>`).join('')}<diagonal/></border>`;
+  const al = (hz, quebra) => `<alignment horizontal="${hz}" vertical="center"${quebra ? ' wrapText="1"' : ''}/>`;
+  const xf = (num, fonteId, fill, brd, alinh) => `<xf numFmtId="${num}" fontId="${fonteId}" fillId="${fill}" borderId="${brd}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${alinh}</xf>`;
+  // fontes: 0 padrao, 1 36 branca, 2 22 branca, 3 20 branca, 4 18, 5 18 negrito, 6 18 branca, 7 26 branca, 8 26 negrito
+  // preenchimentos: 2 azul 0070C0, 3 azul-marinho 203764, 4 azul-claro D9E1F2, 5 amarelo FFE699 (motivo do afastamento)
+  const xfs = [
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>',
+    xf(0, 1, 2, 2, al('center', true)), xf(0, 2, 2, 2, al('center', true)), xf(0, 2, 3, 2, al('center', true)),
+    xf(0, 3, 3, 1, al('center')), xf(0, 4, 4, 1, al('center')), xf(49, 4, 4, 1, al('center')),
+    xf(0, 5, 4, 1, al('left')), xf(165, 5, 4, 1, al('center')), xf(0, 5, 4, 1, al('center')),
+    xf(0, 4, 4, 1, al('center', true)), xf(0, 4, 5, 1, al('center', true)),
+    xf(0, 7, 3, 1, al('center', true)), xf(0, 8, 4, 1, al('center')), xf(0, 6, 3, 1, al('center')),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><${XML_EST}Sheet xmlns="${NS_XLSX}">`
+    + '<numFmts count="1"><numFmt numFmtId="165" formatCode="dd/mm/yyyy"/></numFmts>'
+    + `<fonts count="9">${fonte(11, false, 'FF000000')}${fonte(36, true, 'FFFFFFFF')}${fonte(22, true, 'FFFFFFFF')}${fonte(20, true, 'FFFFFFFF')}${fonte(18, false, 'FF000000')}${fonte(18, true, 'FF000000')}${fonte(18, true, 'FFFFFFFF')}${fonte(26, true, 'FFFFFFFF')}${fonte(26, true, 'FF000000')}</fonts>`
+    + `<fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${solido('FF0070C0')}${solido('FF203764')}${solido('FFD9E1F2')}${solido('FFFFE699')}</fills>`
+    + `<borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border>${borda('thin')}${borda('medium')}</borders>`
+    + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+    + `<cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs>`
+    + '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
+    + '<dxfs count="1"><dxf><font><color rgb="FF9C0006"/></font><fill><patternFill><bgColor rgb="FFFFC7CE"/></patternFill></fill></dxf></dxfs>'
+    + `</${XML_EST}Sheet>`;
+})();
+
+/** Ordem dentro de uma secao: equipes na ordem do cadastro (posicao arrastada), depois quem nao tem equipe, por nome. */
+function ordenarApropriacao(itens) {
+  const ordem = cadastroEquipes().ordem;
+  const pos = (c) => { const i = c.equipe ? ordem.indexOf(c.equipe) : -1; return c.equipe ? (i < 0 ? 9000 : i) : 9999; };
+  return [...itens].sort((a, b) => pos(a.c) - pos(b.c)
+    || (a.c.equipe && a.c.equipe === b.c.equipe ? compararNaEquipe(a.c, b.c) : 0)
+    || a.nome.localeCompare(b.nome));
+}
+
+/** Separa as linhas nas secoes da apropriacao. itens: [{ c, setor, origem, ausente, ... }]. */
+function secoesApropriacao(itens, { comAusentes = true } = {}) {
+  const porSetor = new Map();
+  const ausentes = { 'Próprio': [], Terceirizado: [] };
+  itens.forEach((it) => {
+    if (it.ausente) { ausentes[it.origem === 'Terceirizado' ? 'Terceirizado' : 'Próprio'].push(it); return; }
+    const k = it.setor || '';
+    if (!porSetor.has(k)) porSetor.set(k, []);
+    porSetor.get(k).push(it);
+  });
+  const fixos = ['Diretoria', 'Gerência', 'Engenharia', 'Administração', 'Operacional - Diurno', 'Operacional - Noturno', 'Integração', 'Terceirizados - Diurno', 'Terceirizados - Noturno'];
+  const extras = [...porSetor.keys()].filter((s) => !fixos.includes(s)).sort((a, b) => a.localeCompare(b));
+  const deTerceiros = (s) => porSetor.get(s).filter((i) => i.origem === 'Terceirizado').length * 2 > porSetor.get(s).length;
+  const secoes = [];
+  const add = (titulo, grupo, linhas, ausente = false) => secoes.push({ titulo, grupo, ausente, linhas: ordenarApropriacao(linhas || []) });
+  if (porSetor.has('Diretoria')) add('DIRETORIA', 'indireto', porSetor.get('Diretoria'));
+  add('GERENCIA', 'indireto', porSetor.get('Gerência'));
+  add('ENGENHARIA', 'indireto', porSetor.get('Engenharia'));
+  add('ADMINISTRAÇÃO', 'indireto', porSetor.get('Administração'));
+  add('OPERACIONAL DIURNO', 'direto', porSetor.get('Operacional - Diurno'));
+  add('OPERACIONAL CSD - NOTURNO', 'direto', porSetor.get('Operacional - Noturno'));
+  add('INTEGRAÇÃO', 'direto', porSetor.get('Integração'));
+  extras.filter((s) => !deTerceiros(s)).forEach((s) => add(s ? maiusculo(s) : 'SEM SETOR', 'direto', porSetor.get(s)));
+  add('TERCEIRIZADOS - DIURNO', 'terceirizados', porSetor.get('Terceirizados - Diurno'));
+  extras.filter(deTerceiros).forEach((s) => add(maiusculo(s), 'terceirizados', porSetor.get(s)));
+  add('TERCEIRIZADOS - NOTURNO', 'terceirizados', porSetor.get('Terceirizados - Noturno'));
+  if (comAusentes) {
+    add('AFASTADOS/AUSENTES CSD', 'afastados', ausentes['Próprio'], true);
+    add('AFASTADOS/AUSENTES TERCEIRIZADOS', 'afastados', ausentes.Terceirizado, true);
+  }
+  return secoes;
+}
+
+/** Monta o .xlsx no modelo da apropriacao. secoes (de secoesApropriacao) com linhas
+ *  { matricula, nome, funcao, inicio, servico, hh, empresa, he }; titulo e direita = textos da faixa azul;
+ *  comHe = coluna K "HORA EXTRA"; rotuloResumo = titulo do quadro de resumo. */
+function gerarXlsxApropriacao({ nomeAba, titulo, direita, secoes, comHe = false, rotuloResumo = 'RESUMO DIÁRIO' }) {
+  // horas extras: o HH soma o periodo todo (numeros maiores), entao a coluna HH fica mais larga
+  const colunas = comHe ? [...COLUNAS_APROPRIACAO.map(([t, w]) => [t, t === 'HH' ? 26 : w]), ['HORA EXTRA', 34]] : COLUNAS_APROPRIACAO;
+  const nCol = colunas.length;
+  const ultima = letraColuna(nCol - 1);
+  const linhasXml = [];
+  let r = 0;
+  const cel = (c, v, s, formula) => {
+    const ref = `${letraColuna(c)}${r}`;
+    if (formula) return `<c r="${ref}" s="${s}"><f>${escXml(formula)}</f><v>${Number(v) || 0}</v></c>`;
+    if (v == null || v === '') return `<c r="${ref}" s="${s}"/>`;
+    if (typeof v === 'number' && Number.isFinite(v)) return `<c r="${ref}" s="${s}"><v>${v}</v></c>`;
+    return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${escXml(v)}</t></is></c>`;
+  };
+  const linha = (altura, conteudo) => { r += 1; linhasXml.push(`<row r="${r}" ht="${altura}" customHeight="1">${conteudo()}</row>`); };
+  const faixa = (s) => Array.from({ length: nCol }, (_, c) => c);
+
+  // posicoes: linha de titulo de cada secao e intervalo das linhas de dados
+  let pos = 2;
+  const blocos = secoes.map((sec) => {
+    pos += 1;
+    const cab = pos;
+    const ini = pos + 1;
+    pos += sec.linhas.length;
+    return { ...sec, cab, ini, fim: pos };
+  });
+  const ultimaDados = Math.max(pos, 3);
+  const comPessoas = (b) => b.linhas.length;
+  const ultimaPresente = Math.max(3, ...blocos.filter((b) => !b.ausente && comPessoas(b)).map((b) => b.fim));
+  const soma = (campo, lista) => Math.round(lista.reduce((t, l) => t + (Number(l[campo]) || 0), 0) * 100) / 100;
+  const presentes = blocos.filter((b) => !b.ausente).flatMap((b) => b.linhas);
+  const todos = blocos.flatMap((b) => b.linhas);
+
+  // 1. faixa azul: APROPRIACAO DIARIA / CSD (A:G mescladas) e o dia
+  const tituloRico = `<c r="A1" s="${XA.titulo}" t="inlineStr"><is>`
+    + `<r><rPr><b/><sz val="36"/><color rgb="FFFFFFFF"/><rFont val="Calibri"/><family val="2"/></rPr><t xml:space="preserve">${escXml(titulo[0])}\n</t></r>`
+    + `<r><rPr><b/><sz val="26"/><color rgb="FFFFFFFF"/><rFont val="Calibri"/><family val="2"/></rPr><t xml:space="preserve">${escXml(titulo[1])}</t></r></is></c>`;
+  linha(84, () => tituloRico + faixa().slice(1).map((c) => (c === 7 ? cel(c, direita, XA.dia) : cel(c, '', c < 7 ? XA.titulo : XA.dia))).join(''));
+  // 2. cabecalho
+  linha(66, () => colunas.map(([t], c) => cel(c, t, XA.cabecalho)).join(''));
+  // 3. secoes
+  blocos.forEach((b, i) => {
+    const sSec = b.ausente ? XA.secaoAusente : XA.secao;
+    linha(34, () => faixa().map((c) => {
+      if (i === 0 && c === 0) return cel(c, todos.length, sSec, `COUNT(A4:A${ultimaDados})`);
+      if (i === 0 && c === 1) return cel(c, presentes.length, sSec, `COUNT(B4:B${ultimaPresente})`);
+      return cel(c, c === 4 ? b.titulo : '', sSec);
+    }).join(''));
+    b.linhas.forEach((l, k) => linha(30.8, () => [
+      cel(0, 1, XA.numero), cel(1, k + 1, XA.numero), cel(2, l.matricula || '', XA.matricula),
+      cel(3, l.nome, XA.nome), cel(4, l.funcao, XA.nome), cel(5, serialExcelDe(l.inicio) ?? '', XA.data),
+      cel(6, '', XA.os), cel(7, l.servico || '', b.ausente ? XA.motivo : XA.texto), cel(8, Number(l.hh) || 0, XA.numero),
+      cel(9, l.empresa || '', XA.texto), ...(comHe ? [cel(10, Number(l.he) || 0, XA.numero)] : []),
+    ].join('')));
+  });
+
+  // 4. resumo: total e um quadro por grupo (somas e contagens por formula, com o valor ja calculado)
+  const grupos = [['EFETIVO INDIRETO', 'indireto'], ['EFETIVO DIRETO', 'direto'], ['TERCEIRIZADOS', 'terceirizados'], ...(blocos.some((b) => b.ausente) ? [['AFASTADOS/AUSENTES', 'afastados']] : [])];
+  const intervalos = (g, col) => blocos.filter((b) => b.grupo === g && comPessoas(b)).map((b) => `${col}${b.ini}:${col}${b.fim}`).join(',');
+  const linhaResumo = r + 1;
+  const vazio = (txt) => !txt;
+  linha(45, () => faixa().map((c) => {
+    if (c < 7) return '';
+    if (c === 7) return cel(c, rotuloResumo, XA.resumoCab);
+    if (c === 8) return cel(c, soma('hh', presentes), XA.resumoCab, `SUM(I4:I${ultimaPresente})`);
+    if (c === 9) return cel(c, todos.length, XA.resumoCab, `SUM(J${linhaResumo + 1}:J${linhaResumo + grupos.length})`);
+    return cel(c, soma('he', todos), XA.resumoCab, `SUM(K4:K${ultimaDados})`);
+  }).join(''));
+  grupos.forEach(([rotulo, g]) => {
+    const linhasG = blocos.filter((b) => b.grupo === g).flatMap((b) => b.linhas);
+    const iv = { I: intervalos(g, 'I'), A: intervalos(g, 'A'), K: intervalos(g, 'K') };
+    linha(40, () => faixa().map((c) => {
+      if (c < 7) return '';
+      if (c === 7) return cel(c, rotulo, XA.resumo);
+      if (c === 8) return vazio(iv.I) ? cel(c, 0, XA.resumo) : cel(c, soma('hh', linhasG), XA.resumo, `SUM(${iv.I})`);
+      if (c === 9) return vazio(iv.A) ? cel(c, 0, XA.resumo) : cel(c, linhasG.length, XA.resumo, `COUNT(${iv.A})`);
+      return vazio(iv.K) ? cel(c, 0, XA.resumo) : cel(c, soma('he', linhasG), XA.resumo, `SUM(${iv.K})`);
+    }).join(''));
+  });
+
+  const cols = colunas.map(([, w], c) => `<col min="${c + 1}" max="${c + 1}" width="${w}" customWidth="1"/>`).join('');
+  const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    + `<worksheet xmlns="${NS_XLSX}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>`
+    + '<sheetViews><sheetView workbookViewId="0" zoomScale="40" zoomScaleNormal="40"/></sheetViews>'
+    + '<sheetFormatPr defaultRowHeight="15"/>'
+    + `<cols>${cols}</cols><sheetData>${linhasXml.join('')}</sheetData>`
+    + '<mergeCells count="1"><mergeCell ref="A1:G1"/></mergeCells>'
+    + `<conditionalFormatting sqref="D4:D${ultimaDados}"><cfRule type="duplicateValues" dxfId="0" priority="1"/></conditionalFormatting>`
+    + '<pageMargins left="0.25" right="0.25" top="0.4" bottom="0.4" header="0.2" footer="0.2"/>'
+    + '<pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/>'
+    + '<ignoredErrors><ignoredError sqref="A1:ZZ100000" numberStoredAsText="1"/></ignoredErrors>'
+    + '</worksheet>';
+  const areaImpressao = `<definedName name="_xlnm.Print_Area" localSheetId="0">${refAbaXlsx(nomeAba)}!$A$1:$${ultima}$${r}</definedName>`;
+  return pacoteXlsx({ abas: [{ nome: nomeAba, xml }], estilos: ESTILOS_APROPRIACAO, nomesDefinidos: areaImpressao, recalcular: true });
+}
+
+/** Dia da semana como na planilha da obra: "TERÇA - FEIRA". */
+const diaSemanaApropriacao = (iso) => paraData(iso).toLocaleDateString('pt-BR', { weekday: 'long' }).toUpperCase().replace(/-/g, ' - ');
+const tituloApropriacao = (principal) => [principal, config.obra ? `CSD: ${maiusculo(config.obra)}` : 'CSD'];
+const empresaApropriacao = (c) => (c.vinculo === 'PJ' && c.empresa ? `PJ - ${c.empresa}` : (c.empresa || ''));
 
 function baixarArquivo(blob, nome) {
   const url = URL.createObjectURL(blob);
@@ -10712,51 +10885,32 @@ function dataPadraoPainel() {
   return datas[datas.length - 1] || hoje;
 }
 
-/** Exporta o efetivo de um dia para Excel: aba Resumo (categoria x situacao) e aba Efetivo (uma linha por colaborador). */
+/** Exporta o efetivo de um dia no modelo da Apropriacao diaria da obra (aba aaaammdd, uma secao por setor,
+ *  ausentes no fim com o motivo em SERVICO). Respeita os filtros de origem e MOD/MOI do painel. */
 function exportarEfetivoDia(data, { origem = '', classe = '' } = {}) {
   const regs = (apontamentos[data] || []).map((r) => ({ r, c: indiceColaborador.get(r.c) }))
     .filter(({ r, c }) => c && (!origem || c.origem === origem) && (!classe || indiceFuncao.get(r.f)?.classe === classe));
   if (!regs.length) { toast.aviso('Dia sem lançamento', `Não há efetivo lançado em ${formatarData(data)}${origem || classe ? ' com os filtros escolhidos' : ''}.`); return; }
-  const linhas = regs.map(({ r, c }) => {
-    const a = areaObra(c);
+  const motivo = { falta: 'FALTA', atestado: 'ATESTADO', folga: 'FOLGA', ferias: 'FÉRIAS' };
+  const itens = regs.map(({ r, c }) => {
+    const ausente = r.st !== 'presente';
     return {
-      matricula: c.matricula || '', nome: c.nome, funcao: nomeFuncao(r.f), classe: indiceFuncao.get(r.f)?.classe || '',
-      categoria: CATEGORIAS_MAO_DE_OBRA.find((k) => k.id === categoriaMaoDeObra(c, r.f))?.titulo || '',
-      origem: c.origem || '', empresa: c.empresa || '', area: a.area, subarea: a.subarea, setor: r.s || c.setor || '',
-      st: r.st, situacao: TEXTO_SITUACAO[r.st] || r.st, hn: r.hn || 0, ...horasExtrasDe(r, data), ob: r.ob || '', ap: r.ap || '',
+      c, origem: c.origem || '', setor: r.s || c.setor || '', ausente,
+      matricula: c.matricula || '', nome: c.nome, funcao: nomeFuncao(r.f), inicio: c.admissao || '',
+      servico: ausente ? (motivo[r.st] || maiusculo(r.ob) || 'AFASTADO') : (c.equipe ? maiusculo(c.equipe) : maiusculo(r.ob)),
+      hh: r.hn || 0, empresa: empresaApropriacao(c),
     };
-  }).sort((x, y) => x.area.localeCompare(y.area) || x.subarea.localeCompare(y.subarea) || x.nome.localeCompare(y.nome));
-
-  const situacoes = ['presente', 'falta', 'atestado', 'folga', 'ferias', 'afastado'];
-  const linhaResumo = (titulo, lista) => [
-    titulo, ...situacoes.map((s) => lista.filter((l) => l.st === s).length), lista.length,
-    ...['hn', 'he50', 'he100', 'he'].map((k) => Math.round(lista.reduce((t, l) => t + l[k], 0) * 10) / 10),
-  ];
-  const filtros = [origem && (origem === 'Próprio' ? 'Próprios' : 'Terceiros'), classe].filter(Boolean).join(' · ');
-  const blob = gerarXlsx([
-    {
-      nome: 'Resumo',
-      titulo: `Efetivo do dia ${formatarData(data)} — resumo por categoria`,
-      subtitulos: [filtros ? `Filtro: ${filtros}` : 'Todos os colaboradores lançados no dia'],
-      larguras: [24, 11, 9, 11, 9, 9, 11, 14, 12, 12, 12, 12],
-      cabecalho: ['Categoria', 'Presentes', 'Faltas', 'Atestados', 'Folgas', 'Férias', 'Afastados', 'Efetivo total', 'Horas normais', 'Hora extra 50%', 'Hora extra 100%', 'Hora extra total'],
-      linhas: CATEGORIAS_MAO_DE_OBRA.map((k) => linhaResumo(k.titulo, linhas.filter((l) => l.categoria === k.titulo))),
-      total: linhaResumo('Total', linhas),
-    },
-    {
-      nome: 'Efetivo',
-      titulo: `Efetivo do dia ${formatarData(data)} — colaboradores`,
-      subtitulos: [`${linhas.length} colaborador(es) · ${linhas.filter((l) => l.st === 'presente').length} presente(s)`],
-      larguras: [12, 38, 30, 8, 22, 13, 20, 16, 22, 18, 11, 9, 9, 9, 9, 26, 20],
-      cabecalho: ['Matrícula', 'Nome', 'Função', 'MOD/MOI', 'Categoria', 'Origem', 'Empresa', 'Área', 'Subárea', 'Setor', 'Situação', 'HN', 'HE 50%', 'HE 100%', 'HE total', 'Observação', 'Apontador'],
-      linhas: linhas.map((l) => [l.matricula, l.nome, l.funcao, l.classe, l.categoria, l.origem, l.empresa, l.area, l.subarea, l.setor, l.situacao, l.hn, l.he50, l.he100, l.he, l.ob, l.ap]),
-      total: ['Total', '', '', '', '', '', '', '', '', '', '', ...['hn', 'he50', 'he100', 'he'].map((k) => Math.round(linhas.reduce((t, l) => t + (l[k] || 0), 0) * 10) / 10), '', ''],
-    },
-  ]);
+  });
+  const blob = gerarXlsxApropriacao({
+    nomeAba: data.replace(/-/g, ''),
+    titulo: tituloApropriacao('APROPRIAÇÃO DIÁRIA'),
+    direita: `${diaSemanaApropriacao(data)}\n${formatarData(data)}`,
+    secoes: secoesApropriacao(itens),
+  });
   baixarArquivo(blob, `efetivo-do-dia_${data}.xlsx`);
-  toast.sucesso('Efetivo exportado', `${formatarData(data)} · ${linhas.length} colaborador(es) · ${linhas.filter((l) => l.st === 'presente').length} presente(s)`);
+  const presentes = itens.filter((i) => !i.ausente).length;
+  toast.sucesso('Efetivo exportado', `${formatarData(data)} · ${itens.length} mobilizado(s) · ${presentes} presente(s)`);
 }
-
 function paginaPainel(app) {
   if (!estadoPainel.data) estadoPainel.data = dataPadraoPainel();
   const datas = datasApontadas();
@@ -11558,6 +11712,28 @@ function paginaLancamento(app) {
     }
   };
 
+  /** Zera o efetivo do dia: apaga os lancamentos gravados e as marcacoes nao gravadas de quem esta na lista filtrada. */
+  const zerarDia = async () => {
+    const alvo = visiveis();
+    const gravados = alvo.filter((l) => regsDia.has(l.id)).length;
+    const marcados = alvo.filter((l) => rascunho.has(l.id)).length;
+    if (!gravados && !marcados) { toast.info('Nada a zerar', `Não há efetivo lançado em ${formatarData(data)} para a lista.`); return; }
+    const ok = await confirmar({
+      titulo: `Zerar o efetivo de ${formatarData(data)}?`,
+      mensagem: `Apaga ${gravados} lançamento(s) gravado(s)${marcados ? ` e ${marcados} marcação(ões) não gravada(s)` : ''} deste dia${alvo.length < linhas.length ? ' (só quem está na lista filtrada)' : ''}. O dia volta a ficar sem lançamento. Até você salvar a base, dá para desfazer abrindo de novo o arquivo salvo.`,
+      textoConfirmar: 'Zerar efetivo',
+      perigo: true,
+    });
+    if (!ok) return;
+    const ids = new Set(alvo.map((l) => l.id));
+    const restantes = (apontamentos[data] || []).filter((r) => !ids.has(r.c));
+    if (restantes.length) apontamentos[data] = restantes; else delete apontamentos[data];
+    ids.forEach((id) => rascunho.delete(id));
+    if (gravados) sessao.marcarAlteracao();
+    toast.sucesso('Efetivo zerado', `${formatarData(data)}: ${gravados} lançamento(s) apagado(s). Salve a base em Controlador > Ferramentas.`);
+    app.navegar('lancamento');
+  };
+
   botaoGravar.addEventListener('click', async () => {
     const lista = visiveis().filter((l) => l.estado !== 'Lançado');
     if (!lista.length) { toast.info('Nada a gravar', 'Todos os colaboradores da lista já estão lançados.'); return; }
@@ -11599,6 +11775,7 @@ function paginaLancamento(app) {
         { texto: 'Copiar outro dia', icone: 'calendario', titulo: 'Escolher um dia lançado para copiar', onClick: copiarOutroDia },
         { texto: 'Todos presentes', icone: 'check', titulo: 'Marcar todos da lista como presentes', onClick: marcarTodosPresentes },
         { texto: 'Descartar alterações', icone: 'fechar', titulo: 'Desfazer o que ainda não foi gravado', separar: true, onClick: descartar },
+        { texto: 'Zerar efetivo do dia', icone: 'lixeira', titulo: 'Apagar os lançamentos deste dia (lista filtrada)', onClick: zerarDia },
       ]),
       botaoGravar,
   ]);
@@ -13250,6 +13427,24 @@ function categoriaMaoDeObra(c, funcaoId) {
   return indiceFuncao.get(funcaoId)?.classe === 'MOI' ? 'MOI' : 'MOD';
 }
 
+/** Quantitativo total acumulado ate a data: todo colaborador que ja entrou na obra (data de inicio ou
+ *  primeiro lancamento ate a data) e ainda nao foi desligado nela. So diminui com desligamento:
+ *  folga, falta, ferias, atestado e afastamento nao tiram ninguem da conta. Retorna { MOD, MOI, TER }. */
+function mobilizadosAte(data) {
+  const entrada = new Map();
+  datasApontadas().filter((d) => d <= data).forEach((d) => (apontamentos[d] || []).forEach((r) => {
+    if (!entrada.has(r.c)) entrada.set(r.c, d);
+  }));
+  const conta = { MOD: 0, MOI: 0, TER: 0 };
+  colaboradores.forEach((c) => {
+    const entrou = entrada.has(c.id) || (c.admissao && c.admissao <= data);
+    // a data do desligamento e o ultimo dia trabalhado: nesse dia ainda conta, sai no dia seguinte
+    const saiu = c.status === 'Desligado' && (!c.desligamento || c.desligamento < data);
+    if (entrou && !saiu) conta[categoriaMaoDeObra(c, c.funcaoId)] += 1;
+  });
+  return conta;
+}
+
 /** Soma por categoria (MOD / MOI / TER) num conjunto de dias, sem filtro de origem. */
 function resumoCategorias(datasLista) {
   const r = Object.fromEntries(CATEGORIAS_MAO_DE_OBRA.map((k) => [k.id, { dias: datasLista.length, presencas: 0, efetivo: 0, escalados: 0, falta: 0, atestado: 0, hh: 0, regs: [] }]));
@@ -13723,25 +13918,27 @@ function painelHorasExtrasPeriodo({ datasLista, origem, rotulo, modo, data }) {
     vazio: { titulo: 'Nenhuma hora extra no período', mensagem: 'Lance HE 50% / HE 100% no lançamento diário ou importe o arquivo de horas extras.' },
   });
   const arquivo = ehMes ? `fechamento-he-${competenciaDe(data)}` : `horas-extras-${inicio}-a-${fim}`;
-  // planilha de horas extras: Matricula, Nome, HE 50%, HE 100%, HE total + linha de TOTAL
+  // planilha de horas extras: modelo da apropriacao da obra + coluna HORA EXTRA (total 50% + 100%)
   const exportarPlanilhaHe = () => {
-    const linhas = tabela.obterFiltrados();
+    const pessoas = tabela.obterFiltrados();
+    if (!pessoas.length) { toast.aviso('Nenhuma hora extra', 'Não há colaborador com hora extra na lista.'); return; }
     const horas = (v) => arredondarHoras(Number(v) || 0);
-    const soma = (campo) => horas(linhas.reduce((s, p) => s + (Number(p[campo]) || 0), 0));
-    const colunasXls = [
-      { titulo: 'Matrícula', largura: 14, valor: (p) => p.matricula || '' },
-      { titulo: 'Nome do colaborador', largura: 40, valor: (p) => p.nome || '' },
-      { titulo: 'Hora extra 50%', largura: 16, valor: (p) => horas(p.he50) },
-      { titulo: 'Hora extra 100%', largura: 16, valor: (p) => horas(p.he100) },
-      { titulo: 'Total de horas extras', largura: 22, valor: (p) => horas(p.he) },
-    ];
-    exportarExcel(arquivo, 'Horas extras', colunasXls, linhas, {
-      titulo: ehMes ? `Fechamento de horas extras — ${rotulo}` : `Horas extras — ${rotulo}`,
-      subtitulos: [ehMes ? `Período de apontamento: ${formatarData(inicio)} a ${formatarData(fim)}` : `${formatarData(inicio)} a ${formatarData(fim)}`],
-      total: ['TOTAL', '', soma('he50'), soma('he100'), soma('he')],
+    const itens = pessoas.map((p) => ({
+      c: p.c, origem: p.c.origem || '', setor: p.c.setor || '', ausente: false,
+      matricula: p.matricula || '', nome: p.nome, funcao: p.funcao || nomeFuncao(p.c.funcaoId), inicio: p.c.admissao || '',
+      servico: p.c.equipe ? maiusculo(p.c.equipe) : '', hh: horas(p.hn), empresa: empresaApropriacao(p.c), he: horas(p.he),
+    }));
+    const blob = gerarXlsxApropriacao({
+      nomeAba: 'Horas extras',
+      titulo: tituloApropriacao(ehMes ? 'FECHAMENTO DE HORAS EXTRAS' : 'HORAS EXTRAS'),
+      direita: ehMes ? `${maiusculo(nomeCompetencia(competenciaDe(data)))}\n${formatarData(inicio)} A ${formatarData(fim)}` : `${formatarData(inicio)}\nA ${formatarData(fim)}`,
+      secoes: secoesApropriacao(itens, { comAusentes: false }),
+      comHe: true,
+      rotuloResumo: 'RESUMO DO PERÍODO',
     });
-  };
-  return criarPainel({
+    baixarArquivo(blob, `${arquivo}.xlsx`);
+    toast.sucesso('Horas extras exportadas', `${itens.length} colaborador(es) · ${formatarNumero(horas(itens.reduce((t, i) => t + i.he, 0)), 1)} h`);
+  };  return criarPainel({
     titulo: ehMes ? `Fechamento de horas extras — ${rotulo}` : `Horas extras — ${rotulo}`, icone: 'calendario', tema: 5,
     acoes: [{ texto: 'Excel', icone: 'download', variante: 'ghost', onClick: exportarPlanilhaHe }],
     conteudo: h('div', { class: 'ctc-stack' }, cabeca, nums, tabela.elemento),
@@ -14007,16 +14204,18 @@ function paginaGerencial(app) {
     centroSub: ehDia ? 'presentes' : 'média/dia',
     aoClicar: ehDia ? (f) => abrirDetalheCategoria(CATEGORIAS_MAO_DE_OBRA.find((k) => k.id === f.id), resumo[f.id], data) : null,
   });
-  // segunda pizza: quantitativo total da mao de obra (efetivo = todos os apontados, em qualquer situacao)
+  // primeira pizza: quantitativo total da mao de obra ACUMULADO ate o fim do periodo
+  // (todos que ja entraram na obra; so diminui com desligamento)
+  const mobilizados = mobilizadosAte(fim < hojeIso() ? fim : hojeIso());
   const fatiasEfetivo = cats.map((k) => {
-    const valor = resumo[k.id].efetivo / divisor;
-    return { id: k.id, nome: k.titulo, classe: CLASSE_SERIE[k.id], valor, texto: ehDia ? `${formatarNumero(valor)} no efetivo` : `${formatarNumero(valor, 1)} por dia` };
+    const valor = mobilizados[k.id];
+    return { id: k.id, nome: k.titulo, classe: CLASSE_SERIE[k.id], valor, texto: `${formatarNumero(valor)} na obra` };
   });
   const totalEfetivo = fatiasEfetivo.reduce((s, f) => s + f.valor, 0);
   const pizzaEfetivo = graficoPizza({
     fatias: fatiasEfetivo,
-    centro: formatarNumero(totalEfetivo, ehDia ? 0 : 1),
-    centroSub: ehDia ? 'efetivo total' : 'efetivo/dia',
+    centro: formatarNumero(totalEfetivo),
+    centroSub: 'na obra',
     aoClicar: ehDia ? (f) => abrirDetalheCategoria(CATEGORIAS_MAO_DE_OBRA.find((k) => k.id === f.id), resumo[f.id], data) : null,
   });
 
@@ -14052,7 +14251,7 @@ function paginaGerencial(app) {
       conteudo: h('div', { class: 'csd-dist' },
         h('div', { class: 'csd-dist__pizzas' },
           h('div', { class: 'csd-dist__pizza' },
-            h('div', { class: 'csd-dist__titulo' }, ehDia ? 'Quantitativo total da mão de obra' : 'Quantitativo total (média por dia)'),
+            h('div', { class: 'csd-dist__titulo', title: 'Todos que já entraram na obra até a data. Só diminui com desligamento (folga, falta, férias e afastamento continuam contando).' }, 'Quantitativo total da mão de obra'),
             totalEfetivo ? pizzaEfetivo : h('p', { class: 'ctc-text-sm ctc-text-muted' }, 'Sem efetivo no período.')),
           h('div', { class: 'csd-dist__pizza' },
             h('div', { class: 'csd-dist__titulo' }, ehDia ? 'Presentes' : 'Presentes (média por dia)'),
@@ -15557,7 +15756,7 @@ function mostrarEntrada() {
       /* base em branco do botao "Iniciar controle": mesma estrutura, sem nenhum registro */
       criarBaseNova: () => ({ ...criarBaseVazia(FORMATO_BASE), dados: dadosVazios() }),
       textoBaseInicial: 'Nenhuma base importada: será usada a base de demonstração com dados fictícios. Para começar a base real, use "Iniciar controle" e depois Cadastros e base > Importação.',
-      rodape: `Controle de Efetivo v${VERSAO_APP} · CTC App Standard v1.11.3 — entrada pelo Portal KZ; versões na nuvem do Controle de Efetivo (Firebase próprio).`,
+      rodape: `Controle de Efetivo v${VERSAO_APP} · CTC App Standard v1.11.3 — offline: a base fica no arquivo JSON e os perfis controlam o uso, não substituem segurança de rede.`,
       onAjuda: abrirAjuda,
       portal: acessoPortal,
       onSairPortal: PORTAL_KZ.exigir ? sairDoPortal : undefined,
@@ -15670,8 +15869,7 @@ async function conferirAcessoPortal(usuario) {
     return null;
   }
   try { localStorage.setItem('kz-portal-obra', obra); } catch (erro) { /* sem armazenamento local */ }
-  /* caminho fixo obras/{obra}/controle-efetivo: o codigo do controle no Portal pode ser outro, e as regras do Firebase do efetivo so liberam esse nome */
-  armazenamento = criarNuvemEfetivo(obra);
+  armazenamento = criarArmazenamentoObra({ obra, controle: acesso.controle });
   return { nome: acesso.nome, email: usuario.email, papel: acesso.papel, obra: acesso.obra.sigla || obra };
 }
 
