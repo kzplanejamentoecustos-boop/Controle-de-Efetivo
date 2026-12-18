@@ -2448,7 +2448,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* --- Cara de aplicativo (v1.7 do app, aprovada pelo usuario em 09/12/2026) ---
-   Computador (acima de 1024 px): menu lateral fixo, cabecalho compacto, sem o botao "Menu".
+   Computador: botao "Menu" do padrao abrindo a cascata (v1.35.0; antes era menu lateral fixo).
    Celular/tablet (ate 1024 px): botao "Menu" do padrao + barra de atalhos fixa no rodape.
    Tela de abertura com a logo ao entrar. */
 :root {
@@ -2461,11 +2461,8 @@ body { background: var(--ctc-color-bg); }
 .ctc-header__logo { background: var(--ctc-white); border-radius: 10px; padding: 4px 10px; }
 .ctc-header__logo img { object-fit: contain; }
 
-/* Itens do menu com cara de app: cantos arredondados, ativo com destaque amarelo */
+/* Itens do menu com cantos arredondados (cores e item aberto: as do menu em botao do padrao) */
 .ctc-sidebar__item { border-radius: 10px; }
-.ctc-sidebar__item.is-active,
-.ctc-sidebar__item[aria-current="page"] { background: rgba(255, 255, 255, .12); color: var(--ctc-white); box-shadow: inset 3px 0 0 var(--csd-acento); }
-.ctc-sidebar__label { text-transform: uppercase; letter-spacing: .6px; font-size: 10px; color: rgba(255, 255, 255, .45); }
 
 /* Tela inicial (escolha de base e perfil) sobre fundo da marca */
 .ctc-landing { background: linear-gradient(160deg, var(--ctc-brand-900) 0%, var(--ctc-brand-950) 100%); }
@@ -2473,36 +2470,7 @@ body { background: var(--ctc-color-bg); }
 .ctc-landing__logo { background: transparent; }
 .ctc-landing__logo img { max-height: 64px; max-width: 240px; }
 
-@media (min-width: 1025px) {
-  .ctc-app--menu-botao {
-    --ctc-header-h: 64px;
-    grid-template-columns: 236px minmax(0, 1fr);
-    grid-template-areas:
-      "header header"
-      "sidebar main";
-  }
-  .ctc-app--menu-botao .ctc-header { gap: var(--ctc-sp-4); padding: 0 var(--ctc-sp-5) 0 var(--ctc-sp-3); }
-  .ctc-app--menu-botao .ctc-header__brand-stack { width: auto; flex-direction: row; align-items: center; }
-  .ctc-app--menu-botao .ctc-header__brand-stack .ctc-header__logo { width: 132px; height: 44px; padding: 5px 10px; }
-  .ctc-app--menu-botao .ctc-header__menu-toggle { display: none; }
-  .ctc-app--menu-botao .ctc-header__title { font-size: 17px; }
-  .ctc-app--menu-botao .ctc-sidebar {
-    display: block;
-    grid-area: sidebar;
-    position: sticky;
-    top: var(--ctc-header-h);
-    left: auto !important;
-    width: auto;
-    height: calc(100vh - var(--ctc-header-h));
-    max-height: none;
-    padding: var(--ctc-sp-4) var(--ctc-sp-2);
-    border: 0;
-    border-radius: 0;
-    box-shadow: inset -1px 0 0 rgba(255, 255, 255, .06);
-    animation: none;
-    z-index: var(--ctc-z-sidebar);
-  }
-}
+/* v1.35.0: sem a faixa lateral fixa no computador; vale o botao "Menu" do padrao, que abre a cascata */
 
 /* Barra de atalhos (celular/tablet) */
 .csd-tabbar { display: none; }
@@ -7141,12 +7109,15 @@ function abrirEditorCabecalho({ identidade = {}, onSalvar } = {}) {
  *     onSair: () => { ... },             // trocar perfil / voltar a tela de entrada
  *     abasExtras: [{ id, texto, conteudo }],
  *     portal: { nome, email },           // v1.9.0: entrou pelo Portal KZ -> salvamentos sem pedir senha de novo
+ *     aba: 'sessao',                     // aba que abre primeiro (padrao: Ferramentas)
+ *     semJanela: true,                   // devolve { salvarNaNuvem, salvarNaBaseExistente, exportarArquivo } sem abrir a janela
+ *     logo,                              // logo do carregamento ao salvar quando a base nao tiver logo
  *   })
  * Os dois salvamentos em versao pedem login e senha de novo antes de abrir.
  */
 function abrirPainelControlador({
   sessao, titulo = 'Controlador', prefixoArquivo = 'base', obterBaseParaSalvar, armazenamento, administrador,
-  onEditarCabecalho, onSair, abasExtras = [], portal = null,
+  onEditarCabecalho, onSair, abasExtras = [], portal = null, logo, aba, semJanela = false,
 } = {}) {
   let modal = null;
   let abas = null;
@@ -7176,7 +7147,7 @@ function abrirPainelControlador({
     });
   }
 
-  const logoDaBase = () => ((obterBaseParaSalvar() || {}).identidade || {}).logo;
+  const logoDaBase = () => ((obterBaseParaSalvar() || {}).identidade || {}).logo || logo;
 
   async function salvarNaNuvem() {
     const quem = await confirmarAcesso('salvar na nuvem');
@@ -7314,6 +7285,9 @@ function abrirPainelControlador({
     return h('div', { class: 'ctc-stack' }, tabela, painelSaida());
   }
 
+  /* semJanela: devolve so as acoes (usadas pelos itens do menu), sem abrir a janela */
+  if (semJanela) return { salvarNaNuvem, salvarNaBaseExistente, exportarArquivo };
+
   abas = criarAbas({
     abas: [
       { id: 'ferramentas', texto: 'Ferramentas', conteudo: ferramentas },
@@ -7324,6 +7298,7 @@ function abrirPainelControlador({
 
   modal = criarModal({ titulo, tamanho: 'lg', destruirAoFechar: true, conteudo: abas.elemento });
   modal.abrir();
+  if (aba) abas.ativar(aba);
   return modal;
 }
 
@@ -8392,7 +8367,7 @@ function abrirPainelSessao({ perfil, descricao = '', abasExtras = [], onSair, on
 /* ===== app.js ===== */
 /* =============================================================================
    CSD — Controle de Efetivo (RH) — app.js
-   Versao: 1.33.1 (Salvamento na nuvem comprimido e em partes: sem o limite de 900 KB por salvamento) / 1.32.1 (Quantitativo total da mao de obra acumulado: todos que ja entraram na obra, so diminui com desligamento) / 1.32.0 (planilha do efetivo do dia e de horas extras no modelo da Apropriacao diaria da obra; Preencher > Zerar efetivo do dia) / 1.31.0 (CTC App Standard v1.11.3 offline: biblioteca nova (design-system 1.9.0 + bloco CSD, componentes 1.11.0, acesso-kz 1.7.0), tela de entrada Rev135, aceite de Privacidade e Termos ao entrar, boas-vindas, Sair/Trocar no menu, Portal KZ pronto e desligado; planilhas no padrao (titulo, identificacao, cabecalho azul com filtro, zebra, datas e numeros BR, Total, impressao). Anterior 1.30.1: um botao Equipes e sem Excel no Efetivo por setor. Anterior 1.30.0: equipes criadas no app, ordem na equipe, graficos invertidos, HE com rolagem. Anterior 1.29.0: aviso de ASO com mensagem padrao por colaborador, registro de quem ja foi avisado e botao Enviar aviso de ASO. Anterior 1.28.0: Distribuicao da mao de obra com 2 pizzas: presentes e quantitativo total (efetivo). Anterior 1.27.0: cores padronizadas pela Skill CTC, visual sobrio: paineis so em azul e slate. Anterior 1.26.3: HE do mes vigente tambem na arvore de setores; mes vigente = mes do calendario da data (dia 1 ao ultimo dia). Anterior 1.26.2: ranking e fechamento de horas extras sempre do mes de apontamento vigente, em Dia/Semana/Mes. Anterior 1.26.1: horas extras em horas.minutos (5,49 = 5h49) detectadas e convertidas; apos importar total do periodo o Painel abre no Mes. Anterior 1.26.0: importacao de horas extras por mes de apontamento (20 a 19): linhas fora do periodo nao entram, linhas sem data viram total do periodo (horasExtrasMes). Anterior 1.25.1: planilha de horas extras: matricula, nome, HE 50%, HE 100%, total e linha TOTAL. Anterior 1.25.0: HE 50% / HE 100% / total; mes de apontamento de 20 a 19; fechamento de horas extras. Anterior: barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
+   Versao: 1.35.0 (Menu do padrao: botao Menu sob a logo abrindo a cascata; ferramentas do Controlador no menu, sem o botao Controlador no cabecalho) / 1.34.0 (Pagina Controlador no menu: logo e nome do controle) / 1.33.2 (Logo da CSD no carregamento ao salvar quando a base nao tem logo, como no Controle de Custos) / 1.33.1 (Salvamento na nuvem comprimido e em partes: sem o limite de 900 KB por salvamento) / 1.32.1 (Quantitativo total da mao de obra acumulado: todos que ja entraram na obra, so diminui com desligamento) / 1.32.0 (planilha do efetivo do dia e de horas extras no modelo da Apropriacao diaria da obra; Preencher > Zerar efetivo do dia) / 1.31.0 (CTC App Standard v1.11.3 offline: biblioteca nova (design-system 1.9.0 + bloco CSD, componentes 1.11.0, acesso-kz 1.7.0), tela de entrada Rev135, aceite de Privacidade e Termos ao entrar, boas-vindas, Sair/Trocar no menu, Portal KZ pronto e desligado; planilhas no padrao (titulo, identificacao, cabecalho azul com filtro, zebra, datas e numeros BR, Total, impressao). Anterior 1.30.1: um botao Equipes e sem Excel no Efetivo por setor. Anterior 1.30.0: equipes criadas no app, ordem na equipe, graficos invertidos, HE com rolagem. Anterior 1.29.0: aviso de ASO com mensagem padrao por colaborador, registro de quem ja foi avisado e botao Enviar aviso de ASO. Anterior 1.28.0: Distribuicao da mao de obra com 2 pizzas: presentes e quantitativo total (efetivo). Anterior 1.27.0: cores padronizadas pela Skill CTC, visual sobrio: paineis so em azul e slate. Anterior 1.26.3: HE do mes vigente tambem na arvore de setores; mes vigente = mes do calendario da data (dia 1 ao ultimo dia). Anterior 1.26.2: ranking e fechamento de horas extras sempre do mes de apontamento vigente, em Dia/Semana/Mes. Anterior 1.26.1: horas extras em horas.minutos (5,49 = 5h49) detectadas e convertidas; apos importar total do periodo o Painel abre no Mes. Anterior 1.26.0: importacao de horas extras por mes de apontamento (20 a 19): linhas fora do periodo nao entram, linhas sem data viram total do periodo (horasExtrasMes). Anterior 1.25.1: planilha de horas extras: matricula, nome, HE 50%, HE 100%, total e linha TOTAL. Anterior 1.25.0: HE 50% / HE 100% / total; mes de apontamento de 20 a 19; fechamento de horas extras. Anterior: barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
    1.1.0: Visao gerencial
    1.0.0: Etapa 5 - perfis de acesso
    0.4.0: Etapa 4 - indicadores
@@ -8468,7 +8443,7 @@ const NOME_PERFIL = { controlador: 'Controlador (RH / Apontador)', visualizador:
 const sessao = criarSessao();
 let baseDemonstrativa = false;   // true quando nenhum JSON foi importado
 let appAtual = null;             // aplicativo montado (para navegar apos importar)
-const VERSAO_APP = '1.33.1';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
+const VERSAO_APP = '1.35.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
 
 /**
  * Acesso pelo Portal KZ (fluxo de abertura do Grupo CSD, CTC App Standard v1.11.3).
@@ -15679,31 +15654,124 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
     sair();
   };
 
-  const botaoControlador = criarBotaoSessao({
+  /* Logo e nome do controle: usados pelo editor do painel e pela pagina Controlador do menu */
+  const aplicarIdentidade = (nova) => {
+    identidade = { ...identidade, ...nova };
+    app.cabecalho.definirTitulo(identidade.titulo);
+    app.cabecalho.definirSubtitulo(subtituloCabecalho());
+    app.cabecalho.definirLogo(identidade.logo || MARCA.logo);
+    sessao.marcarAlteracao();
+    toast.sucesso('Logo e nome atualizados', 'Salve a base para gravar a alteração.');
+  };
+
+  const opcoesControlador = () => ({
     sessao,
-    texto: 'Controlador',
-    onClick: () => abrirPainelControlador({
-      sessao,
-      titulo: `Controlador — ${usuario ? usuario.nome : NOME_PERFIL[perfil]}`,
-      prefixoArquivo: FORMATO_BASE,
-      obterBaseParaSalvar,
-      armazenamento,
-      administrador: ADMINISTRADOR,
-      portal: acessoPortal,
-      onEditarCabecalho: () => abrirEditorCabecalho({
-        identidade,
-        onSalvar: (nova) => {
-          identidade = { ...identidade, ...nova };
-          app.cabecalho.definirTitulo(identidade.titulo);
-          app.cabecalho.definirSubtitulo(subtituloCabecalho());
-          app.cabecalho.definirLogo(identidade.logo || MARCA.logo);
-          sessao.marcarAlteracao();
-          toast.sucesso('Cabeçalho atualizado', 'Salve a base para gravar a alteração.');
-        },
-      }),
-      onSair: sair,
-    }),
+    titulo: `Controlador — ${usuario ? usuario.nome : NOME_PERFIL[perfil]}`,
+    prefixoArquivo: FORMATO_BASE,
+    obterBaseParaSalvar,
+    armazenamento,
+    administrador: ADMINISTRADOR,
+    portal: acessoPortal,
+    logo: MARCA.logo,
+    onEditarCabecalho: () => abrirEditorCabecalho({ identidade, onSalvar: aplicarIdentidade }),
+    onSair: sair,
   });
+  const abrirControlador = (aba) => abrirPainelControlador({ ...opcoesControlador(), aba });
+
+  /* Ferramentas do Controlador no menu (v1.35.0: sem o botao Controlador no cabecalho) */
+  const ACOES_MENU = {
+    'ctl-nuvem': () => abrirPainelControlador({ ...opcoesControlador(), semJanela: true }).salvarNaNuvem(),
+    'ctl-existente': () => abrirPainelControlador({ ...opcoesControlador(), semJanela: true }).salvarNaBaseExistente(),
+    'ctl-json': () => abrirPainelControlador({ ...opcoesControlador(), semJanela: true }).exportarArquivo(),
+    'ctl-cabecalho': () => abrirEditorCabecalho({ identidade, onSalvar: aplicarIdentidade }),
+    'ctl-sessao': () => abrirControlador('sessao'),
+  };
+  /* Botao Salvar a direita: salva na nuvem e mostra quantas alteracoes ainda nao foram salvas */
+  const botaoSalvar = perfil === 'visualizador' ? null : (() => {
+    const botao = criarBotao({ texto: 'Salvar', icone: 'upload', variante: 'outline', contador: 0, onClick: () => ACOES_MENU['ctl-nuvem']() });
+    const contador = botao.querySelector('.ctc-btn__count');
+    const atualizar = ({ alteracoes }) => {
+      contador.textContent = String(alteracoes);
+      contador.classList.toggle('ctc-hidden', !alteracoes);
+      botao.title = alteracoes ? `Salvar na nuvem — ${alteracoes} alteração(ões) não salva(s)` : 'Salvar na nuvem';
+    };
+    atualizar(sessao.obter());
+    sessao.assinar(atualizar);
+    return botao;
+  })();
+
+  const aoNavegarMenu = (id) => {
+    if (!ACOES_MENU[id]) return;
+    const atual = app.paginaAtual();
+    if (atual) app.menu.definirAtivo(atual);
+    app.alternarMenu(false);
+    ACOES_MENU[id]();
+  };
+  const itensControlador = perfil === 'visualizador'
+    ? [{ id: 'ctl-sessao', texto: 'Sessão e trocar perfil', icone: 'usuario' }]
+    : [
+      { id: 'ctl-nuvem', texto: 'Salvar na nuvem', icone: 'upload' },
+      { id: 'ctl-existente', texto: 'Salvar na base existente', icone: 'salvar' },
+      { id: 'ctl-json', texto: 'Exportar arquivo JSON', icone: 'download' },
+      { id: 'controlador', texto: 'Logo e nome', icone: 'editar' },
+      { id: 'ctl-cabecalho', texto: 'Cabeçalho (título e subtítulo)', icone: 'documento' },
+      { id: 'ctl-sessao', texto: 'Sessão e trocar perfil', icone: 'usuario' },
+    ];
+
+  /* Pagina "Controlador" do menu: logo e nome do controle (Controlador e Administrador) */
+  const paginaControlador = () => {
+    if (perfil === 'visualizador') {
+      return criarAlerta({ tipo: 'warning', titulo: 'Sem permissão para esta página', mensagem: 'O perfil Visualizador não altera a logo nem o nome do controle. Use o menu para voltar.' });
+    }
+    let logo = identidade.logo || null;
+    const previa = h('div', { class: 'ctc-landing__logo' });
+    const entradaImagem = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/gif,image/webp,image/svg+xml', class: 'ctc-hidden', tabindex: '-1', 'aria-hidden': 'true' });
+    const botaoRemover = criarBotao({ texto: 'Remover logo', icone: 'lixeira', variante: 'ghost', tamanho: 'sm', onClick: () => { logo = null; atualizarPrevia(); } });
+    const atualizarPrevia = () => {
+      previa.replaceChildren(conteudoLogo(logo || MARCA.logo));
+      botaoRemover.disabled = !logo;
+    };
+    entradaImagem.addEventListener('change', async () => {
+      const arquivo = entradaImagem.files[0];
+      entradaImagem.value = '';
+      if (!arquivo) return;
+      try {
+        logo = await lerImagemComoDataURL(arquivo);
+        atualizarPrevia();
+      } catch (erro) {
+        toast.erro('Imagem não carregada', erro.message);
+      }
+    });
+    const formulario = criarFormulario({
+      colunas: 1,
+      semBotoes: true,
+      valores: { titulo: identidade.titulo || '' },
+      campos: [{ nome: 'titulo', rotulo: 'Nome do controle', dica: 'Aparece no cabeçalho, nas boas-vindas e no menu.', obrigatorio: true, regras: { maxCaracteres: 60 } }],
+      onEnviar: ({ titulo }) => aplicarIdentidade({ logo, titulo }),
+    });
+    atualizarPrevia();
+    return [
+      criarPainel({
+        titulo: 'Logo e nome do controle',
+        icone: 'editar',
+        conteudo: [
+          h('div', { class: 'ctc-stack' },
+            h('div', { class: 'ctc-cluster' },
+              previa,
+              h('div', { class: 'ctc-stack' },
+                criarBotao({ texto: 'Importar logo', icone: 'upload', variante: 'outline', tamanho: 'sm', onClick: () => entradaImagem.click() }),
+                botaoRemover,
+                h('div', { class: 'ctc-text-xs ctc-text-muted' }, 'PNG, JPG, GIF, WEBP ou SVG. Sem logo própria, vale a logo da CSD.')),
+              entradaImagem),
+            formulario.elemento,
+            h('div', { class: 'ctc-cluster' },
+              criarBotao({ texto: 'Aplicar', icone: 'check', variante: 'primary', onClick: () => formulario.enviar() }),
+              criarBotao({ texto: 'Salvar na nuvem', icone: 'salvar', variante: 'outline', onClick: ACOES_MENU['ctl-nuvem'] })),
+            h('div', { class: 'ctc-text-xs ctc-text-muted' }, 'Aplicar muda a tela na hora. Para gravar na base, use Salvar na nuvem (ou Exportar arquivo JSON no painel).')),
+        ],
+      }).elemento,
+    ];
+  };
 
   // Barra de atalhos (celular/tablet): as paginas mais usadas + botao que abre o menu completo
   const barraAtalhos = criarBarraAtalhos([
@@ -15732,8 +15800,8 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
       usuario: PAPEIS_EFETIVO[acessoSessao.papel],
       acoes: [
         { texto: 'Ajuda', icone: 'info', variante: 'outline', onClick: abrirAjuda },
-        botaoControlador,
-      ],
+        botaoSalvar,
+      ].filter(Boolean),
     },
     menu: {
       /* o menu mostra so o que o papel pode usar; paginaPara() bloqueia acesso direto pela URL */
@@ -15747,8 +15815,13 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
             apontador ? null : { id: 'documentacao', texto: 'Documentação e Segurança', icone: 'alerta' },
           ].filter(Boolean),
         },
+        {
+          titulo: 'Controlador',
+          itens: [{ id: 'grupo-controlador', texto: 'Controlador', icone: 'configuracao', itens: itensControlador }],
+        },
       ].filter(Boolean),
       rodape: `Controle de Efetivo v${VERSAO_APP}`,
+      onNavegar: aoNavegarMenu,
     },
     paginas: envolverPaginas({
       gerencial: paginaPara(LEITURA, { titulo: 'Visão gerencial', caminho: ['Principal'], render: paginaGerencial }),
@@ -15777,6 +15850,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
       correcoes: paginaPara(['rh'], { titulo: 'Correções da base', caminho: ['Base de dados'], render: paginaCorrecoes }),
       perfis: paginaPara(['rh'], { titulo: 'Perfis de acesso', caminho: ['Cadastros'], render: paginaPerfis }),
       importacao: paginaPara(['rh'], { titulo: 'Importação de planilha', caminho: ['Base de dados'], render: paginaImportacao }),
+      controlador: { titulo: 'Controlador — logo e nome', caminho: ['Configuração'], render: paginaControlador },
     }, (id) => barraAtalhos.marcar(id)),
     paginaInicial: apontador ? 'painel' : 'gerencial',
     somenteLeitura: perfil === 'visualizador',
