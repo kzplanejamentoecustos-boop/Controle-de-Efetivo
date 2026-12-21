@@ -2977,6 +2977,45 @@ button.csd-legenda__item:hover { background: var(--ctc-brand-50); }
 .csd-linha.is-lider.is-antes { box-shadow: inset 3px 0 0 var(--csd-acento), inset 0 3px 0 var(--ctc-brand-600); }
 .csd-linha.is-lider.is-depois { box-shadow: inset 3px 0 0 var(--csd-acento), inset 0 -3px 0 var(--ctc-brand-600); }
 
+/* v1.38.0 — Lancamento diario > Adicionar efetivo: opcoes em caixas (como o "Copiar informacoes" do RDO) */
+.csd-campo-rot { display: block; margin-bottom: var(--ctc-sp-1); font-weight: var(--ctc-fw-bold); color: var(--ctc-color-text); }
+.csd-obrig { color: var(--ctc-danger-600, #dc2626); }
+.csd-op-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ctc-sp-3); }
+.csd-op { display: flex; align-items: center; gap: var(--ctc-sp-2); min-height: 56px; padding: var(--ctc-sp-3); border: 2px solid transparent; border-radius: var(--ctc-radius-md); background: var(--ctc-neutral-100); cursor: pointer; font-weight: var(--ctc-fw-semibold, 600); color: var(--ctc-color-text); }
+.csd-op:hover { background: var(--ctc-neutral-200); }
+.csd-op.is-on { border-color: var(--csd-marinho, #1e3a5f); background: #eef4fb; }
+.csd-op.is-off { cursor: default; opacity: .6; }
+.csd-op.is-off:hover { background: var(--ctc-neutral-100); }
+.csd-op input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--csd-marinho, #1e3a5f); }
+.csd-op__txt { flex: 1; min-width: 0; }
+.csd-op__txt small { display: block; margin-top: 2px; font-weight: 400; font-size: var(--ctc-fs-xs); color: var(--ctc-color-text-muted); }
+.csd-op__seta { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--ctc-radius-sm); background: #fff; color: var(--ctc-color-text); cursor: pointer; }
+.csd-op__seta svg { transition: transform .2s ease; }
+.csd-op__seta.is-aberta svg { transform: rotate(180deg); }
+.csd-op-extra { display: grid; gap: var(--ctc-sp-2); padding: var(--ctc-sp-3); border: 1px solid var(--ctc-color-border); border-radius: var(--ctc-radius-md); background: var(--ctc-neutral-50); }
+.csd-op-extra__nums { display: flex; flex-wrap: wrap; gap: var(--ctc-sp-1); }
+.csd-depara { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--ctc-sp-2); color: var(--csd-marinho, #1e3a5f); }
+.csd-depara__dia { padding: var(--ctc-sp-2); border: 1px solid var(--ctc-color-border); border-radius: var(--ctc-radius-md); background: #fff; text-align: center; }
+.csd-depara__dia small { display: block; font-size: var(--ctc-fs-xs); color: var(--ctc-color-text-muted); }
+.csd-depara__dia strong { font-size: 15px; }
+.csd-dz-rodape { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--ctc-sp-3); padding-top: var(--ctc-sp-3); border-top: 1px solid var(--ctc-color-border); }
+@media (max-width: 640px) { .csd-op-grid { grid-template-columns: 1fr; } }
+
+/* v1.38.0 — Deslizar para confirmar (modelo Azul CTC): trilho marinho, bolinha amarela, mola ao soltar antes do fim */
+.csd-dz { --csd-dz-h: 54px; --csd-dz-pad: 5px; position: relative; height: var(--csd-dz-h); overflow: hidden; border-radius: 999px; background: #1e3a5f; box-shadow: inset 0 2px 8px rgba(0, 0, 0, .35); user-select: none; touch-action: none; }
+.csd-dz__fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px; background: linear-gradient(90deg, #2c5282, #3b6aa8); }
+.csd-dz__txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; padding-left: var(--csd-dz-h); font-weight: 600; font-size: 15px; pointer-events: none; background-image: linear-gradient(90deg, #cbd5e1 0%, #cbd5e1 40%, #fbbf24 50%, #cbd5e1 60%, #cbd5e1 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: csd-dz-brilho 2.2s linear infinite; }
+@keyframes csd-dz-brilho { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.csd-dz__knob { position: absolute; top: var(--csd-dz-pad); left: var(--csd-dz-pad); display: grid; place-items: center; width: calc(var(--csd-dz-h) - 2 * var(--csd-dz-pad)); height: calc(var(--csd-dz-h) - 2 * var(--csd-dz-pad)); padding: 0; border: 0; border-radius: 50%; background: #fbbf24; color: #1e3a5f; box-shadow: 0 3px 12px rgba(0, 0, 0, .35); cursor: grab; outline-offset: 3px; }
+.csd-dz__knob:active { cursor: grabbing; }
+.csd-dz.is-mola .csd-dz__knob, .csd-dz.is-mola .csd-dz__fill { transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), width .55s cubic-bezier(.34, 1.56, .64, 1); }
+.csd-dz.is-ok .csd-dz__fill { width: 100% !important; background: #16a34a; }
+.csd-dz.is-ok .csd-dz__txt { color: #fff; background: none; animation: none; }
+.csd-dz.is-off { opacity: .45; }
+.csd-dz.is-off .csd-dz__knob { cursor: not-allowed; }
+@media (max-width: 480px) { .csd-dz__txt { font-size: 13px; padding-left: calc(var(--csd-dz-h) - 4px); } .csd-dz-rodape { gap: var(--ctc-sp-2); } }
+@media (prefers-reduced-motion: reduce) { .csd-dz__txt { animation: none; } .csd-dz.is-mola .csd-dz__knob, .csd-dz.is-mola .csd-dz__fill { transition: none; } }
+
 </style>
 </head>
 <body>
@@ -8436,7 +8475,7 @@ function abrirPainelSessao({ perfil, descricao = '', abasExtras = [], onSair, on
 /* ===== app.js ===== */
 /* =============================================================================
    CSD — Controle de Efetivo (RH) — app.js
-   Versao: 1.37.0 (Menu > Controlador > Configuracoes avancadas no formato do Controle de Custos: abas Ferramentas (Importar, Carregar JSON, Salvar), Atalhos (cadastros e teclas) e Parametros (jornada, dias sem apontamento, empresas proprias)) / 1.36.0 (Padroes do Controle de Custos: Configuracoes da Obra (logo, titulo, subtitulo, obra, local, periodo do contrato e prazo) numa janela so; tela de entrada com a logo completa da CSD e o cartao Novo projeto; Modo Ajuda; Ctrl+S salva; Ctrl+Z desfaz as ultimas 30 alteracoes) / 1.35.0 (Menu do padrao: botao Menu sob a logo abrindo a cascata; ferramentas do Controlador no menu, sem o botao Controlador no cabecalho) / 1.34.0 (Pagina Controlador no menu: logo e nome do controle) / 1.33.2 (Logo da CSD no carregamento ao salvar quando a base nao tem logo, como no Controle de Custos) / 1.33.1 (Salvamento na nuvem comprimido e em partes: sem o limite de 900 KB por salvamento) / 1.32.1 (Quantitativo total da mao de obra acumulado: todos que ja entraram na obra, so diminui com desligamento) / 1.32.0 (planilha do efetivo do dia e de horas extras no modelo da Apropriacao diaria da obra; Preencher > Zerar efetivo do dia) / 1.31.0 (CTC App Standard v1.11.3 offline: biblioteca nova (design-system 1.9.0 + bloco CSD, componentes 1.11.0, acesso-kz 1.7.0), tela de entrada Rev135, aceite de Privacidade e Termos ao entrar, boas-vindas, Sair/Trocar no menu, Portal KZ pronto e desligado; planilhas no padrao (titulo, identificacao, cabecalho azul com filtro, zebra, datas e numeros BR, Total, impressao). Anterior 1.30.1: um botao Equipes e sem Excel no Efetivo por setor. Anterior 1.30.0: equipes criadas no app, ordem na equipe, graficos invertidos, HE com rolagem. Anterior 1.29.0: aviso de ASO com mensagem padrao por colaborador, registro de quem ja foi avisado e botao Enviar aviso de ASO. Anterior 1.28.0: Distribuicao da mao de obra com 2 pizzas: presentes e quantitativo total (efetivo). Anterior 1.27.0: cores padronizadas pela Skill CTC, visual sobrio: paineis so em azul e slate. Anterior 1.26.3: HE do mes vigente tambem na arvore de setores; mes vigente = mes do calendario da data (dia 1 ao ultimo dia). Anterior 1.26.2: ranking e fechamento de horas extras sempre do mes de apontamento vigente, em Dia/Semana/Mes. Anterior 1.26.1: horas extras em horas.minutos (5,49 = 5h49) detectadas e convertidas; apos importar total do periodo o Painel abre no Mes. Anterior 1.26.0: importacao de horas extras por mes de apontamento (20 a 19): linhas fora do periodo nao entram, linhas sem data viram total do periodo (horasExtrasMes). Anterior 1.25.1: planilha de horas extras: matricula, nome, HE 50%, HE 100%, total e linha TOTAL. Anterior 1.25.0: HE 50% / HE 100% / total; mes de apontamento de 20 a 19; fechamento de horas extras. Anterior: barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
+   Versao: 1.38.0 (Lancamento diario: botao Adicionar efetivo junta Copiar dia anterior e Copiar outro dia numa janela, com confirmacao por deslizar) / 1.37.0 (Menu > Controlador > Configuracoes avancadas no formato do Controle de Custos: abas Ferramentas (Importar, Carregar JSON, Salvar), Atalhos (cadastros e teclas) e Parametros (jornada, dias sem apontamento, empresas proprias)) / 1.36.0 (Padroes do Controle de Custos: Configuracoes da Obra (logo, titulo, subtitulo, obra, local, periodo do contrato e prazo) numa janela so; tela de entrada com a logo completa da CSD e o cartao Novo projeto; Modo Ajuda; Ctrl+S salva; Ctrl+Z desfaz as ultimas 30 alteracoes) / 1.35.0 (Menu do padrao: botao Menu sob a logo abrindo a cascata; ferramentas do Controlador no menu, sem o botao Controlador no cabecalho) / 1.34.0 (Pagina Controlador no menu: logo e nome do controle) / 1.33.2 (Logo da CSD no carregamento ao salvar quando a base nao tem logo, como no Controle de Custos) / 1.33.1 (Salvamento na nuvem comprimido e em partes: sem o limite de 900 KB por salvamento) / 1.32.1 (Quantitativo total da mao de obra acumulado: todos que ja entraram na obra, so diminui com desligamento) / 1.32.0 (planilha do efetivo do dia e de horas extras no modelo da Apropriacao diaria da obra; Preencher > Zerar efetivo do dia) / 1.31.0 (CTC App Standard v1.11.3 offline: biblioteca nova (design-system 1.9.0 + bloco CSD, componentes 1.11.0, acesso-kz 1.7.0), tela de entrada Rev135, aceite de Privacidade e Termos ao entrar, boas-vindas, Sair/Trocar no menu, Portal KZ pronto e desligado; planilhas no padrao (titulo, identificacao, cabecalho azul com filtro, zebra, datas e numeros BR, Total, impressao). Anterior 1.30.1: um botao Equipes e sem Excel no Efetivo por setor. Anterior 1.30.0: equipes criadas no app, ordem na equipe, graficos invertidos, HE com rolagem. Anterior 1.29.0: aviso de ASO com mensagem padrao por colaborador, registro de quem ja foi avisado e botao Enviar aviso de ASO. Anterior 1.28.0: Distribuicao da mao de obra com 2 pizzas: presentes e quantitativo total (efetivo). Anterior 1.27.0: cores padronizadas pela Skill CTC, visual sobrio: paineis so em azul e slate. Anterior 1.26.3: HE do mes vigente tambem na arvore de setores; mes vigente = mes do calendario da data (dia 1 ao ultimo dia). Anterior 1.26.2: ranking e fechamento de horas extras sempre do mes de apontamento vigente, em Dia/Semana/Mes. Anterior 1.26.1: horas extras em horas.minutos (5,49 = 5h49) detectadas e convertidas; apos importar total do periodo o Painel abre no Mes. Anterior 1.26.0: importacao de horas extras por mes de apontamento (20 a 19): linhas fora do periodo nao entram, linhas sem data viram total do periodo (horasExtrasMes). Anterior 1.25.1: planilha de horas extras: matricula, nome, HE 50%, HE 100%, total e linha TOTAL. Anterior 1.25.0: HE 50% / HE 100% / total; mes de apontamento de 20 a 19; fechamento de horas extras. Anterior: barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
    1.1.0: Visao gerencial
    1.0.0: Etapa 5 - perfis de acesso
    0.4.0: Etapa 4 - indicadores
@@ -8514,7 +8553,7 @@ let baseDemonstrativa = false;   // true quando nenhum JSON foi importado
 let appAtual = null;             // aplicativo montado (para navegar apos importar)
 const marcarAlteracaoOriginal = sessao.marcarAlteracao;   // v1.36.0: o Desfazer (Ctrl+Z) envolve esta funcao
 const DESFAZER_MAX = 30;                                  // v1.36.0: quantas alteracoes o Ctrl+Z guarda (como no Custos)
-const VERSAO_APP = '1.37.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
+const VERSAO_APP = '1.38.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
 
 /**
  * Acesso pelo Portal KZ (fluxo de abertura do Grupo CSD, CTC App Standard v1.11.3).
@@ -11639,7 +11678,7 @@ function anelProgresso({ percentual = 0, valor = 0, rotulo = '', tamanho = 96, n
    um lancamento por data (lancamento duplicado bloqueado).
    ========================================================================== */
 
-const estadoLancamento = { data: null, filtros: { setor: '' }, rascunho: new Map(), dataRascunho: null };
+const estadoLancamento = { data: null, filtros: { setor: '' }, rascunho: new Map(), dataRascunho: null, copiarAoAbrir: null };
 
 /** Situacao padrao de quem ainda nao foi lancado: respeita ferias/afastamento do cadastro. */
 function valorPadraoLancamento(colab) {
@@ -11659,7 +11698,6 @@ function paginaLancamento(app) {
   if (estadoLancamento.dataRascunho !== data) { estadoLancamento.rascunho = new Map(); estadoLancamento.dataRascunho = data; }
   const rascunho = estadoLancamento.rascunho;
   const datas = datasApontadas();
-  const diaAnterior = [...datas].reverse().find((d) => d < data);
 
   /* --- linhas: ativos na data + quem ja tem lancamento na data --- */
   const regsDia = new Map((apontamentos[data] || []).map((r) => [r.c, r]));
@@ -11820,26 +11858,94 @@ function paginaLancamento(app) {
     });
     toast.info(`Copiado de ${formatarData(origem)}`, `${copiados} colaborador(es) copiados; quem não estava em ${formatarData(origem)} ficou com o padrão. Confira e grave.`);
   };
-  const copiarDiaAnterior = () => {
-    if (!diaAnterior) { toast.aviso('Não há dia anterior apontado'); return; }
-    copiarDe(diaAnterior);
+  /* v1.38.0 — Adicionar efetivo: uma janela so com "Copiar do ultimo dia lancado" e "Copiar de um dia
+     especifico" (antes eram dois itens do Preencher). A data de destino pode ser trocada na janela;
+     a confirmacao e por deslizar (criarDeslizar). Nada e gravado ate o Gravar lancamento. */
+  const textoDia = (d) => {
+    const regs = apontamentos[d] || [];
+    return `${formatarData(d)} (${paraData(d).toLocaleDateString('pt-BR', { weekday: 'long' })}) · ${regs.filter((r) => r.st === 'presente').length} presentes de ${regs.length}`;
   };
-  const copiarOutroDia = () => {
-    const opcoes = [...datas].filter((d) => d !== data).reverse().map((d) => {
-      const regs = apontamentos[d] || [];
-      return { valor: d, texto: `${formatarData(d)} (${paraData(d).toLocaleDateString('pt-BR', { weekday: 'long' })}) ·${regs.filter((r) => r.st === 'presente').length} presentes de ${regs.length}` };
+  const resumoDia = (origem, destino) => {
+    const regs = apontamentos[origem] || [];
+    const conta = new Map();
+    regs.forEach((r) => conta.set(r.st, (conta.get(r.st) || 0) + 1));
+    return h('div', { class: 'csd-op-extra' },
+      h('div', { class: 'csd-depara' },
+        h('div', { class: 'csd-depara__dia' }, h('small', {}, 'Copiar de'), h('strong', {}, formatarData(origem)),
+          h('small', {}, paraData(origem).toLocaleDateString('pt-BR', { weekday: 'long' }))),
+        criarIcone('seta-direita', 20),
+        h('div', { class: 'csd-depara__dia' }, h('small', {}, 'Para'), h('strong', {}, formatarData(destino)),
+          h('small', {}, paraData(destino).toLocaleDateString('pt-BR', { weekday: 'long' })))),
+      h('div', { class: 'csd-op-extra__nums' },
+        SITUACOES.filter((s) => conta.get(s.valor)).map((s) => {
+          const n = conta.get(s.valor);
+          const plural = { presente: 'presentes', falta: 'faltas', atestado: 'atestados', ferias: 'férias', folga: 'folgas', afastado: 'afastados' }[s.valor];
+          return criarBadge({ texto: `${n} ${n === 1 ? s.texto.toLowerCase() : (plural || s.texto.toLowerCase())}`, variante: VARIANTE_SITUACAO[s.valor] });
+        })),
+      h('div', { class: 'ctc-text-sm' }, `${regs.length} pessoa(s) lançadas em ${formatarData(origem)}. Quem não estava nesse dia fica com o padrão (Presente com a jornada).`));
+  };
+  const abrirAdicionarEfetivo = () => {
+    if (!datas.some((d) => d !== data)) { toast.aviso('Não há dia lançado para copiar', 'Faça o primeiro lançamento ou importe a planilha.'); return; }
+    let destino = data;
+    let escolha = 'ultimo';
+    let especifico = '';
+    let resumoAberto = false;
+    const corpo = h('div', { class: 'ctc-stack' });
+    const ultimoAntes = () => [...datas].reverse().find((d) => d < destino) || '';
+    const origemAtual = () => (escolha === 'ultimo' ? ultimoAntes() : especifico);
+    const deslizar = criarDeslizar({
+      texto: 'Deslize para adicionar o efetivo',
+      textoOk: 'Efetivo adicionado!',
+      onConfirmar: () => {
+        const origem = origemAtual();
+        modal.fechar();
+        if (destino === data) { copiarDe(origem); return; }
+        estadoLancamento.data = destino;
+        estadoLancamento.rascunho = new Map();
+        estadoLancamento.dataRascunho = destino;
+        estadoLancamento.copiarAoAbrir = origem;
+        app.navegar('lancamento');
+      },
     });
-    if (!opcoes.length) { toast.aviso('Não há outro dia lançado para copiar'); return; }
-    const formulario = criarFormulario({
-      campos: [{ nome: 'origem', rotulo: 'Copiar o efetivo do dia', tipo: 'select', opcoes, obrigatorio: true, larguraTotal: true, dica: `As situações e horas desse dia vão para ${formatarData(data)} (só quem está na lista filtrada). Nada é gravado até você clicar em Gravar lançamento.` }],
-      colunas: 1, semBotoes: true,
-      valores: { origem: diaAnterior || opcoes[0].valor },
-      onEnviar: (v) => { modal.fechar(); copiarDe(v.origem); },
-    });
-    const modal = criarModal({
-      titulo: `Copiar efetivo para ${formatarData(data)}`, tamanho: 'sm', destruirAoFechar: true, conteudo: formulario.elemento,
-      acoes: [{ texto: 'Cancelar', variante: 'outline' }, { texto: 'Copiar', variante: 'primary', fechar: false, onClick: () => formulario.enviar() }],
-    });
+    const opcao = (chave, texto, extra) => h('label', { class: classes('csd-op', escolha === chave && 'is-on') },
+      h('input', { type: 'checkbox', checked: escolha === chave, onChange: () => { escolha = chave; render(); } }),
+      h('span', { class: 'csd-op__txt' }, texto), extra);
+    function render() {
+      const ultimo = ultimoAntes();
+      if (escolha === 'ultimo' && !ultimo) escolha = 'outro';
+      const seta = escolha === 'ultimo' && ultimo ? h('button', {
+        type: 'button', class: classes('csd-op__seta', resumoAberto && 'is-aberta'), title: 'Ver o que será copiado', 'aria-expanded': String(resumoAberto),
+        onClick: (e) => { e.preventDefault(); resumoAberto = !resumoAberto; render(); },
+      }, criarIcone('chevron-baixo', 18)) : null;
+      const opcoesDias = [...datas].filter((d) => d !== destino).reverse();
+      if (especifico === destino) especifico = '';
+      corpo.replaceChildren(...[
+        h('div', {},
+          h('label', { class: 'csd-campo-rot', for: 'csd-adicionar-data' }, 'Data do efetivo ', h('span', { class: 'csd-obrig' }, '*')),
+          h('input', {
+            type: 'date', id: 'csd-adicionar-data', class: 'ctc-input', value: destino,
+            onChange: (e) => { if (e.target.value) { destino = e.target.value; render(); } },
+          })),
+        destino !== data && rascunho.size ? criarAlerta({ tipo: 'warning', mensagem: `${rascunho.size} marcação(ões) não gravadas de ${formatarData(data)} serão descartadas ao ir para ${formatarData(destino)}.` }) : null,
+        h('div', { class: 'csd-op-grid' },
+          ultimo
+            ? opcao('ultimo', h('span', {}, 'Copiar do último dia lançado', h('small', {}, formatarData(ultimo))), seta)
+            : h('div', { class: 'csd-op is-off' }, h('span', { class: 'csd-op__txt' }, 'Copiar do último dia lançado', h('small', {}, `Não há dia lançado antes de ${formatarData(destino)}`))),
+          opcao('outro', 'Copiar de um dia específico (data)')),
+        escolha === 'ultimo' && resumoAberto && ultimo ? resumoDia(ultimo, destino) : null,
+        escolha === 'outro' ? h('div', { class: 'csd-op-extra' },
+          h('label', { class: 'csd-campo-rot', for: 'csd-adicionar-origem' }, 'Dia que será copiado'),
+          h('select', {
+            id: 'csd-adicionar-origem', class: 'ctc-select', onChange: (e) => { especifico = e.target.value; render(); },
+          }, h('option', { value: '' }, 'Escolha um dia lançado…'), opcoesDias.map((d) => h('option', { value: d, selected: d === especifico }, textoDia(d))))) : null,
+        escolha === 'outro' && especifico ? resumoDia(especifico, destino) : null,
+        h('p', { class: 'ctc-text-sm' }, 'As situações e horas do dia escolhido vão para a lista. Nada é gravado até você clicar em Gravar lançamento.'),
+        h('div', { class: 'csd-dz-rodape' }, criarBotao({ texto: 'Fechar', variante: 'outline', onClick: () => modal.fechar() }), deslizar.elemento),
+      ].filter(Boolean));
+      deslizar.bloquear(!origemAtual());
+    }
+    render();
+    const modal = criarModal({ titulo: 'Adicionar efetivo', tamanho: 'md', destruirAoFechar: true, conteudo: corpo });
     modal.abrir();
   };
 
@@ -11909,9 +12015,8 @@ function paginaLancamento(app) {
       criarBotao({ icone: 'chevron-direita', variante: 'outline', tamanho: 'sm', titulo: 'Próximo dia apontado', desabilitado: !proximoApontado, onClick: () => trocarData(proximoApontado) }),
       h('span', { class: 'ctc-text-sm ctc-text-strong' }, formatarData(data, 'longa')),
   ], [
+      criarBotao({ texto: 'Adicionar efetivo', icone: 'copiar', variante: 'secondary', tamanho: 'sm', apenasEdicao: true, titulo: 'Copiar o efetivo do último dia lançado ou de um dia específico', onClick: abrirAdicionarEfetivo }),
       menuOpcoes('Preencher', [
-        { texto: 'Copiar dia anterior', icone: 'calendario', desabilitado: !diaAnterior, titulo: diaAnterior ? `Copiar situações de ${formatarData(diaAnterior)}` : 'Sem dia anterior apontado', onClick: copiarDiaAnterior },
-        { texto: 'Copiar outro dia', icone: 'calendario', titulo: 'Escolher um dia lançado para copiar', onClick: copiarOutroDia },
         { texto: 'Todos presentes', icone: 'check', titulo: 'Marcar todos da lista como presentes', onClick: marcarTodosPresentes },
         { texto: 'Descartar alterações', icone: 'fechar', titulo: 'Desfazer o que ainda não foi gravado', separar: true, onClick: descartar },
         { texto: 'Zerar efetivo do dia', icone: 'lixeira', titulo: 'Apagar os lançamentos deste dia (lista filtrada)', onClick: zerarDia },
@@ -11921,6 +12026,13 @@ function paginaLancamento(app) {
 
   atualizarResumo();
 
+  // v1.38.0: Adicionar efetivo com outra data de destino troca o dia e copia ao abrir
+  if (estadoLancamento.copiarAoAbrir) {
+    const origem = estadoLancamento.copiarAoAbrir;
+    estadoLancamento.copiarAoAbrir = null;
+    setTimeout(() => copiarDe(origem), 0);
+  }
+
   return [
     alertaFicticio(),
     avisoApontador(),
@@ -11928,6 +12040,69 @@ function paginaLancamento(app) {
     barraData,
     criarPainel({ titulo: `Apontamento de ${formatarData(data)}`, icone: 'tabela', semEspaco: true, conteudo: tabela.elemento }).elemento,
   ];
+}
+
+/**
+ * v1.38.0 — Deslizar para confirmar (como o "deslize para desligar" do iPhone), modelo Azul CTC:
+ * trilho azul-marinho, bolinha amarela; soltar antes do fim faz a bolinha voltar (mola) e nada acontece.
+ * Teclado: Tab ate a bolinha e seta para a direita / Enter.
+ * criarDeslizar({ texto, textoOk, onConfirmar }) -> { elemento, bloquear(sim) }
+ */
+function criarDeslizar({ texto, textoOk = 'Confirmado', onConfirmar }) {
+  const fill = h('div', { class: 'csd-dz__fill' });
+  const txt = h('div', { class: 'csd-dz__txt' }, texto);
+  const knob = h('button', { type: 'button', class: 'csd-dz__knob', 'aria-label': `${texto} (seta para a direita ou Enter)` }, criarIcone('seta-direita', 22));
+  const trilho = h('div', { class: 'csd-dz', role: 'group', 'aria-label': texto }, fill, txt, knob);
+  let x = 0;
+  let inicio = 0;
+  let arrastando = false;
+  let feito = false;
+  let bloqueado = false;
+  const maximo = () => trilho.clientWidth - knob.offsetWidth - 10;
+  const posicionar = (v) => {
+    x = Math.max(0, Math.min(v, maximo()));
+    knob.style.transform = `translateX(${x}px)`;
+    fill.style.width = `${x + knob.offsetWidth / 2 + 5}px`;
+    txt.style.opacity = String(1 - Math.min(1, x / (maximo() * 0.6)));
+  };
+  const voltar = () => { trilho.classList.add('is-mola'); posicionar(0); txt.style.opacity = '1'; fill.style.width = '0'; };
+  const concluir = () => {
+    if (feito || bloqueado) return;
+    feito = true;
+    trilho.classList.add('is-mola', 'is-ok');
+    posicionar(maximo());
+    txt.style.opacity = '1';
+    txt.replaceChildren(criarIcone('check', 18), ' ', textoOk);
+    knob.replaceChildren(criarIcone('check', 22));
+    setTimeout(() => onConfirmar?.(), 700);
+  };
+  knob.addEventListener('pointerdown', (e) => {
+    if (feito || bloqueado) return;
+    arrastando = true;
+    inicio = e.clientX - x;
+    trilho.classList.remove('is-mola');
+    knob.setPointerCapture(e.pointerId);
+  });
+  knob.addEventListener('pointermove', (e) => { if (arrastando) posicionar(e.clientX - inicio); });
+  const soltar = () => {
+    if (!arrastando) return;
+    arrastando = false;
+    if (x >= maximo() * 0.92) concluir(); else voltar();
+  };
+  knob.addEventListener('pointerup', soltar);
+  knob.addEventListener('pointercancel', soltar);
+  knob.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'Enter', ' '].includes(e.key)) { e.preventDefault(); concluir(); }
+  });
+  return {
+    elemento: trilho,
+    bloquear: (sim) => {
+      bloqueado = Boolean(sim);
+      trilho.classList.toggle('is-off', bloqueado);
+      knob.disabled = bloqueado;
+      if (bloqueado && !feito) voltar();
+    },
+  };
 }
 
 /** Botao unico que abre um menu de opcoes (popover ancorado no botao). itens: [{ texto, icone, titulo, desabilitado, onClick }]. */
