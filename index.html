@@ -8645,7 +8645,7 @@ function abrirPainelSessao({ perfil, descricao = '', abasExtras = [], onSair, on
 /* ===== app.js ===== */
 /* =============================================================================
    CSD — Controle de Efetivo (RH) — app.js
-   Versao: 1.46.0 (Lancamento diario sempre comeca zerado e so grava o que foi marcado; sai o menu Preencher; Desligamentos no menu lateral; saem Funcoes e Perfis de acesso dos Cadastros e base) / 1.45.1 (Corrige a entrada aparecendo durante o carregamento quando o login avisa duas vezes) / 1.45.0 (Pelo Portal, o carregamento e a primeira tela: a entrada fica escondida ate a base ficar pronta) / 1.44.0 (Carregamento da versao da nuvem antes da tela de entrada, nao depois) / 1.43.0 (Iniciar controle nesta obra pela engrenagem do Portal: pede os dados da obra e salva a primeira versao; sem Novo projeto na entrada) / 1.42.0 (Tela de entrada: Nivel de acesso em 3 cartoes antes do deslize, sem a janela de perfis; escolha lembrada) / 1.41.0 (Tela de entrada: Entrar virou deslize para entrar, com mola) / 1.40.0 (Tela de entrada sem o botao Base de dados: a versao da nuvem vem do Portal KZ) / 1.39.0 (Abre direto a versao da nuvem escolhida no Portal KZ: ?versao=ultima, id ou nova) / 1.38.0 (Lancamento diario: botao Adicionar efetivo junta Copiar dia anterior e Copiar outro dia numa janela, com confirmacao por deslizar) / 1.37.0 (Menu > Controlador > Configuracoes avancadas no formato do Controle de Custos: abas Ferramentas (Importar, Carregar JSON, Salvar), Atalhos (cadastros e teclas) e Parametros (jornada, dias sem apontamento, empresas proprias)) / 1.36.0 (Padroes do Controle de Custos: Configuracoes da Obra (logo, titulo, subtitulo, obra, local, periodo do contrato e prazo) numa janela so; tela de entrada com a logo completa da CSD e o cartao Novo projeto; Modo Ajuda; Ctrl+S salva; Ctrl+Z desfaz as ultimas 30 alteracoes) / 1.35.0 (Menu do padrao: botao Menu sob a logo abrindo a cascata; ferramentas do Controlador no menu, sem o botao Controlador no cabecalho) / 1.34.0 (Pagina Controlador no menu: logo e nome do controle) / 1.33.2 (Logo da CSD no carregamento ao salvar quando a base nao tem logo, como no Controle de Custos) / 1.33.1 (Salvamento na nuvem comprimido e em partes: sem o limite de 900 KB por salvamento) / 1.32.1 (Quantitativo total da mao de obra acumulado: todos que ja entraram na obra, so diminui com desligamento) / 1.32.0 (planilha do efetivo do dia e de horas extras no modelo da Apropriacao diaria da obra; Preencher > Zerar efetivo do dia) / 1.31.0 (CTC App Standard v1.11.3 offline: biblioteca nova (design-system 1.9.0 + bloco CSD, componentes 1.11.0, acesso-kz 1.7.0), tela de entrada Rev135, aceite de Privacidade e Termos ao entrar, boas-vindas, Sair/Trocar no menu, Portal KZ pronto e desligado; planilhas no padrao (titulo, identificacao, cabecalho azul com filtro, zebra, datas e numeros BR, Total, impressao). Anterior 1.30.1: um botao Equipes e sem Excel no Efetivo por setor. Anterior 1.30.0: equipes criadas no app, ordem na equipe, graficos invertidos, HE com rolagem. Anterior 1.29.0: aviso de ASO com mensagem padrao por colaborador, registro de quem ja foi avisado e botao Enviar aviso de ASO. Anterior 1.28.0: Distribuicao da mao de obra com 2 pizzas: presentes e quantitativo total (efetivo). Anterior 1.27.0: cores padronizadas pela Skill CTC, visual sobrio: paineis so em azul e slate. Anterior 1.26.3: HE do mes vigente tambem na arvore de setores; mes vigente = mes do calendario da data (dia 1 ao ultimo dia). Anterior 1.26.2: ranking e fechamento de horas extras sempre do mes de apontamento vigente, em Dia/Semana/Mes. Anterior 1.26.1: horas extras em horas.minutos (5,49 = 5h49) detectadas e convertidas; apos importar total do periodo o Painel abre no Mes. Anterior 1.26.0: importacao de horas extras por mes de apontamento (20 a 19): linhas fora do periodo nao entram, linhas sem data viram total do periodo (horasExtrasMes). Anterior 1.25.1: planilha de horas extras: matricula, nome, HE 50%, HE 100%, total e linha TOTAL. Anterior 1.25.0: HE 50% / HE 100% / total; mes de apontamento de 20 a 19; fechamento de horas extras. Anterior: barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
+   Versao: 1.47.0 (Qualidade da base no menu lateral = Possiveis duplicados + Correcoes; desligamento ao lado do nome no Lancamento diario; indicador de absenteismo na Visao gerencial; jornada dos proprios desde 16/12/2026: 8,5 h seg-qui e 8 h sex-dom) / 1.46.0 (Lancamento diario sempre comeca zerado e so grava o que foi marcado; sai o menu Preencher; Desligamentos no menu lateral; saem Funcoes e Perfis de acesso dos Cadastros e base) / 1.45.1 (Corrige a entrada aparecendo durante o carregamento quando o login avisa duas vezes) / 1.45.0 (Pelo Portal, o carregamento e a primeira tela: a entrada fica escondida ate a base ficar pronta) / 1.44.0 (Carregamento da versao da nuvem antes da tela de entrada, nao depois) / 1.43.0 (Iniciar controle nesta obra pela engrenagem do Portal: pede os dados da obra e salva a primeira versao; sem Novo projeto na entrada) / 1.42.0 (Tela de entrada: Nivel de acesso em 3 cartoes antes do deslize, sem a janela de perfis; escolha lembrada) / 1.41.0 (Tela de entrada: Entrar virou deslize para entrar, com mola) / 1.40.0 (Tela de entrada sem o botao Base de dados: a versao da nuvem vem do Portal KZ) / 1.39.0 (Abre direto a versao da nuvem escolhida no Portal KZ: ?versao=ultima, id ou nova) / 1.38.0 (Lancamento diario: botao Adicionar efetivo junta Copiar dia anterior e Copiar outro dia numa janela, com confirmacao por deslizar) / 1.37.0 (Menu > Controlador > Configuracoes avancadas no formato do Controle de Custos: abas Ferramentas (Importar, Carregar JSON, Salvar), Atalhos (cadastros e teclas) e Parametros (jornada, dias sem apontamento, empresas proprias)) / 1.36.0 (Padroes do Controle de Custos: Configuracoes da Obra (logo, titulo, subtitulo, obra, local, periodo do contrato e prazo) numa janela so; tela de entrada com a logo completa da CSD e o cartao Novo projeto; Modo Ajuda; Ctrl+S salva; Ctrl+Z desfaz as ultimas 30 alteracoes) / 1.35.0 (Menu do padrao: botao Menu sob a logo abrindo a cascata; ferramentas do Controlador no menu, sem o botao Controlador no cabecalho) / 1.34.0 (Pagina Controlador no menu: logo e nome do controle) / 1.33.2 (Logo da CSD no carregamento ao salvar quando a base nao tem logo, como no Controle de Custos) / 1.33.1 (Salvamento na nuvem comprimido e em partes: sem o limite de 900 KB por salvamento) / 1.32.1 (Quantitativo total da mao de obra acumulado: todos que ja entraram na obra, so diminui com desligamento) / 1.32.0 (planilha do efetivo do dia e de horas extras no modelo da Apropriacao diaria da obra; Preencher > Zerar efetivo do dia) / 1.31.0 (CTC App Standard v1.11.3 offline: biblioteca nova (design-system 1.9.0 + bloco CSD, componentes 1.11.0, acesso-kz 1.7.0), tela de entrada Rev135, aceite de Privacidade e Termos ao entrar, boas-vindas, Sair/Trocar no menu, Portal KZ pronto e desligado; planilhas no padrao (titulo, identificacao, cabecalho azul com filtro, zebra, datas e numeros BR, Total, impressao). Anterior 1.30.1: um botao Equipes e sem Excel no Efetivo por setor. Anterior 1.30.0: equipes criadas no app, ordem na equipe, graficos invertidos, HE com rolagem. Anterior 1.29.0: aviso de ASO com mensagem padrao por colaborador, registro de quem ja foi avisado e botao Enviar aviso de ASO. Anterior 1.28.0: Distribuicao da mao de obra com 2 pizzas: presentes e quantitativo total (efetivo). Anterior 1.27.0: cores padronizadas pela Skill CTC, visual sobrio: paineis so em azul e slate. Anterior 1.26.3: HE do mes vigente tambem na arvore de setores; mes vigente = mes do calendario da data (dia 1 ao ultimo dia). Anterior 1.26.2: ranking e fechamento de horas extras sempre do mes de apontamento vigente, em Dia/Semana/Mes. Anterior 1.26.1: horas extras em horas.minutos (5,49 = 5h49) detectadas e convertidas; apos importar total do periodo o Painel abre no Mes. Anterior 1.26.0: importacao de horas extras por mes de apontamento (20 a 19): linhas fora do periodo nao entram, linhas sem data viram total do periodo (horasExtrasMes). Anterior 1.25.1: planilha de horas extras: matricula, nome, HE 50%, HE 100%, total e linha TOTAL. Anterior 1.25.0: HE 50% / HE 100% / total; mes de apontamento de 20 a 19; fechamento de horas extras. Anterior: barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
    1.1.0: Visao gerencial
    1.0.0: Etapa 5 - perfis de acesso
    0.4.0: Etapa 4 - indicadores
@@ -8726,7 +8726,7 @@ let baseDemonstrativa = false;   // true quando nenhum JSON foi importado
 let appAtual = null;             // aplicativo montado (para navegar apos importar)
 const marcarAlteracaoOriginal = sessao.marcarAlteracao;   // v1.36.0: o Desfazer (Ctrl+Z) envolve esta funcao
 const DESFAZER_MAX = 30;                                  // v1.36.0: quantas alteracoes o Ctrl+Z guarda (como no Custos)
-const VERSAO_APP = '1.46.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
+const VERSAO_APP = '1.47.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
 
 /**
  * Acesso pelo Portal KZ (fluxo de abertura do Grupo CSD, CTC App Standard v1.11.3).
@@ -9919,7 +9919,7 @@ async function lerApropriacao(planilha, arquivo, progresso) {
         situacao = { st: 'afastado', ob: 'Ausente (sem motivo informado)' };
       }
       const hh = mapa.hh != null ? paraNumero(c[mapa.hh]) : null;
-      const hn = situacao.st === 'presente' ? (hh ?? config.jornadaHoras) : 0;
+      const hn = situacao.st === 'presente' ? (hh ?? jornadaPorRegra(bloco.origem || origemPelaEmpresa(empresa), data)) : 0;
 
       registrarFuncao(lote, funcao, bloco.ausente ? null : bloco.classe);
       registrarColaborador(lote, {
@@ -10225,7 +10225,7 @@ function gravarLote(lote, analise, { criarFuncoes }) {
   // Situacao pelo ultimo dia do arquivo (apropriacao), se o arquivo for o mais recente.
   // So quem APARECE no ultimo dia tem o status ajustado (Ativo/Ferias/Afastado).
   // Quem nao aparece NAO e desligado: desligamento so por lancamento do RH
-  // (lista Cadastros e base > Desligamentos). Desligado que voltou a aparecer e so avisado.
+  // (aviso de sem apontamento no Lançamento diário). Desligado que voltou a aparecer e so avisado.
   const ultimaDataArquivo = analise.datas[analise.datas.length - 1];
   const ultimaDataBase = datasApontadas().filter((d) => !lote.apontamentos[d]).pop() || '';
   if (lote.definirStatus && ultimaDataArquivo && ultimaDataArquivo >= ultimaDataBase) {
@@ -11820,7 +11820,7 @@ function painelRecolhivel({ chave, recolhidos, ...opcoes }) {
  * aplicadas como currentColor. Excecao visual aprovada pelo usuario em 09/12/2026 (a biblioteca
  * CTC nao tem componente circular).
  */
-function anelProgresso({ percentual = 0, valor = 0, rotulo = '', tamanho = 96, neutro = false } = {}) {
+function anelProgresso({ percentual = 0, valor = 0, rotulo = '', tamanho = 96, neutro = false, cor: corFixa = '', texto: textoFixo = '' } = {}) {
   const NS = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs) => {
     const no = document.createElementNS(NS, tag);
@@ -11828,7 +11828,7 @@ function anelProgresso({ percentual = 0, valor = 0, rotulo = '', tamanho = 96, n
     return no;
   };
   const pct = Math.max(0, Math.min(100, Number(percentual) || 0));
-  const cor = neutro ? 'ctc-text-subtle' : pct >= 90 ? 'ctc-text-success' : pct >= 70 ? 'ctc-text-warning' : 'ctc-text-danger';
+  const cor = corFixa || (neutro ? 'ctc-text-subtle' : pct >= 90 ? 'ctc-text-success' : pct >= 70 ? 'ctc-text-warning' : 'ctc-text-danger');
   const svg = el('svg', { viewBox: '0 0 36 36', width: tamanho, height: tamanho, role: 'img', 'aria-label': rotulo });
   svg.append(
     el('circle', { cx: 18, cy: 18, r: 15.5, fill: 'none', stroke: 'currentColor', 'stroke-width': 3.2, 'stroke-opacity': 0.25, class: 'ctc-text-subtle' }),
@@ -11837,9 +11837,68 @@ function anelProgresso({ percentual = 0, valor = 0, rotulo = '', tamanho = 96, n
       pathLength: 100, 'stroke-dasharray': `${pct} 100`, transform: 'rotate(-90 18 18)', class: cor,
     }));
   const texto = el('text', { x: 18, y: 18, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 10, 'font-weight': 700, fill: 'currentColor' });
-  texto.textContent = formatarNumero(valor);
+  texto.textContent = textoFixo || formatarNumero(valor);
+  if (textoFixo) texto.setAttribute('font-size', textoFixo.length > 4 ? 7 : 8.5);
   svg.append(texto);
   return svg;
+}
+
+/* v1.47.0 — Indicador de absenteismo da Visao gerencial.
+   Absenteismo = (faltas + atestados) / (presentes + faltas + atestados) no periodo e na origem escolhidos
+   (folga, ferias e afastamento nao entram). Faixas [Decisao do app, ajustavel aqui]: ate 3% baixo,
+   ate 6% atencao, acima de 6% alto. O anel vai de 0 a 20% para pequenas taxas aparecerem. */
+const FAIXAS_ABSENTEISMO = [
+  { ate: 3, texto: 'Baixo', variante: 'success', cor: 'ctc-text-success' },
+  { ate: 6, texto: 'Atenção', variante: 'warning', cor: 'ctc-text-warning' },
+  { ate: Infinity, texto: 'Alto', variante: 'danger', cor: 'ctc-text-danger' },
+];
+const ESCALA_ANEL_ABSENTEISMO = 20;
+
+function taxaAbsenteismo(resumo, cats) {
+  const t = cats.reduce((s, k) => ({ p: s.p + resumo[k.id].presencas, f: s.f + resumo[k.id].falta, a: s.a + resumo[k.id].atestado }), { p: 0, f: 0, a: 0 });
+  return { ...t, taxa: razaoPct(t.f + t.a, t.p + t.f + t.a) };
+}
+
+function painelAbsenteismo({ resumo, cats, rotulo, anterior }) {
+  const atual = taxaAbsenteismo(resumo, cats);
+  if (atual.taxa == null) {
+    return criarPainel({ titulo: `Absenteísmo — ${rotulo}`, icone: 'alerta', tema: 2, conteudo: h('p', { class: 'ctc-text-sm ctc-text-muted' }, 'Sem lançamentos no período.') }).elemento;
+  }
+  const faixa = FAIXAS_ABSENTEISMO.find((f) => atual.taxa <= f.ate);
+  const pct = (v) => `${formatarNumero(v, 1)}%`;
+  const anel = anelProgresso({
+    percentual: (Math.min(atual.taxa, ESCALA_ANEL_ABSENTEISMO) / ESCALA_ANEL_ABSENTEISMO) * 100,
+    cor: faixa.cor, texto: pct(atual.taxa), tamanho: 120,
+    rotulo: `Absenteísmo de ${pct(atual.taxa)} (${faixa.texto})`,
+  });
+  const ant = anterior ? taxaAbsenteismo(anterior.resumo, cats) : null;
+  const delta = ant && ant.taxa != null ? atual.taxa - ant.taxa : null;
+  const selos = [
+    criarBadge({ texto: faixa.texto, variante: faixa.variante }),
+    criarBadge({ texto: `${formatarNumero(atual.f)} falta(s)`, variante: atual.f ? 'danger' : 'neutral' }),
+    criarBadge({ texto: `${formatarNumero(atual.a)} atestado(s)`, variante: atual.a ? 'warning' : 'neutral' }),
+    criarBadge({ texto: `${formatarNumero(atual.p)} presença(s)`, variante: 'info' }),
+    delta == null ? null : criarBadge({
+      texto: `${delta > 0 ? '▲ +' : delta < 0 ? '▼ ' : ''}${formatarNumero(delta, 1)} p.p. vs ${anterior.nome}`,
+      variante: delta > 0.05 ? 'danger' : delta < -0.05 ? 'success' : 'neutral',
+    }),
+  ].filter(Boolean);
+  const porCategoria = cats.map((k) => {
+    const t = resumo[k.id];
+    const taxa = razaoPct(t.falta + t.atestado, t.presencas + t.falta + t.atestado) ?? 0;
+    return { rotulo: `${NOME_CURTO_CATEGORIA[k.id]} (%)`, valor: taxa, variante: FAIXAS_ABSENTEISMO.find((f) => taxa <= f.ate).variante };
+  });
+  return criarPainel({
+    titulo: `Absenteísmo — ${rotulo}`, icone: 'alerta', tema: 2,
+    conteudo: h('div', { class: 'ctc-grid ctc-grid--2 ctc-grid--gap-lg' },
+      h('div', { class: 'ctc-stack', title: 'Faltas + atestados sobre presentes + faltas + atestados. Folga, férias e afastamento não entram.' }, anel,
+        h('span', { class: 'ctc-text-xs ctc-text-muted' }, `anel de 0 a ${ESCALA_ANEL_ABSENTEISMO}%`)),
+      h('div', { class: 'ctc-stack' },
+        h('div', { class: 'ctc-cluster' }, selos),
+        h('div', { class: 'ctc-title-panel' }, 'Por categoria'),
+        criarBarras({ itens: porCategoria, casas: 1, maximo: Math.max(ESCALA_ANEL_ABSENTEISMO / 2, ...porCategoria.map((i) => i.valor)) }),
+        h('span', { class: 'ctc-text-xs ctc-text-muted' }, 'Faixas: até 3% baixo · até 6% atenção · acima de 6% alto.'))),
+  }).elemento;
 }
 
 
@@ -11858,6 +11917,19 @@ const estadoLancamento = { data: null, filtros: { setor: '' }, rascunho: new Map
 function valorPadraoLancamento() {
   return { st: '', hn: 0, he50: 0, he100: 0, he: 0 };
 }
+
+/* v1.47.0 — Jornada dos funcionarios do consorcio (origem Proprio: empresas proprias da obra) a partir
+   de 16/12/2026: segunda a quinta 8,5 h; sexta, sabado e domingo 8 h. Terceirizados e datas
+   anteriores seguem a jornada de Parametros (config.jornadaHoras). */
+const INICIO_JORNADA_PROPRIOS = '2026-12-16';
+const regraJornadaVale = (origem, data) => origem === 'Próprio' && Boolean(data) && data >= INICIO_JORNADA_PROPRIOS;
+function jornadaPorRegra(origem, data) {
+  if (!regraJornadaVale(origem, data)) return config.jornadaHoras;
+  const dia = paraData(data).getDay();      // 0 = domingo ... 6 = sabado
+  return dia >= 1 && dia <= 4 ? 8.5 : 8;
+}
+const origemDoColaborador = (colab) => colab?.origem || origemPelaEmpresa(colab?.empresa || '');
+const jornadaDe = (colab, data) => jornadaPorRegra(origemDoColaborador(colab), data);
 
 function nomeApontador() {
   const { usuario, perfil } = sessao.obter();
@@ -11885,7 +11957,7 @@ function paginaLancamento(app) {
   };
   const ids = new Set(regsDia.keys());
   // ativos sem apontamento ha X+ dias ficam fora da lista (nao viram 'presente' por padrao);
-  // o RH confere em Cadastros e base > Desligamentos. Quem ja tem lancamento no dia sempre aparece.
+  // o RH confere pelo aviso no topo (abre a lista de sem apontamento). Quem ja tem lancamento no dia sempre aparece.
   const sumidos = new Set(data >= (datasApontadas().pop() || '') ? semApontamento().map((x) => x.c.id) : []);
   colaboradores.forEach((c) => { if (ativoNaData(c, data) && !sumidos.has(c.id)) ids.add(c.id); });
   // Apontador: so os colaboradores dos setores liberados para ele
@@ -11926,7 +11998,7 @@ function paginaLancamento(app) {
     const atual = valorDe(l);
     const novo = { ...atual, ...valor };
     if (valor.st && valor.st !== atual.st) {
-      novo.hn = valor.st === 'presente' ? config.jornadaHoras : 0;
+      novo.hn = valor.st === 'presente' ? jornadaDe(l.colab, data) : 0;   // v1.47.0: 8,5 h / 8 h dos proprios
       if (valor.st !== 'presente') { novo.he50 = 0; novo.he100 = 0; }
     }
     // horas digitadas em quem esta em branco: vira Presente com as horas digitadas
@@ -11992,7 +12064,17 @@ function paginaLancamento(app) {
     vazio: { titulo: 'Ninguém para lançar com estes filtros', mensagem: 'Limpe os filtros das colunas (funil no cabeçalho) ou use o cadastro rápido.' },
     onAtualizar: () => atualizarResumo(),   // filtros de coluna mudam a lista: atualiza o contador do Gravar
     colunas: [
-      { campo: 'nome', titulo: 'Nome', fixa: true },
+      {
+        // v1.47.0: desligamento lancado ao lado do nome (so RH; o Apontador nao desliga)
+        campo: 'nome', titulo: 'Nome', fixa: true,
+        render: (v, l) => (ehApontador() ? v : h('div', { class: 'ctc-cluster' },
+          h('span', {}, v),
+          criarBotao({
+            icone: 'sair', variante: 'ghost', tamanho: 'sm', apenasEdicao: true,
+            titulo: `Lançar desligamento de ${l.nome}`,
+            onClick: () => abrirModalDesligamento([l.colab], () => app.navegar('lancamento')),
+          }))),
+      },
       { campo: 'funcaoNome', titulo: 'Função' },
       { campo: 'empresa', titulo: 'Empresa' },
       { campo: 'setor', titulo: 'Setor' },
@@ -12030,7 +12112,9 @@ function paginaLancamento(app) {
       const r = doDia.get(l.id);
       if (!r) return;
       const { he50, he100 } = horasExtrasDe(r, origem);
-      definirRascunho(l, { st: r.st, hn: r.hn || 0, he50, he100 });
+      // v1.47.0: presente de funcionario do consorcio recebe a jornada da regra do dia de destino
+      const hn = r.st === 'presente' && regraJornadaVale(origemDoColaborador(l.colab), data) ? jornadaDe(l.colab, data) : (r.hn || 0);
+      definirRascunho(l, { st: r.st, hn, he50, he100 });
       copiados += 1;
     });
     toast.info(`Copiado de ${formatarData(origem)}`, `${copiados} colaborador(es) copiados; quem não estava em ${formatarData(origem)} ficou em branco. Confira e grave.`);
@@ -12175,9 +12259,17 @@ function paginaLancamento(app) {
     setTimeout(() => copiarDe(origem), 0);
   }
 
+  // v1.47.0: a pagina Desligamentos saiu do menu; quem esta fora da lista por falta de apontamento abre por aqui
+  const avisoSumidos = sumidos.size && !ehApontador() ? criarAlerta({
+    tipo: 'warning',
+    mensagem: `${sumidos.size} ativo(s) sem apontamento há ${config.diasSemApontamento || 5}+ dias estão fora desta lista. Confira e lance o desligamento de quem saiu da obra.`,
+    acoes: [{ texto: 'Ver quem está sem apontamento', icone: 'sair', onClick: () => app.navegar('desligamentos') }],
+  }) : null;
+
   return [
     alertaFicticio(),
     avisoApontador(),
+    avisoSumidos,
     criarAlerta({ tipo: 'info', mensagem: 'O lançamento começa zerado: ninguém aparece como presente. Escolha a situação do dia de cada colaborador (ou use Adicionar efetivo para copiar um dia já lançado) e clique em Gravar lançamento. Só quem foi marcado é gravado. Cada colaborador tem um único lançamento por dia.' }),
     barraData,
     criarPainel({ titulo: `Apontamento de ${formatarData(data)}`, icone: 'tabela', semEspaco: true, conteudo: tabela.elemento }).elemento,
@@ -12307,7 +12399,7 @@ function abrirCadastroRapido(app) {
       colaboradores.push(colab);
       reindexar();
       if (estadoLancamento.dataRascunho !== data) { estadoLancamento.rascunho = new Map(); estadoLancamento.dataRascunho = data; }
-      estadoLancamento.rascunho.set(colab.id, { st: v.situacao, hn: v.situacao === 'presente' ? config.jornadaHoras : 0, he50: 0, he100: 0, he: 0 });
+      estadoLancamento.rascunho.set(colab.id, { st: v.situacao, hn: v.situacao === 'presente' ? jornadaDe(colab, data) : 0, he50: 0, he100: 0, he: 0 });
       sessao.marcarAlteracao();
       toast.sucesso('Colaborador cadastrado', `${nome} entrou na lista de ${formatarData(data)} (falta gravar o lançamento). Complete o cadastro depois em Colaboradores.`);
       modal.fechar();
@@ -14681,6 +14773,12 @@ function paginaGerencial(app) {
     ...cats.map((k) => ({ id: `p-${k.id}`, grupo: 'p', nome: `Presentes ${NOME_CURTO_CATEGORIA[k.id]}`, nomeCurto: NOME_CURTO_CATEGORIA[k.id], classe: CLASSE_SERIE[k.id], valores: resumos.map(({ r, n }) => r[k.id].presencas / (n || 1)) })),
     ...cats.map((k) => ({ id: `f-${k.id}`, grupo: 'f', nome: `Faltantes ${NOME_CURTO_CATEGORIA[k.id]}`, nomeCurto: NOME_CURTO_CATEGORIA[k.id], classe: CLASSE_SERIE[k.id], tracejada: true, valores: resumos.map(({ r, n }) => (r[k.id].falta + r[k.id].atestado) / (n || 1)) })),
   ];
+  // v1.47.0: absenteismo do periodo, comparado com o periodo anterior lancado
+  const limAnterior = dataAnterior ? limitesPeriodo(dataAnterior, modo) : null;
+  const absenteismo = painelAbsenteismo({
+    resumo, cats, rotulo,
+    anterior: limAnterior ? { resumo: resumoCategorias(datas.filter((d) => d >= limAnterior.inicio && d <= limAnterior.fim)), nome: `${NOME_MODO[modo]} anterior` } : null,
+  });
   const linhas = ehDia ? barrasDoDia(resumo, cats) : graficoLinhas({ baldes, series, casas: 0, grupos: [{ id: 'p', nome: 'Presentes' }, { id: 'f', nome: 'Faltantes' }] });
   const tituloLinhas = `— ${rotulo}`;
 
@@ -14713,6 +14811,7 @@ function paginaGerencial(app) {
             totalPizza ? pizza : h('p', { class: 'ctc-text-sm ctc-text-muted' }, 'Sem presentes no período.'))),
         rankingHorasExtras(datasMesVigente, origem, mesVigente)),
     }).elemento,
+    absenteismo,
     criarPainel({
       titulo: `Presentes e faltantes ${tituloLinhas}`, icone: 'grafico', tema: 5,
       conteudo: baldes.length ? linhas : h('p', { class: 'ctc-text-sm ctc-text-muted' }, 'Sem lançamentos.'),
@@ -14963,7 +15062,7 @@ function abrirModalUnificar(par, aoConcluir) {
 }
 
 function paginaDuplicados(app) {
-  const redesenhar = () => app.navegar('duplicados');
+  const redesenhar = () => app.navegar('qualidade');   // v1.47.0: aba da Qualidade da base
   const pares = possiveisDuplicados();
   const tabela = tabelaFiltravel({
     dados: pares, compacta: true, listrada: true, porPagina: 20,
@@ -15044,7 +15143,7 @@ function abrirModalDesligamento(lista, aoConcluir) {
     titulo: um ? `Lançar desligamento — ${um.nome}` : `Lançar desligamento — ${lista.length} colaboradores`,
     tamanho: 'lg', destruirAoFechar: true,
     conteudo: [
-      criarAlerta({ tipo: 'info', mensagem: 'O desligamento é sempre lançado pelo RH (nunca automático). Pode ser desfeito depois em Cadastros e base > Desligamentos. Os lançamentos já feitos continuam no histórico.' }),
+      criarAlerta({ tipo: 'info', mensagem: 'O desligamento é sempre lançado pelo RH (nunca automático). Pode ser desfeito depois em Cadastros e base > Colaboradores (Desfazer deslig.). Os lançamentos já feitos continuam no histórico.' }),
       formulario.elemento,
     ],
     acoes: [{ texto: 'Cancelar', variante: 'outline' }, { texto: 'Lançar desligamento', variante: 'primary', fechar: false, onClick: () => formulario.enviar() }],
@@ -15372,7 +15471,7 @@ function painelCargos(app) {
     await cederVez();
     const r = aplicarCargos(linhas);
     toast.sucesso('Cargos corrigidos', `${r.corrigidos} cargo(s) trocados · ${r.lancamentos} lançamento(s) ajustados · ${r.funcoesCriadas} função(ões) criada(s). Salve a base.`);
-    app.navegar('correcoes');
+    app.navegar('qualidade');
   }));
   return [
     criarAlerta({
@@ -15389,7 +15488,74 @@ function painelCargos(app) {
 }
 
 function paginaCorrecoes(app) {
-  return [...painelCargos(app), ...paginaCorrecaoDez(app)];
+  return [...painelJornadaProprios(app), ...painelCargos(app), ...paginaCorrecaoDez(app)];
+}
+
+/* v1.47.0 — Lancamentos ja gravados desde 16/12/2026 com horas normais fora da regra dos
+   funcionarios do consorcio (8,5 h seg-qui / 8 h sex-dom). O RH confere e ajusta de uma vez. */
+function foraDaRegraJornada() {
+  const lista = [];
+  datasApontadas().filter((d) => d >= INICIO_JORNADA_PROPRIOS).forEach((d) => (apontamentos[d] || []).forEach((r) => {
+    if (r.st !== 'presente') return;
+    const c = indiceColaborador.get(r.c);
+    if (!c || origemDoColaborador(c) !== 'Próprio') return;
+    const regra = jornadaPorRegra('Próprio', d);
+    if (Math.abs((r.hn || 0) - regra) > 0.001) lista.push({ id: `${d}|${r.c}`, r, d, data: d, nome: c.nome, empresa: c.empresa || '', atual: r.hn || 0, regra, dia: paraData(d).toLocaleDateString('pt-BR', { weekday: 'long' }) });
+  }));
+  return lista;
+}
+
+function painelJornadaProprios(app) {
+  const lista = foraDaRegraJornada();
+  const titulo = 'Jornada dos funcionários do consórcio (desde 16/12/2026)';
+  if (!lista.length) {
+    return [criarAlerta({ tipo: 'success', titulo, mensagem: 'Todos os presentes do consórcio desde 16/12/2026 já estão com 8,5 h (segunda a quinta) ou 8 h (sexta a domingo).' })];
+  }
+  const tabela = tabelaFiltravel({
+    dados: lista, compacta: true, listrada: true, porPagina: 0, altura: 'auto',
+    ordenacao: { campo: 'data', direcao: 'asc' },
+    camposBusca: ['nome', 'empresa'],
+    colunas: [
+      { campo: 'data', titulo: 'Data', formatar: (v) => formatarData(v) },
+      { campo: 'dia', titulo: 'Dia' },
+      { campo: 'nome', titulo: 'Nome' },
+      { campo: 'empresa', titulo: 'Empresa' },
+      { campo: 'atual', titulo: 'Horas lançadas', tipo: 'numero', render: (v) => criarBadge({ texto: formatarNumero(v, 1).replace(',0', ''), variante: 'warning' }) },
+      { campo: 'regra', titulo: 'Pela regra', tipo: 'numero', render: (v) => criarBadge({ texto: formatarNumero(v, 1).replace(',0', ''), variante: 'success' }) },
+    ],
+  });
+  const botao = criarBotao({ texto: `Ajustar ${lista.length} lançamento(s)`, icone: 'check', variante: 'primary', apenasEdicao: true });
+  botao.addEventListener('click', async () => {
+    const ok = await confirmar({
+      titulo: 'Ajustar as horas normais pela regra?',
+      mensagem: `${lista.length} lançamento(s) de presentes do consórcio desde 16/12/2026 passam para 8,5 h (segunda a quinta) ou 8 h (sexta a domingo). Horas extras não mudam. Depois salve a base.`,
+      textoConfirmar: 'Ajustar',
+    });
+    if (!ok) return;
+    lista.forEach((x) => { x.r.hn = x.regra; });
+    sessao.marcarAlteracao();
+    toast.sucesso('Jornada ajustada', `${lista.length} lançamento(s) corrigido(s). Salve a base em Controlador > Ferramentas.`);
+    app.navegar('qualidade');
+  });
+  return [
+    criarPainel({
+      titulo, icone: 'calendario', semEspaco: true, conteudo: tabela.elemento,
+      rodape: h('div', { class: 'ctc-cluster' }, h('span', { class: 'ctc-text-xs ctc-text-muted' }, 'Presentes de empresas do consórcio com horas normais diferentes da regra. Novos lançamentos já seguem a regra.'), botao),
+    }).elemento,
+  ];
+}
+
+/* v1.47.0 — Qualidade da base: Possiveis duplicados e Correcoes da base (RH) numa pagina so, em abas. */
+const estadoQualidade = { aba: 'duplicados' };
+function paginaQualidade(app) {
+  const rh = acessoSessao.papel === 'rh';
+  const pendentes = foraDaRegraJornada().length;
+  const abas = [
+    { id: 'duplicados', texto: `Possíveis duplicados (${possiveisDuplicados().length})`, conteudo: () => h('div', { class: 'ctc-stack' }, paginaDuplicados(app)) },
+    rh ? { id: 'correcoes', texto: correcaoAplicada() && !pendentes ? 'Correções da base' : 'Correções da base (pendente)', conteudo: () => h('div', { class: 'ctc-stack' }, paginaCorrecoes(app)) } : null,
+  ].filter(Boolean);
+  if (!abas.some((a) => a.id === estadoQualidade.aba)) estadoQualidade.aba = 'duplicados';
+  return [criarAbas({ abas, ativa: estadoQualidade.aba, onMudar: (id) => { estadoQualidade.aba = id; } }).elemento];
 }
 
 function paginaCorrecaoDez(app) {
@@ -15397,7 +15563,7 @@ function paginaCorrecaoDez(app) {
   if (aplicada) {
     const r = aplicada.resumo || {};
     return [
-      criarAlerta({ tipo: 'success', titulo: `Correção dez/2026 aplicada em ${formatarData(aplicada.em, 'data-hora')} por ${aplicada.por}`, mensagem: 'Ela não pode ser aplicada de novo. Casos novos: Cadastros e base > Possíveis duplicados (pessoas).' }),
+      criarAlerta({ tipo: 'success', titulo: `Correção dez/2026 aplicada em ${formatarData(aplicada.em, 'data-hora')} por ${aplicada.por}`, mensagem: 'Ela não pode ser aplicada de novo. Casos novos: Qualidade da base > Possíveis duplicados (pessoas).' }),
       h('div', { class: 'ctc-grid ctc-grid--4' },
         criarKpi({ rotulo: 'Desligados automáticos reativados', valor: r.reativados || 0, formato: 'numero' }).elemento,
         criarKpi({ rotulo: 'Cadastros unificados', valor: r.unificados || 0, formato: 'numero', sub: `${r.lancamentosMovidos || 0} lançamentos movidos · ${r.diasDuplicados || 0} dias duplicados removidos` }).elemento,
@@ -15427,7 +15593,7 @@ function paginaCorrecaoDez(app) {
     estadoPainel.data = null;
     estadoGerencial.data = null;
     toast.sucesso('Correção aplicada', `${r.reativados} reativados · ${r.unificados} unificados · funções ${r.funcoesAntes} → ${r.funcoesDepois}. Salve a base.`);
-    app.navegar('correcoes');
+    app.navegar('qualidade');
   }));
   return [
     criarAlerta({ tipo: 'warning', titulo: 'Correção pendente: unificações e desligamentos (dez/2026)', mensagem: 'Revise a prévia e aplique uma única vez. Depois salve a base em Controlador > Ferramentas.' }),
@@ -15929,7 +16095,7 @@ function paginaImportacao(app) {
         tipo: 'info', titulo: `${analise.nomeDiferente.length} nome(s) do arquivo caem em cadastro com outra grafia`,
         mensagem: `${analise.nomeDiferente.slice(0, 8).map((x) => `${x.arquivo} → ${x.cadastro} (por ${x.forma})`).join('; ')}${analise.nomeDiferente.length > 8 ? '…' : ''}. O cadastro mantém o nome correto e guarda a grafia do arquivo como apelido.`,
       }) : null,
-      lote.definirStatus ? criarAlerta({ tipo: 'info', mensagem: 'Quem aparece no último dia do arquivo fica Ativo / Férias / Afastado conforme a situação. Quem não aparece continua como está: ninguém é desligado pela importação. Desligamentos são lançados pelo RH em Cadastros e base > Desligamentos.' }) : null,
+      lote.definirStatus ? criarAlerta({ tipo: 'info', mensagem: 'Quem aparece no último dia do arquivo fica Ativo / Férias / Afastado conforme a situação. Quem não aparece continua como está: ninguém é desligado pela importação. Desligamentos são lançados pelo RH no Lançamento diário (botão ao lado do nome).' }) : null,
       criarAbas({ abas }).elemento,
       h('div', { class: 'ctc-cluster' },
         botaoGravar,
@@ -15985,7 +16151,7 @@ function paginaImportacao(app) {
    sem acento e em minusculas; sem chave, vale o "title" do botao. */
 const AJUDA_BOTOES = {
   salvar: 'Salva a base na nuvem da obra (pede um nome para a versão). O número no botão mostra quantas alterações ainda não foram salvas. Atalho: Ctrl+S.',
-  'cadastros e base': 'Abre Colaboradores, Desligamentos e Possíveis duplicados e, para o RH, Importação de planilha e Correções da base.',
+  'cadastros e base': 'Abre Colaboradores e, para o RH, Importação de planilha. Duplicados e correções ficam em Qualidade da base (menu lateral).',
   'cadastro rapido': 'Cadastra um colaborador novo e já o inclui no lançamento do dia.',
   'novo colaborador': 'Abre o formulário para cadastrar um colaborador: nome, matrícula, função, empresa, setor e documentação.',
   'nova funcao': 'Cadastra uma função (cargo) e diz se ela é MOD (mão de obra direta) ou MOI (indireta).',
@@ -16052,7 +16218,7 @@ function abrirAjuda() {
     conteudo: [
       h('p', {}, 'Controle do efetivo da obra (próprios e terceirizados): cadastro individual com nome e função, apontamento diário, planejado x realizado, presença/horas e documentação.'),
       criarAlerta({ tipo: 'info', titulo: 'Perfis de acesso (versão inicial)', mensagem: 'Administrador = RH. Controlador = RH (quem já estava cadastrado na base como Apontador continua só com os seus setores). Visualizador = Gestor (somente consulta). O Apontador vê o Painel Geral e lança só os seus setores.' }),
-      criarAlerta({ tipo: 'info', titulo: 'Desligamentos e cadastro', mensagem: 'Ninguém é desligado automaticamente: o RH lança data e tipo em Desligamentos (menu lateral) (lista de ativos que não aparecem há X dias) ou no próprio colaborador, e pode desfazer. Nomes escritos de formas diferentes são unificados em Cadastros e base > Possíveis duplicados. As grafias antigas viram apelidos e a importação procura por matrícula, depois nome, depois apelido.' }),
+      criarAlerta({ tipo: 'info', titulo: 'Desligamentos e cadastro', mensagem: 'Ninguém é desligado automaticamente: o RH lança data e tipo pelo botão ao lado do nome no Lançamento diário (o aviso no topo abre a lista de ativos que não aparecem há X dias) ou no próprio colaborador, e pode desfazer. Nomes escritos de formas diferentes são unificados em Qualidade da base > Possíveis duplicados. As grafias antigas viram apelidos e a importação procura por matrícula, depois nome, depois apelido.' }),
       criarAlerta({ tipo: 'warning', titulo: 'Como salvar', mensagem: 'As alterações ficam no navegador até o Controlador usar o botão Salvar (ou Ctrl+S) ou Menu > Controlador (Salvar na nuvem ou Exportar arquivo JSON). Ctrl+Z desfaz as últimas alterações desta sessão.' }),
       baseDemonstrativa ? criarAlerta({ tipo: 'info', mensagem: AVISO_FICTICIO }) : null,
     ],
@@ -16377,10 +16543,8 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
     const atalhos = () => {
       const itens = apontador ? [] : [
         { id: 'colaboradores', icone: 'usuario', titulo: 'Colaboradores', sub: 'Cadastro, documentação e situação' },
-        { id: 'desligamentos', icone: 'calendario', titulo: 'Desligamentos', sub: 'Lançar e desfazer desligamentos' },
-        { id: 'duplicados', icone: 'busca', titulo: 'Possíveis duplicados', sub: 'Unificar nomes da mesma pessoa' },
+        { id: 'qualidade', icone: 'busca', titulo: 'Qualidade da base', sub: 'Possíveis duplicados e correções' },
         rh ? { id: 'importacao', icone: 'importar', titulo: 'Importação de planilha', sub: 'Apropriação diária da obra' } : null,
-        rh ? { id: 'correcoes', icone: 'documento', titulo: 'Correções da base', sub: correcaoAplicada() ? 'Correções aplicadas' : 'Há correção pendente' } : null,
       ].filter(Boolean);
       return h('div', {},
         itens.length
@@ -16402,7 +16566,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
         empresasProprias: (config.empresasProprias || []).join(', '),
       },
       campos: [
-        { nome: 'jornadaHoras', rotulo: 'Jornada diária (horas)', tipo: 'numero', obrigatorio: true, dica: 'Horas normais de quem está Presente no lançamento.',
+        { nome: 'jornadaHoras', rotulo: 'Jornada diária (horas)', tipo: 'numero', obrigatorio: true, dica: 'Horas normais de quem está Presente no lançamento. Funcionários do consórcio a partir de 16/12/2026: 8,5 h de segunda a quinta e 8 h de sexta a domingo (regra fixa).',
           regras: { validar: (v) => { const n = paraNumero(String(v ?? '')); return (n != null && n > 0 && n <= 24) || 'Informe de 1 a 24 horas.'; } } },
         { nome: 'diasSemApontamento', rotulo: 'Dias sem apontamento', tipo: 'numero', obrigatorio: true, dica: 'Em Desligamentos, lista quem não aparece há esse número de dias.',
           regras: { validar: (v) => { const n = paraNumero(String(v ?? '')); return (n != null && n >= 1 && n <= 60) || 'Informe de 1 a 60 dias.'; } } },
@@ -16562,11 +16726,9 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
   const irPara = (id) => () => app.navegar(id);
   const menuCadastros = apontador ? null : menuOpcoes('Cadastros e base', [
     { texto: 'Colaboradores', icone: 'usuario', onClick: irPara('colaboradores') },
-    // v1.46.0: Funcoes e Perfis de acesso sairam; Desligamentos tambem esta no menu lateral
-    { texto: 'Desligamentos', icone: 'calendario', onClick: irPara('desligamentos') },
-    { texto: 'Possíveis duplicados', icone: 'busca', onClick: irPara('duplicados') },
+    // v1.46.0: Funcoes e Perfis de acesso sairam. v1.47.0: Duplicados e Correcoes foram para Qualidade da base
+    // (menu lateral); o desligamento e lancado ao lado do nome, no Lancamento diario
     rh ? { texto: 'Importação de planilha', icone: 'upload', separar: true, onClick: irPara('importacao') } : null,
-    rh ? { texto: correcaoAplicada() ? 'Correções da base' : 'Correções da base (pendente)', icone: 'documento', onClick: irPara('correcoes') } : null,
   ].filter(Boolean), { apenasEdicao: false, variante: 'ghost', icone: 'configuracao', titulo: 'Cadastros e base de dados' });
 
   const app = montarAplicativo({
@@ -16586,7 +16748,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
             apontador ? null : { id: 'gerencial', texto: 'Visão gerencial', icone: 'grafico' },
             { id: 'painel', texto: 'Painel Geral (dia)', icone: 'painel' },
             { id: 'lancamento', texto: 'Lançamento diário', icone: 'editar' },
-            apontador ? null : { id: 'desligamentos', texto: 'Desligamentos', icone: 'calendario' },   // v1.46.0
+            apontador ? null : { id: 'qualidade', texto: 'Qualidade da base', icone: 'busca' },   // v1.47.0: duplicados + correcoes
             apontador ? null : { id: 'documentacao', texto: 'Documentação e Segurança', icone: 'alerta' },
           ].filter(Boolean),
         },
@@ -16614,9 +16776,9 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
         acoes: [{ texto: 'Novo colaborador', icone: 'mais', variante: 'primary', apenasEdicao: true, onClick: () => abrirModalColaborador() }],
         render: paginaColaboradores,
       }),
-      desligamentos: paginaPara(LEITURA, { titulo: 'Desligamentos', caminho: ['Principal'], render: paginaDesligamentos }),
-      duplicados: paginaPara(LEITURA, { titulo: 'Possíveis duplicados', caminho: ['Cadastros'], render: paginaDuplicados }),
-      correcoes: paginaPara(['rh'], { titulo: 'Correções da base', caminho: ['Base de dados'], render: paginaCorrecoes }),
+      // v1.47.0: fora dos menus; aberta pelo aviso de 'sem apontamento' do Lancamento diario
+      desligamentos: paginaPara(LEITURA, { titulo: 'Desligamentos e sem apontamento', caminho: ['Principal'], render: paginaDesligamentos }),
+      qualidade: paginaPara(LEITURA, { titulo: 'Qualidade da base', caminho: ['Principal'], render: paginaQualidade }),
       importacao: paginaPara(['rh'], { titulo: 'Importação de planilha', caminho: ['Base de dados'], render: paginaImportacao }),
     }, (id) => barraAtalhos.marcar(id)),
     paginaInicial: apontador ? 'painel' : 'gerencial',
