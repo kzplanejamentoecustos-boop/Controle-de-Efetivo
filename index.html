@@ -4635,6 +4635,9 @@ function criarArmazenamentoNuvem({ chave = 'ctc-app', colecao = 'ctc_versoes', a
 
 
 
+
+
+
 /* Notificacoes ficam em funcionalidades.js; reexportadas aqui por conveniencia. */
 
 
@@ -7903,6 +7906,7 @@ function exigirAceitePrivacidade(opcoes = {}, continuar) {
 }
 
 
+
 /* ===== compartilhado/acesso-kz.js ===== */
 /* =============================================================================
    KZ App Standard — compartilhado/acesso-kz.js
@@ -8668,7 +8672,7 @@ function abrirPainelSessao({ perfil, descricao = '', abasExtras = [], onSair, on
 /* ===== app.js ===== */
 /* =============================================================================
    CSD — Controle de Efetivo (RH) — app.js
-   Versao: 1.51.0 (Importacao de planilha no Lancamento diario abre direto a janela de escolher o arquivo) / 1.50.0 (Importacao de planilha grava so os dias sem lancamento; dias ja lancados ficam intactos, sem alterar nem duplicar) / 1.49.0 (Busca do Lancamento diario mostra so os nomes que comecam com o que foi digitado) / 1.48.0 (Busca ao digitar no Lancamento diario, por nome ou matricula; o Gravar leva todas as marcacoes do dia, mesmo as escondidas pela busca) / 1.47.0 (Qualidade da base no menu lateral = Possiveis duplicados + Correcoes; desligamento ao lado do nome no Lancamento diario; indicador de absenteismo na Visao gerencial; jornada dos proprios desde 16/12/2026: 8,5 h seg-qui e 8 h sex-dom) / 1.46.0 (Lancamento diario sempre comeca zerado e so grava o que foi marcado; sai o menu Preencher; Desligamentos no menu lateral; saem Funcoes e Perfis de acesso dos Cadastros e base) / 1.45.1 (Corrige a entrada aparecendo durante o carregamento quando o login avisa duas vezes) / 1.45.0 (Pelo Portal, o carregamento e a primeira tela: a entrada fica escondida ate a base ficar pronta) / 1.44.0 (Carregamento da versao da nuvem antes da tela de entrada, nao depois) / 1.43.0 (Iniciar controle nesta obra pela engrenagem do Portal: pede os dados da obra e salva a primeira versao; sem Novo projeto na entrada) / 1.42.0 (Tela de entrada: Nivel de acesso em 3 cartoes antes do deslize, sem a janela de perfis; escolha lembrada) / 1.41.0 (Tela de entrada: Entrar virou deslize para entrar, com mola) / 1.40.0 (Tela de entrada sem o botao Base de dados: a versao da nuvem vem do Portal KZ) / 1.39.0 (Abre direto a versao da nuvem escolhida no Portal KZ: ?versao=ultima, id ou nova) / 1.38.0 (Lancamento diario: botao Adicionar efetivo junta Copiar dia anterior e Copiar outro dia numa janela, com confirmacao por deslizar) / 1.37.0 (Menu > Controlador > Configuracoes avancadas no formato do Controle de Custos: abas Ferramentas (Importar, Carregar JSON, Salvar), Atalhos (cadastros e teclas) e Parametros (jornada, dias sem apontamento, empresas proprias)) / 1.36.0 (Padroes do Controle de Custos: Configuracoes da Obra (logo, titulo, subtitulo, obra, local, periodo do contrato e prazo) numa janela so; tela de entrada com a logo completa da CSD e o cartao Novo projeto; Modo Ajuda; Ctrl+S salva; Ctrl+Z desfaz as ultimas 30 alteracoes) / 1.35.0 (Menu do padrao: botao Menu sob a logo abrindo a cascata; ferramentas do Controlador no menu, sem o botao Controlador no cabecalho) / 1.34.0 (Pagina Controlador no menu: logo e nome do controle) / 1.33.2 (Logo da CSD no carregamento ao salvar quando a base nao tem logo, como no Controle de Custos) / 1.33.1 (Salvamento na nuvem comprimido e em partes: sem o limite de 900 KB por salvamento) / 1.32.1 (Quantitativo total da mao de obra acumulado: todos que ja entraram na obra, so diminui com desligamento) / 1.32.0 (planilha do efetivo do dia e de horas extras no modelo da Apropriacao diaria da obra; Preencher > Zerar efetivo do dia) / 1.31.0 (CTC App Standard v1.11.3 offline: biblioteca nova (design-system 1.9.0 + bloco CSD, componentes 1.11.0, acesso-kz 1.7.0), tela de entrada Rev135, aceite de Privacidade e Termos ao entrar, boas-vindas, Sair/Trocar no menu, Portal KZ pronto e desligado; planilhas no padrao (titulo, identificacao, cabecalho azul com filtro, zebra, datas e numeros BR, Total, impressao). Anterior 1.30.1: um botao Equipes e sem Excel no Efetivo por setor. Anterior 1.30.0: equipes criadas no app, ordem na equipe, graficos invertidos, HE com rolagem. Anterior 1.29.0: aviso de ASO com mensagem padrao por colaborador, registro de quem ja foi avisado e botao Enviar aviso de ASO. Anterior 1.28.0: Distribuicao da mao de obra com 2 pizzas: presentes e quantitativo total (efetivo). Anterior 1.27.0: cores padronizadas pela Skill CTC, visual sobrio: paineis so em azul e slate. Anterior 1.26.3: HE do mes vigente tambem na arvore de setores; mes vigente = mes do calendario da data (dia 1 ao ultimo dia). Anterior 1.26.2: ranking e fechamento de horas extras sempre do mes de apontamento vigente, em Dia/Semana/Mes. Anterior 1.26.1: horas extras em horas.minutos (5,49 = 5h49) detectadas e convertidas; apos importar total do periodo o Painel abre no Mes. Anterior 1.26.0: importacao de horas extras por mes de apontamento (20 a 19): linhas fora do periodo nao entram, linhas sem data viram total do periodo (horasExtrasMes). Anterior 1.25.1: planilha de horas extras: matricula, nome, HE 50%, HE 100%, total e linha TOTAL. Anterior 1.25.0: HE 50% / HE 100% / total; mes de apontamento de 20 a 19; fechamento de horas extras. Anterior: barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
+   Versao: 1.53.0 (Importacao: dia ja lancado e totalmente ignorado - nenhuma informacao dele entra: apontamentos, colaboradores, funcoes ou situacao) / 1.52.0 (Entrada mais discreta; links de Privacidade e Termos abaixo do deslize; deslizar vale como aceite — publicada de outra sessao, incorporada) / 1.51.0 (Importacao de planilha no Lancamento diario abre direto a janela de escolher o arquivo) / 1.50.0 (Importacao de planilha grava so os dias sem lancamento; dias ja lancados ficam intactos, sem alterar nem duplicar) / 1.49.0 (Busca do Lancamento diario mostra so os nomes que comecam com o que foi digitado) / 1.48.0 (Busca ao digitar no Lancamento diario, por nome ou matricula; o Gravar leva todas as marcacoes do dia, mesmo as escondidas pela busca) / 1.47.0 (Qualidade da base no menu lateral = Possiveis duplicados + Correcoes; desligamento ao lado do nome no Lancamento diario; indicador de absenteismo na Visao gerencial; jornada dos proprios desde 16/12/2026: 8,5 h seg-qui e 8 h sex-dom) / 1.46.0 (Lancamento diario sempre comeca zerado e so grava o que foi marcado; sai o menu Preencher; Desligamentos no menu lateral; saem Funcoes e Perfis de acesso dos Cadastros e base) / 1.45.1 (Corrige a entrada aparecendo durante o carregamento quando o login avisa duas vezes) / 1.45.0 (Pelo Portal, o carregamento e a primeira tela: a entrada fica escondida ate a base ficar pronta) / 1.44.0 (Carregamento da versao da nuvem antes da tela de entrada, nao depois) / 1.43.0 (Iniciar controle nesta obra pela engrenagem do Portal: pede os dados da obra e salva a primeira versao; sem Novo projeto na entrada) / 1.42.0 (Tela de entrada: Nivel de acesso em 3 cartoes antes do deslize, sem a janela de perfis; escolha lembrada) / 1.41.0 (Tela de entrada: Entrar virou deslize para entrar, com mola) / 1.40.0 (Tela de entrada sem o botao Base de dados: a versao da nuvem vem do Portal KZ) / 1.39.0 (Abre direto a versao da nuvem escolhida no Portal KZ: ?versao=ultima, id ou nova) / 1.38.0 (Lancamento diario: botao Adicionar efetivo junta Copiar dia anterior e Copiar outro dia numa janela, com confirmacao por deslizar) / 1.37.0 (Menu > Controlador > Configuracoes avancadas no formato do Controle de Custos: abas Ferramentas (Importar, Carregar JSON, Salvar), Atalhos (cadastros e teclas) e Parametros (jornada, dias sem apontamento, empresas proprias)) / 1.36.0 (Padroes do Controle de Custos: Configuracoes da Obra (logo, titulo, subtitulo, obra, local, periodo do contrato e prazo) numa janela so; tela de entrada com a logo completa da CSD e o cartao Novo projeto; Modo Ajuda; Ctrl+S salva; Ctrl+Z desfaz as ultimas 30 alteracoes) / 1.35.0 (Menu do padrao: botao Menu sob a logo abrindo a cascata; ferramentas do Controlador no menu, sem o botao Controlador no cabecalho) / 1.34.0 (Pagina Controlador no menu: logo e nome do controle) / 1.33.2 (Logo da CSD no carregamento ao salvar quando a base nao tem logo, como no Controle de Custos) / 1.33.1 (Salvamento na nuvem comprimido e em partes: sem o limite de 900 KB por salvamento) / 1.32.1 (Quantitativo total da mao de obra acumulado: todos que ja entraram na obra, so diminui com desligamento) / 1.32.0 (planilha do efetivo do dia e de horas extras no modelo da Apropriacao diaria da obra; Preencher > Zerar efetivo do dia) / 1.31.0 (CTC App Standard v1.11.3 offline: biblioteca nova (design-system 1.9.0 + bloco CSD, componentes 1.11.0, acesso-kz 1.7.0), tela de entrada Rev135, aceite de Privacidade e Termos ao entrar, boas-vindas, Sair/Trocar no menu, Portal KZ pronto e desligado; planilhas no padrao (titulo, identificacao, cabecalho azul com filtro, zebra, datas e numeros BR, Total, impressao). Anterior 1.30.1: um botao Equipes e sem Excel no Efetivo por setor. Anterior 1.30.0: equipes criadas no app, ordem na equipe, graficos invertidos, HE com rolagem. Anterior 1.29.0: aviso de ASO com mensagem padrao por colaborador, registro de quem ja foi avisado e botao Enviar aviso de ASO. Anterior 1.28.0: Distribuicao da mao de obra com 2 pizzas: presentes e quantitativo total (efetivo). Anterior 1.27.0: cores padronizadas pela Skill CTC, visual sobrio: paineis so em azul e slate. Anterior 1.26.3: HE do mes vigente tambem na arvore de setores; mes vigente = mes do calendario da data (dia 1 ao ultimo dia). Anterior 1.26.2: ranking e fechamento de horas extras sempre do mes de apontamento vigente, em Dia/Semana/Mes. Anterior 1.26.1: horas extras em horas.minutos (5,49 = 5h49) detectadas e convertidas; apos importar total do periodo o Painel abre no Mes. Anterior 1.26.0: importacao de horas extras por mes de apontamento (20 a 19): linhas fora do periodo nao entram, linhas sem data viram total do periodo (horasExtrasMes). Anterior 1.25.1: planilha de horas extras: matricula, nome, HE 50%, HE 100%, total e linha TOTAL. Anterior 1.25.0: HE 50% / HE 100% / total; mes de apontamento de 20 a 19; fechamento de horas extras. Anterior: barra clean com filtros e acoes recolhidos; Painel Geral com destaque do dia e funcoes compactas; 1.23.0: arrastar colaborador em qualquer setor: equipe, subarea ou outro setor; 1.22.0: equipes em linhas arrastaveis (sem cartoes); versao na tela de entrada; 1.21.0: equipes: titulo so com o nome do lider, cartoes arrastaveis entre equipes; 1.20.0: equipes de producao: Carregar equipes na Visao Gerencial, setores divididos por equipe; 1.19.0: Desligamentos: lista completa de colaboradores com filtros; 1.18.2: Documentacao abre em Todos, ordem alfabetica, KPI ASO em dia; 1.18.1: ASO: 'Codigo da Filial' nao e matricula; matricula so vale com nome compativel; limpa ASO gravado errado na 1a carga; 1.18.0: integracao = data de inicio, sem validade; contatos e aviso de ASO a vencer na abertura com e-mail/WhatsApp; 1.17.1: um so lugar para carregar ASO: planilha com Nome, Matricula e Data do ASO; 1.17.0: importar ASO, integracao e treinamentos por planilha na Documentacao; 1.16.0: menu: sem Indicadores e Planejado x Realizado; Cadastros e Base de dados num botao discreto no Lancamento diario; 1.15.0: exportar efetivo do dia em Excel no Painel Geral e na Visao Gerencial; 1.14.0: importacao de horas extras por Excel/CSV/PDF, ligada por matricula ou nome; 1.13.1: sem legendas de rodape em Presentes e faltantes e Efetivo por setor; 1.13.0: distribuicao: pizza + top 10 horas extras lado a lado, sem legendas de rodape; 1.12.1: curva do planejado x realizado sempre por mes; 1.12.0: documentacao e seguranca: um colaborador por linha, detalhe ao clicar; 1.11.0: planejado x realizado so com a curva real e previsto; 1.10.1: painel geral sem os cards de topo; 1.10.0: sem as paginas Resumo da base e Presenca e Horas; 1.9.9: lancamento sem a barra de filtros: filtra pelo funil das colunas; 1.9.8: lancamento sem indicadores; botoes de preenchimento num menu; 1.9.7: barra de presentes, faltas, folgas e atestados no detalhe da categoria; 1.9.6: separadores verticais em todas as colunas; 1.9.5: larguras fixas nas tabelas da cascata de setores; 1.9.4: tabelas da cascata de setores com melhor leitura; 1.9.3: sem a linha de numeros-chave na visao gerencial; 1.9.2: Rafael Henrique corrigido para Engenheiro de Planejamento ao abrir a base; 1.9.1: sem o quadro Pontos de atencao na visao gerencial; 1.9.0: correcao de cargos pela Relacao de cargos R00 de 09/12/2026, cargo fixo contra reimportacao, areas atualizadas; 1.8.3: pizza maior; copiar efetivo de outro dia no lancamento; 1.8.2: grafico presentes/faltantes so do periodo escolhido; 1.8.1: sem a coluna/filtro Gravacao no Lancamento diario; 1.8.0: filtro estilo Excel nas colunas, visao gerencial com periodo Dia/Semana/Mes, pizza, linhas e setores da obra em cascata pelo organograma R00; 1.7.0: cara de aplicativo: menu lateral fixo, barra de atalhos no celular, tela de abertura, logo CSD; 1.6.2: sem a pagina Movimentacao e sem coluna Ferias em Presenca e horas; 1.6.1: barras por empresa sobre o efetivo da propria empresa; 1.6: tema CSD, areas recolhiveis no Painel Geral, controles alinhados; 1.5: cards MOD / MOI / Terceiros; 1.4: Painel Geral por setor com circulos por funcao; 1.3: desligamento so pelo RH, unificacoes)
    1.1.0: Visao gerencial
    1.0.0: Etapa 5 - perfis de acesso
    0.4.0: Etapa 4 - indicadores
@@ -8749,7 +8753,7 @@ let baseDemonstrativa = false;   // true quando nenhum JSON foi importado
 let appAtual = null;             // aplicativo montado (para navegar apos importar)
 const marcarAlteracaoOriginal = sessao.marcarAlteracao;   // v1.36.0: o Desfazer (Ctrl+Z) envolve esta funcao
 const DESFAZER_MAX = 30;                                  // v1.36.0: quantas alteracoes o Ctrl+Z guarda (como no Custos)
-const VERSAO_APP = '1.52.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
+const VERSAO_APP = '1.53.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
 
 /**
  * Acesso pelo Portal KZ (fluxo de abertura do Grupo CSD, CTC App Standard v1.11.3).
@@ -9786,7 +9790,18 @@ function novoLote(tipo, arquivo) {
     previsto: [],
     erros: [],                 // { tipo: 'Erro'|'Aviso', aba, linha, mensagem }
     definirStatus: false,      // apropriacao: status calculado pelo ultimo dia do arquivo
+    diasIgnorados: new Map(),  // v1.53.0: data ja lancada na base -> linhas do arquivo ignoradas (null = aba inteira)
   };
+}
+
+/* v1.53.0 — Dia que ja tem lancamento na base: NADA do arquivo para esse dia e considerado
+   (apontamentos, colaboradores, funcoes, situacao). So os dias ainda sem lancamento entram. */
+function diaJaLancado(data) {
+  return Boolean((apontamentos[data] || []).length);
+}
+function ignorarDiaJaLancado(lote, data, linhas = 1) {
+  const atual = lote.diasIgnorados.get(data);
+  lote.diasIgnorados.set(data, linhas == null ? null : (atual || 0) + linhas);
 }
 
 function registrarFuncao(lote, nome, classe, informada = false) {
@@ -9876,6 +9891,7 @@ async function lerApropriacao(planilha, arquivo, progresso) {
     const [, ano, mes, dia] = nomeAba.match(RX_ABA_DIA);
     const data = `${ano}-${mes}-${dia}`;
     progresso?.(i + 1, abasDia.length, nomeAba);
+    if (diaJaLancado(data)) { ignorarDiaJaLancado(lote, data, null); continue; }   // v1.53.0: aba de dia ja lancado nem e lida
     await cederVez();
     const linhas = await planilha.linhas(aba);
 
@@ -10061,6 +10077,7 @@ function lerAbaApontamentos(lote, aba, regs) {
     const nome = maiusculo(v.nome);
     const funcao = maiusculo(v.funcao);
     if (!data) { lote.erros.push({ tipo: 'Erro', aba, linha: numero, mensagem: 'Data inválida: linha recusada.' }); return; }
+    if (diaJaLancado(data)) { ignorarDiaJaLancado(lote, data); return; }   // v1.53.0: linha de dia ja lancado e ignorada
     if (!nome) { lote.erros.push({ tipo: 'Erro', aba, linha: numero, mensagem: 'Linha sem nome: recusada.' }); return; }
     if (!funcao) { lote.erros.push({ tipo: 'Erro', aba, linha: numero, mensagem: `${nome}: linha sem função, recusada.` }); return; }
     const chave = chaveDe(nome);
@@ -10182,10 +10199,10 @@ function analisarLote(lote) {
     .filter(([chave]) => vinculos.get(chave) && chaveDe(vinculos.get(chave).nome) !== chave)
     .map(([chave, reg]) => ({ arquivo: reg.nome, cadastro: vinculos.get(chave).nome, forma: formaVinculo.get(chave) }));
   const datas = Object.keys(lote.apontamentos).sort();
-  // v1.50.0: dia que ja tem lancamento na base fica como esta (nao e substituido nem duplicado);
-  // a importacao grava so os dias pendentes (sem nenhum lancamento)
-  const diasExistentes = datas.filter((d) => (apontamentos[d] || []).length);
-  const diasPendentes = datas.filter((d) => !(apontamentos[d] || []).length);
+  // v1.50.0/v1.53.0: dia que ja tem lancamento na base fica como esta e nada do arquivo para ele e lido
+  // (os leitores ja pulam esses dias); a importacao grava so os dias pendentes (sem nenhum lancamento)
+  const diasExistentes = [...new Set([...lote.diasIgnorados.keys(), ...datas.filter(diaJaLancado)])].sort();
+  const diasPendentes = datas.filter((d) => !diaJaLancado(d));
   return { funcoesNovas, matriculasRepetidas, vinculos, formaVinculo, nomeDiferente, datas, diasExistentes, diasPendentes };
 }
 
@@ -16082,12 +16099,18 @@ function paginaImportacao(app) {
       origem: r.origem || origemPelaEmpresa(r.empresa), empresa: r.empresa || '', setor: r.setor || '',
       ultimaData: r.ultimaData || '', situacao: r.ultimaSituacao ? TEXTO_SITUACAO[r.ultimaSituacao] : (r.status || ''),
     }));
-    const linhasDias = analise.datas.map((d) => {
-      const regs = lote.apontamentos[d];
-      const presentes = regs.filter((r) => r.st === 'presente').length;
-      const lancado = (apontamentos[d] || []).length;
-      return { data: d, presentes, ausentes: regs.length - presentes, total: regs.length, existe: lancado ? `Sim — ${lancado} lançamento(s) mantido(s)` : '', acaoDia: lancado ? 'Mantido' : 'Importar' };
-    });
+    // v1.53.0: dias ja lancados aparecem so para conferencia: nada deles e lido nem gravado
+    const linhasDias = [
+      ...analise.diasPendentes.map((d) => {
+        const regs = lote.apontamentos[d];
+        const presentes = regs.filter((r) => r.st === 'presente').length;
+        return { data: d, presentes, ausentes: regs.length - presentes, total: regs.length, existe: '', acaoDia: 'Importar' };
+      }),
+      ...analise.diasExistentes.map((d) => ({
+        data: d, presentes: null, ausentes: null, total: null, acaoDia: 'Mantido',
+        existe: `Sim — ${(apontamentos[d] || []).length} lançamento(s) mantido(s); ${lote.diasIgnorados.get(d) ? `${lote.diasIgnorados.get(d)} linha(s) do arquivo ignorada(s)` : 'aba do arquivo ignorada'}`,
+      })),
+    ];
 
     const abas = [
       {
@@ -16124,7 +16147,7 @@ function paginaImportacao(app) {
           vazio: { titulo: 'O arquivo não tem apontamentos diários' },
           linhaVariante: (l) => (l.acaoDia === 'Mantido' ? 'level-3' : null),
           colunas: [
-            { campo: 'acaoDia', titulo: 'Ação', render: (v) => criarBadge({ texto: v === 'Mantido' ? 'Já lançado — mantido' : 'Importar', variante: v === 'Mantido' ? 'neutral' : 'success' }) },
+            { campo: 'acaoDia', titulo: 'Ação', render: (v) => criarBadge({ texto: v === 'Mantido' ? 'Já lançado — ignorado' : 'Importar', variante: v === 'Mantido' ? 'neutral' : 'success' }) },
             { campo: 'data', titulo: 'Data', tipo: 'data' }, { campo: 'presentes', titulo: 'Presentes', tipo: 'numero' },
             { campo: 'ausentes', titulo: 'Ausentes', tipo: 'numero' }, { campo: 'total', titulo: 'Apontados', tipo: 'numero', total: 'soma' },
             { campo: 'existe', titulo: 'Já existe na base' },
@@ -16157,7 +16180,7 @@ function paginaImportacao(app) {
         `${novos} colaborador(es) novo(s) e ${lote.colaboradores.size - novos} atualizado(s)`,
         `${formatarNumero(totalApont)} apontamento(s) em ${analise.diasPendentes.length} dia(s) pendente(s)`,
       ];
-      if (analise.diasExistentes.length) partes.push(`${analise.diasExistentes.length} dia(s) já lançado(s) ficam como estão (não são alterados nem duplicados)`);
+      if (analise.diasExistentes.length) partes.push(`${analise.diasExistentes.length} dia(s) já lançado(s) são ignorados (nada deles é considerado; a base fica como está)`);
       if (analise.funcoesNovas.length) partes.push(criarFuncoes() ? `${analise.funcoesNovas.length} função(ões) nova(s) serão criadas` : `linhas de ${analise.funcoesNovas.length} função(ões) desconhecida(s) serão recusadas`);
       const ok = await confirmar({ titulo: 'Gravar importação na base?', mensagem: `${partes.join('; ')}.`, textoConfirmar: 'Gravar' });
       if (!ok) return;
@@ -16177,7 +16200,7 @@ function paginaImportacao(app) {
         h('span', { class: 'ctc-text-sm ctc-text-muted' }, lote.arquivo),
         lote.obra ? h('span', { class: 'ctc-text-sm ctc-text-muted' }, `Obra: ${lote.obra}`) : null),
       h('div', { class: 'ctc-grid ctc-grid--6' },
-        criarKpi({ rotulo: 'Dias a importar', valor: analise.diasPendentes.length, formato: 'numero', variante: analise.datas.length && !analise.diasPendentes.length ? 'warning' : null, sub: `${analise.datas.length} no arquivo · ${analise.diasExistentes.length} já lançado(s)` }).elemento,
+        criarKpi({ rotulo: 'Dias a importar', valor: analise.diasPendentes.length, formato: 'numero', variante: analise.diasExistentes.length && !analise.diasPendentes.length ? 'warning' : null, sub: `${analise.datas.length + analise.diasExistentes.length} no arquivo · ${analise.diasExistentes.length} já lançado(s), ignorado(s)` }).elemento,
         criarKpi({ rotulo: 'Colaboradores', valor: lote.colaboradores.size, formato: 'numero', sub: `${novos} novos · ${lote.colaboradores.size - novos} existentes`, variante: 'accent' }).elemento,
         criarKpi({ rotulo: 'Funções novas', valor: analise.funcoesNovas.length, formato: 'numero', sub: `${lote.funcoes.size} no arquivo`, variante: analise.funcoesNovas.length ? 'warning' : null }).elemento,
         criarKpi({ rotulo: 'Apontamentos', valor: totalApont, formato: 'numero', sub: 'dos dias pendentes' }).elemento,
@@ -16185,8 +16208,8 @@ function paginaImportacao(app) {
         criarKpi({ rotulo: 'Avisos', valor: avisos.length, formato: 'numero', variante: avisos.length ? 'warning' : null }).elemento),
       analise.diasExistentes.length ? criarAlerta({
         tipo: analise.diasPendentes.length ? 'info' : 'warning',
-        titulo: analise.diasPendentes.length ? `${analise.diasExistentes.length} dia(s) já lançado(s) serão mantidos` : 'Nenhum dia pendente no arquivo',
-        mensagem: `${analise.diasExistentes.length} dia(s) do arquivo já têm lançamento na base e ficam exatamente como estão: não são alterados nem duplicados. ${analise.diasPendentes.length ? `Só os ${analise.diasPendentes.length} dia(s) pendente(s) serão importados${analise.diasPendentes.length ? ` (${formatarData(analise.diasPendentes[0])}${analise.diasPendentes.length > 1 ? ` a ${formatarData(analise.diasPendentes[analise.diasPendentes.length - 1])}` : ''})` : ''}.` : 'Nenhum apontamento será gravado; só o cadastro dos colaboradores é atualizado.'} Para refazer um dia já lançado, corrija-o no Lançamento diário.`,
+        titulo: analise.diasPendentes.length ? `${analise.diasExistentes.length} dia(s) já lançado(s) serão ignorados` : 'Nenhum dia pendente no arquivo',
+        mensagem: `${analise.diasExistentes.length} dia(s) do arquivo já têm lançamento na base: nenhuma informação desses dias é considerada (apontamentos, colaboradores, funções ou situação) e o que está na base fica exatamente como está. ${analise.diasPendentes.length ? `Só os ${analise.diasPendentes.length} dia(s) pendente(s) serão importados (${formatarData(analise.diasPendentes[0])}${analise.diasPendentes.length > 1 ? ` a ${formatarData(analise.diasPendentes[analise.diasPendentes.length - 1])}` : ''}).` : 'Nada desses dias será gravado.'} Para refazer um dia já lançado, corrija-o no Lançamento diário.`,
       }) : null,
       analise.matriculasRepetidas.size ? criarAlerta({ tipo: 'warning', titulo: 'Matrículas repetidas', mensagem: `A mesma matrícula aparece para nomes diferentes: ${[...analise.matriculasRepetidas].join(', ')}. Esses colaboradores serão identificados pelo nome (e pelos apelidos).` }) : null,
       analise.nomeDiferente.length ? criarAlerta({
