@@ -3039,6 +3039,22 @@ button.csd-legenda__item:hover { background: var(--ctc-brand-50); }
 .csd-acesso__ico--ambar { background: #FAEEDA; color: #854F0B; }
 .csd-acesso__ico--roxo { background: #EEEDFE; color: #534AB7; }
 @media (prefers-reduced-motion: reduce) { .csd-nivel__op { transition: none; } .csd-nivel__op:hover:not(:disabled) { transform: none; } }
+
+/* Entrada discreta (Modelo B, 22/12/2026): linha da base cinza com ponto verde, deslize so com contorno e a frase
+   com os links de Privacidade e Termos. So dentro da entrada (.csd-entrar); outros deslizes do controle nao mudam. */
+.ctc-landing .ctc-landing__card--enxuto .ctc-landing__status.is-loaded { font-size: 11.5px; font-weight: 400; color: #64748b; }
+.ctc-landing .ctc-landing__card--enxuto .ctc-landing__status.is-loaded::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #22c55e; vertical-align: 1px; }
+.csd-entrar .csd-dz { --csd-dz-h: 40px; --csd-dz-pad: 3px; box-sizing: border-box; background: #fff; border: 1px solid #cbd5e1; box-shadow: none; }
+.csd-entrar .csd-dz__fill { background: #e8eef6; }
+.csd-entrar .csd-dz__txt { font-size: 13px; font-weight: 500; background: none; color: #64748b; animation: none; }
+.csd-entrar .csd-dz__knob { width: 32px; height: 32px; background: #1e3a5f; color: #fff; box-shadow: none; }
+.csd-entrar .csd-dz__knob svg { width: 16px; height: 16px; }
+.csd-entrar .csd-dz.is-ok { border-color: #16a34a; }
+.csd-entrar .csd-dz.is-ok .csd-dz__fill, .csd-entrar .csd-dz.is-ok .csd-dz__knob { background: #16a34a; }
+.csd-entrar .csd-dz.is-ok .csd-dz__txt { color: #fff; }
+.csd-termos { font-size: 11px; line-height: 17px; color: #64748b; text-align: center; }
+.csd-termos button { padding: 0; border: 0; background: none; font: inherit; color: #1e3a5f; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.csd-termos button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 3px; }
 @media (prefers-reduced-motion: reduce) { .csd-dz__txt { animation: none; } .csd-dz.is-mola .csd-dz__knob, .csd-dz.is-mola .csd-dz__fill { transition: none; } }
 
 </style>
@@ -7020,6 +7036,7 @@ function criarTelaEntrada({
       desenharAcesso();
       return;
     }
+    _pvAceito = true;   // deslizar = aceite
     ENTRAR_POR_PERFIL[perfilEscolhido]();
   }
 
@@ -7043,6 +7060,11 @@ function criarTelaEntrada({
   }
   montarDeslizarEntrar();
 
+  /* Deslizar vale como aceite do Aviso de Privacidade e dos Termos de Uso; quem quiser ler abre pelos links */
+  const elTermos = h('div', { class: 'csd-termos' }, 'Ao deslizar, você aceita o ',
+    h('button', { type: 'button', onClick: () => abrirPrivacidade({ ...(privacidade || {}), aba: 0 }) }, 'Aviso de Privacidade'), ' e os ',
+    h('button', { type: 'button', onClick: () => abrirPrivacidade({ ...(privacidade || {}), aba: 1 }) }, 'Termos de Uso'), '.');
+
   const elemento = h('div', { class: 'ctc-landing' },
     h('div', { class: 'ctc-landing__card ctc-landing__card--enxuto' },
       h('div', { class: 'ctc-landing__brand' }, elLogoEntrada, elTituloEntrada),
@@ -7052,7 +7074,8 @@ function criarTelaEntrada({
       linkRemover,
       entrada,
       caixaAcesso,
-      vagaEntrar));
+      vagaEntrar,
+      elTermos));
 
   atualizarPortal();
   atualizarStatus();
@@ -8726,7 +8749,7 @@ let baseDemonstrativa = false;   // true quando nenhum JSON foi importado
 let appAtual = null;             // aplicativo montado (para navegar apos importar)
 const marcarAlteracaoOriginal = sessao.marcarAlteracao;   // v1.36.0: o Desfazer (Ctrl+Z) envolve esta funcao
 const DESFAZER_MAX = 30;                                  // v1.36.0: quantas alteracoes o Ctrl+Z guarda (como no Custos)
-const VERSAO_APP = '1.51.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
+const VERSAO_APP = '1.52.0';      // mostrada na tela de entrada (conferir se a versao aberta e a atual)
 
 /**
  * Acesso pelo Portal KZ (fluxo de abertura do Grupo CSD, CTC App Standard v1.11.3).
